@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>SentinelX | Secure Login</title>
+
+<link rel="icon" href="data:,">
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(
+            ellipse at top left,
+            #142945,
+            transparent 55%
+        ),
+        #090f1b;
+    font-family: "Segoe UI", sans-serif;
+    color: #e4eaf3;
+    padding: 20px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 430px;
+}
+
+.brand {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.logo {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+}
+
+.logo span {
+    color: #2dd4bf;
+}
+
+.subtitle {
+    font-size: 11px;
+    color: #94a3b8;
+    letter-spacing: 3px;
+    margin-top: 8px;
+}
+
+.card {
+    background: #111c2e;
+    border: 1px solid #293b54;
+    border-radius: 18px;
+    padding: 36px;
+    box-shadow: 0 25px 60px #00000033;
+}
+
+h1 {
+    font-size: 25px;
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+.description {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 9px;
+    font-weight: 500;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    background: #090f1b;
+    border: 1px solid #30405a;
+    color: #e4eaf3;
+    border-radius: 9px;
+    font-size: 15px;
+    outline: none;
+    margin-bottom: 22px;
+}
+
+input:focus {
+    border-color: #2dd4bf;
+    box-shadow: 0 0 0 3px #2dd4bf15;
+}
+
+input::placeholder {
+    color: #64748b;
+}
+
+button {
+    width: 100%;
+    background: #2dd4bf;
+    color: #062822;
+    border: none;
+    border-radius: 9px;
+    padding: 15px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #5eead4;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+#error {
+    color: #fb7185;
+    font-size: 13px;
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+.security {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #293b54;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2dd4bf;
+}
+
+footer {
+    text-align: center;
+    margin-top: 22px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="brand">
+
+        <div class="logo">
+
+            Sentinel<span>X</span>
+
+        </div>
+
+        <div class="subtitle">
+
+            SECURITY OPERATIONS CENTER
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h1>Welcome back</h1>
+
+        <div class="description">
+
+            Sign in to your analyst workspace
+            to monitor and investigate security events.
+
+        </div>
+
+        <form id="loginForm">
+
+            <label for="username">
+
+                Username
+
+            </label>
+
+            <input
+
+                type="text"
+
+                id="username"
+
+                placeholder="Enter your username"
+
+                autocomplete="username"
+
+                required
+
+            >
+
+            <label for="password">
+
+                Password
+
+            </label>
+
+            <input
+
+                type="password"
+
+                id="password"
+
+                placeholder="Enter your password"
+
+                autocomplete="current-password"
+
+                required
+
+            >
+
+            <button type="submit" id="loginButton">
+
+                Sign in
+
+            </button>
+
+            <div id="error" role="alert"></div>
+
+        </form>
+
+        <div class="security">
+
+            <span class="dot"></span>
+
+            Authorised personnel only
+
+        </div>
+
+    </div>
+
+    <footer>
+
+        SentinelX · Local security environment
+
+    </footer>
+
+</div>
+
+<script>
+
+const form = document.getElementById('loginForm');
+
+const button = document.getElementById('loginButton');
+
+const errorBox = document.getElementById('error');
+
+
+form.addEventListener('submit', async event => {
+
+    event.preventDefault();
+
+    button.disabled = true;
+
+    button.textContent = 'Signing in...';
+
+    errorBox.textContent = '';
+
+    const username = document
+        .getElementById('username')
+        .value.trim();
+
+    const password = document
+        .getElementById('password')
+        .value;
+
+    try {
+
+        const response = await fetch(
+
+            '/session',
+
+            {
+
+                method: 'POST',
+
+                headers: {
+
+                    'Content-Type': 'application/json'
+
+                },
+
+                body: JSON.stringify({
+
+                    username,
+
+                    password
+
+                })
+
+            }
+
+        );
+
+        if (!response.ok) {
+
+            errorBox.textContent =
+                'Invalid username or password.';
+
+            return;
+
+        }
+
+        window.location.replace('/');
+
+    }
+
+    catch {
+
+        errorBox.textContent =
+            'Unable to connect to the server.';
+
+    }
+
+    finally {
+
+        button.disabled = false;
+
+        button.textContent = 'Sign in';
+
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>

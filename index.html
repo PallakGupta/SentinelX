@@ -1,0 +1,8165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SentinelX | Security Operations Center</title>
+
+<link rel="icon" href="data:,">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+<style>
+
+
+#mitrePanel {
+    background: #0b1423;
+    border: 1px solid #293b54;
+    border-radius: 12px;
+    padding: 22px;
+    margin: 24px 0;
+}
+
+.mitre-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.mitre-heading h2 {
+    margin: 0;
+}
+
+#mitreRuleId {
+    background: #203354;
+    color: #93c5fd;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-family: monospace;
+}
+
+.mitre-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 12px;
+}
+
+.mitre-box {
+    background: #111c2e;
+    border: 1px solid #243247;
+    border-radius: 10px;
+    padding: 16px;
+    overflow-wrap: anywhere;
+}
+
+.mitre-box strong {
+    color: #2dd4bf;
+    font-size: 16px;
+}
+
+#mitrePanel h3 {
+    color: #e4eaf3;
+    font-size: 15px;
+    margin-top: 24px;
+}
+
+#mitrePanel li {
+    color: #b4c2d6;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 6px;
+}
+
+#mitrePanel a {
+    color: #60a5fa;
+    text-decoration: none;
+}
+
+#mitrePanel a:hover {
+    text-decoration: underline;
+}
+
+#relatedTechnique {
+    background: #15213a;
+    border-left: 3px solid #60a5fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 18px;
+}
+
+#relatedTechnique h3 {
+    margin-top: 0;
+}
+
+#falsePositiveList li::marker {
+    color: #fbbf24;
+}
+
+#recommendationList li::marker {
+    color: #2dd4bf;
+}
+
+@media(max-width:760px) {
+    .mitre-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+:root {
+    --background: #090f1b;
+    --sidebar: #0d1524;
+    --card: #111c2e;
+    --border: #243247;
+    --text: #e4eaf3;
+    --muted: #94a3b8;
+    --green: #2dd4bf;
+    --red: #fb7185;
+    --yellow: #fbbf24;
+    --blue: #60a5fa;
+    --purple: #a78bfa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Segoe UI", sans-serif;
+}
+
+.sidebar {
+    width: 225px;
+    height: 100vh;
+    position: fixed;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.logo span {
+    color: var(--green);
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin-bottom: 30px;
+}
+
+.nav-title {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin: 24px 10px 12px;
+}
+
+.nav-item {
+    display: block;
+    padding: 13px 14px;
+    margin-bottom: 6px;
+    color: var(--muted);
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: #123332;
+    color: var(--green);
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 35px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+main {
+    margin-left: 225px;
+    padding: 30px;
+    max-width: 1800px;
+}
+
+section {
+    scroll-margin-top: 20px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+h1 {
+    font-size: 28px;
+    margin: 0 0 6px;
+    font-weight: 600;
+}
+
+h2 {
+    font-size: 17px;
+    margin: 0 0 18px;
+    font-weight: 600;
+}
+
+p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.monitor {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#statusDot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--yellow);
+}
+
+#statusDot.online {
+    background: var(--green);
+    box-shadow: 0 0 10px #2dd4bf66;
+}
+
+#statusDot.offline {
+    background: var(--red);
+}
+
+#connectionStatus {
+    font-size: 13px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 22px;
+    min-width: 0;
+}
+
+.card-label {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.card-value {
+    font-size: 34px;
+    font-weight: 600;
+    margin: 10px 0;
+}
+
+.card-description {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.green {
+    color: var(--green);
+}
+
+.red {
+    color: var(--red);
+}
+
+.blue {
+    color: var(--blue);
+}
+
+.yellow {
+    color: var(--yellow);
+}
+
+.purple {
+    color: var(--purple);
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.investigation {
+    display: grid;
+    grid-template-columns: 35% 1fr;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+button,
+select,
+input,
+textarea {
+    background: #0b1423;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 11px 14px;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+button,
+select {
+    cursor: pointer;
+}
+
+button:hover {
+    border-color: var(--green);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+input:focus,
+textarea:focus,
+select:focus,
+button:focus-visible {
+    border-color: var(--green);
+}
+
+.primary {
+    background: var(--green);
+    color: #062822;
+    font-weight: 600;
+    border: none;
+}
+
+.primary:hover {
+    background: #5eead4;
+}
+
+#privacyButton.enabled {
+    background: #123332;
+    color: var(--green);
+    border-color: var(--green);
+}
+
+.chart-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.chart-box {
+    height: 280px;
+    position: relative;
+}
+
+.chart-large {
+    height: 320px;
+    position: relative;
+}
+
+.donut {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: var(--border);
+    display: grid;
+    place-items: center;
+}
+
+.donut-inner {
+    background: var(--card);
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.donut-inner strong {
+    font-size: 25px;
+}
+
+.legend {
+    min-width: 150px;
+}
+
+.legend-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+.progress {
+    height: 8px;
+    background: var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 10px 0 20px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--blue);
+    border-radius: 8px;
+    transition: width 0.4s;
+}
+
+.rule-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.health-grid {
+    display: grid;
+    grid-template-columns: repeat(5,minmax(0,1fr));
+    gap: 20px;
+}
+
+.health-grid strong {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.indicator {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.indicator:last-child {
+    border-bottom: none;
+}
+
+.alert-item {
+    width: 100%;
+    text-align: left;
+    padding: 15px;
+    margin-bottom: 12px;
+    background: #0b1423;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.alert-item.active {
+    border-color: var(--green);
+    background: #102d30;
+}
+
+.alert-title {
+    font-weight: 600;
+    margin: 8px 0;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.High,
+.Critical {
+    background: #401f2c;
+    color: var(--red);
+}
+
+.Medium {
+    background: #40351d;
+    color: var(--yellow);
+}
+
+.Low {
+    background: #16304a;
+    color: var(--blue);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 45px 15px;
+}
+
+.empty-icon {
+    color: var(--green);
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.scroll {
+    overflow: auto;
+    max-height: 420px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th {
+    background: #0d1728;
+    color: var(--muted);
+    position: sticky;
+    top: 0;
+    text-align: left;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+td,
+th {
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    font-family: Consolas, monospace;
+    white-space: nowrap;
+}
+
+tr:hover td {
+    background: #16243a;
+}
+
+.success {
+    color: var(--green);
+}
+
+.failure {
+    color: var(--red);
+}
+
+.filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.filters input {
+    flex: 1;
+    min-width: 180px;
+}
+
+textarea {
+    width: 100%;
+    resize: vertical;
+    margin: 12px 0;
+}
+
+form {
+    margin-top: 20px;
+}
+
+#msg {
+    margin-left: 12px;
+    color: var(--green);
+    font-size: 13px;
+}
+
+#queue {
+    max-height: 450px;
+    overflow: auto;
+}
+
+#info {
+    overflow-wrap: anywhere;
+}
+
+#privacyNotice,
+#chartWarning,
+#draftNotice {
+    padding: 14px;
+    border-radius: 8px;
+    background: #302816;
+    color: var(--yellow);
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+footer {
+    color: var(--muted);
+    font-size: 12px;
+    padding: 25px 0;
+    text-align: center;
+}
+
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #34445d;
+    border-radius: 8px;
+}
+
+@media(max-width:1100px) {
+
+    .cards {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .layout,
+    .investigation {
+        grid-template-columns: 1fr;
+    }
+
+    .health-grid {
+        grid-template-columns: repeat(3,1fr);
+    }
+}
+
+@media(max-width:760px) {
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 18px;
+        display: block;
+    }
+
+    .sidebar-footer,
+    .nav-title {
+        display: none;
+    }
+
+    .subtitle {
+        margin-bottom: 15px;
+    }
+
+    .nav-item {
+        display: inline-block;
+        padding: 9px;
+        font-size: 12px;
+    }
+
+    main {
+        margin-left: 0;
+        padding: 16px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .cards {
+        gap: 12px;
+    }
+
+    .card-value {
+        font-size: 27px;
+    }
+
+    .health-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+#threatPanel {
+    background: #0b1423;
+    border: 1px solid #293b54;
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 24px;
+}
+
+#threatPanel h2 {
+    margin: 0;
+}
+
+.threat-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.threat-box {
+    background: #111c2e;
+    border: 1px solid #243247;
+    padding: 16px;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+.threat-box strong {
+    color: #60a5fa;
+    font-size: 15px;
+}
+
+#abuseScore {
+    font-size: 24px;
+}
+
+#threatMessage {
+    margin-bottom: 0;
+    font-size: 13px;
+}
+
+@media(max-width:760px) {
+
+    .threat-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* Historical Event Explorer */
+
+.history-filters {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.history-filters label {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.history-filters input,
+.history-filters select {
+    width: 100%;
+    min-width: 0;
+}
+
+input[type="date"] {
+    color-scheme: dark;
+}
+
+.history-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.history-stats {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.history-box {
+    background: #0b1423;
+    border: 1px solid #243247;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.history-box .card-value {
+    font-size: 28px;
+    margin-bottom: 0;
+}
+
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+#historyTable {
+    max-height: 500px;
+    margin-top: 14px;
+}
+
+@media(max-width:1000px) {
+
+    .history-filters {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+}
+
+@media(max-width:600px) {
+
+    .history-filters,
+    .history-stats {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* AI SOC COPILOT */
+
+#copilotPanel {
+    background: linear-gradient(
+        135deg,
+        #131c34,
+        #101927
+    );
+
+    border: 1px solid #514078;
+    border-radius: 14px;
+    padding: 22px;
+    margin: 24px 0;
+}
+
+#copilotPanel h2 {
+    color: #c4b5fd;
+    margin-bottom: 5px;
+}
+
+.ai-button {
+    background: #8b5cf6;
+    color: white;
+    border: none;
+    font-weight: 600;
+    padding: 12px 20px;
+    transition: 0.2s;
+}
+
+.ai-button:hover {
+    background: #7c3aed;
+}
+
+.ai-button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+#aiStatus {
+    font-size: 13px;
+    color: #aab8cf;
+    margin-top: 18px;
+}
+
+.ai-stats {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.ai-stat {
+    background: #0b1423;
+    border: 1px solid #30405a;
+    padding: 16px;
+    border-radius: 10px;
+}
+
+.ai-stat strong {
+    font-size: 20px;
+    color: #c4b5fd;
+}
+
+#aiResponse {
+    background: #0b1423;
+    border: 1px solid #293b54;
+    border-radius: 10px;
+    padding: 20px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.8;
+    font-size: 14px;
+    color: #d3deef;
+}
+
+#aiSource {
+    color: #a78bfa;
+    font-size: 12px;
+}
+
+.ai-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.ai-disclaimer {
+    color: #fbbf24;
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+#aiLoading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 0;
+    font-size: 14px;
+    color: #c4b5fd;
+}
+
+.ai-loader {
+    width: 22px;
+    height: 22px;
+    border: 3px solid #39445f;
+    border-top-color: #a78bfa;
+    border-radius: 50%;
+    animation: aiSpin 0.8s linear infinite;
+}
+
+@keyframes aiSpin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+@media(max-width:760px) {
+
+    .ai-stats {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* AI CHATBOT */
+
+#socChat {
+    background: linear-gradient(
+        145deg,
+        #111c2e,
+        #10172a
+    );
+
+    border: 1px solid #514078;
+    padding: 25px;
+}
+
+.chat-title {
+    font-size: 22px;
+    color: #c4b5fd;
+    margin-bottom: 8px;
+}
+
+#chatNav {
+    color: #c4b5fd;
+}
+
+.chat-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 24px 0;
+}
+
+.suggestion {
+    background: #1c2340;
+    border: 1px solid #3d4164;
+    border-radius: 20px;
+    color: #c4b5fd;
+    padding: 9px 16px;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.suggestion:hover {
+    background: #302653;
+    border-color: #a78bfa;
+}
+
+#chatMessages {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 250px;
+    max-height: 550px;
+    overflow-y: auto;
+    padding: 20px;
+    background: #090f1b;
+    border: 1px solid #243247;
+    border-radius: 12px;
+}
+
+.chat-message {
+    max-width: 85%;
+    padding: 16px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.chat-message.user {
+    background: #5035a1;
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 3px;
+}
+
+.chat-message.assistant {
+    background: #152136;
+    border: 1px solid #293b54;
+    color: #e4eaf3;
+    align-self: flex-start;
+    border-bottom-left-radius: 3px;
+}
+
+.chat-message.error {
+    background: #371d2b;
+    border: 1px solid #743648;
+    color: #fb7185;
+    align-self: flex-start;
+}
+
+.chat-name {
+    font-weight: 600;
+    font-size: 12px;
+    margin-bottom: 8px;
+    color: #c4b5fd;
+}
+
+.chat-content {
+    white-space: pre-wrap;
+}
+
+.chat-source {
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 14px;
+}
+
+.chat-time {
+    font-size: 11px;
+    opacity: 0.75;
+    margin-top: 8px;
+}
+
+.chat-table {
+    margin-top: 14px;
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+.chat-table table {
+    min-width: 240px;
+}
+
+.chat-table td {
+    font-size: 13px;
+}
+
+#chatForm {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+#chatInput {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    font-size: 14px;
+    background: #090f1b;
+}
+
+#chatInput:focus {
+    border-color: #a78bfa;
+}
+
+#sendChat {
+    background: #8b5cf6;
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    font-weight: 600;
+}
+
+#sendChat:hover {
+    background: #7c3aed;
+}
+
+#chatThinking {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #c4b5fd;
+    font-size: 13px;
+    padding: 15px 0;
+}
+
+.chat-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+@media(max-width:760px) {
+
+    #socChat {
+        padding: 15px;
+    }
+
+    .chat-message {
+        max-width: 96%;
+    }
+
+    #chatMessages {
+        padding: 12px;
+    }
+
+    #sendChat {
+        padding: 12px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        Sentinel<span>X</span>
+    </div>
+
+    <div class="subtitle">
+        SECURITY OPERATIONS
+    </div>
+
+    <div class="nav-title">
+        MONITORING
+    </div>
+
+    <a class="nav-item active" href="#overview">
+        Dashboard
+    </a>
+
+    <a class="nav-item" href="#healthPanel" id="healthNav">
+        System health
+    </a>
+
+    <a class="nav-item" href="#alerts">
+        Security alerts
+    </a>
+
+    <a class="nav-item" href="#logs">
+        Event explorer
+    </a>
+
+    <a class="nav-item"
+   id="historyNav"
+   href="#history">
+
+    Historical events
+
+</a>
+
+    <div class="nav-title">
+        ANALYSIS
+    </div>
+
+    <a class="nav-item"
+   href="#socChat"
+   id="chatNav">
+
+    ✦ AI SOC Copilot
+
+</a>
+
+    <a class="nav-item" href="#analytics">
+        Security analytics
+    </a>
+
+    <a class="nav-item" href="#indicators">
+        Activity indicators
+    </a>
+
+    <a class="nav-item" href="#rules">
+        Detection rules
+    </a>
+
+    <a class="nav-item" href="#investigation">
+        Investigations
+    </a>
+
+    <div class="sidebar-footer">
+        SentinelX v1.1<br>
+        Local SOC Environment
+    </div>
+
+</aside>
+
+
+<!-- MAIN DASHBOARD -->
+
+<main id="overview">
+
+    <div class="topbar">
+
+        <div>
+
+            <h1>Security overview</h1>
+
+            <div class="muted" id="sourceLabel">
+                Authentication monitoring
+            </div>
+
+        </div>
+
+        <div class="monitor">
+
+            <span id="statusDot"></span>
+
+            <span id="connectionStatus">
+                Connecting...
+            </span>
+
+            <button id="privacyButton" type="button">
+                Privacy off
+            </button>
+
+            <span id="currentUser"
+      class="muted">
+</span>
+
+<button id="logoutButton" type="button">
+
+    Logout
+
+</button>
+
+            <button id="refreshButton" type="button">
+                Refresh
+            </button>
+
+        </div>
+
+    </div>
+
+    <div id="privacyNotice" hidden>
+
+        Privacy mode enabled. Accounts, hostnames,
+        IP addresses and investigation notes are hidden.
+
+    </div>
+
+    <div id="draftNotice" hidden>
+
+        Unsaved investigation. Dashboard data refresh is paused.
+        Collector health monitoring remains active.
+
+    </div>
+
+    <div id="chartWarning" hidden>
+
+        Chart.js could not be loaded or a chart failed to render.
+        Check your internet connection and browser console.
+
+    </div>
+
+
+    <!-- SYSTEM HEALTH -->
+
+    <section class="card"
+             id="healthPanel"
+             style="margin-bottom:22px;">
+
+        <h2>System health</h2>
+
+        <div class="health-grid">
+
+            <div>
+
+                <div class="card-label">
+                    Collector health
+                </div>
+
+                <strong id="collectorStatus">
+                    Checking...
+                </strong>
+
+            </div>
+
+            <div>
+
+                <div class="card-label">
+                    Snapshot age
+                </div>
+
+                <strong id="collectorAge">
+                    —
+                </strong>
+
+            </div>
+
+            <div>
+
+                <div class="card-label">
+                    Collection interval
+                </div>
+
+                <strong>30 seconds</strong>
+
+            </div>
+
+            <div>
+
+                <div class="card-label">
+                    Dashboard refresh
+                </div>
+
+                <strong>15 seconds</strong>
+
+            </div>
+
+            <div>
+
+                <div class="card-label">
+                    Data source
+                </div>
+
+                <strong>Windows Security</strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- STATISTICS CARDS -->
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="card-label">
+                Total events
+            </div>
+
+            <div class="card-value blue" id="totalEvents">
+                —
+            </div>
+
+            <div class="card-description">
+                Latest authentication records
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-label">
+                Successful logins
+            </div>
+
+            <div class="card-value green" id="successCount">
+                —
+            </div>
+
+            <div class="card-description">
+                Successful authentication
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-label">
+                Failed logins
+            </div>
+
+            <div class="card-value red" id="failureCount">
+                —
+            </div>
+
+            <div class="card-description">
+                Failed authentication
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-label">
+                Detected alerts
+            </div>
+
+            <div class="card-value yellow" id="alertCount">
+                —
+            </div>
+
+            <div class="card-description">
+                Current detection matches
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- AUTHENTICATION DISTRIBUTION -->
+
+    <div class="layout">
+
+        <section class="card">
+
+            <h2>Authentication distribution</h2>
+
+            <div class="chart-container">
+
+                <div class="donut" id="donut">
+
+                    <div class="donut-inner">
+
+                        <strong id="successRate">
+                            —
+                        </strong>
+
+                        <span class="muted">
+                            Success rate
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="legend">
+
+                    <div class="legend-item">
+
+                        <span class="green">
+                            Successful
+                        </span>
+
+                        <strong id="legendSuccess">
+                            —
+                        </strong>
+
+                    </div>
+
+                    <div class="legend-item">
+
+                        <span class="red">
+                            Failed
+                        </span>
+
+                        <strong id="legendFailure">
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DETECTION CONFIGURATION -->
+
+        <section class="card" id="rules">
+
+            <h2>Detection configuration</h2>
+
+            <div class="rule-row">
+
+                <span class="muted">
+                    Failure threshold
+                </span>
+
+                <select id="threshold"
+                        aria-label="Failure threshold">
+                </select>
+
+            </div>
+
+            <p>Correlation window of 5 minutes</p>
+
+            <div class="rule-row">
+
+                <span class="muted">
+                    IP correlation coverage
+                </span>
+
+                <span id="coverage">
+                    —
+                </span>
+
+            </div>
+
+            <div class="progress">
+
+                <div class="progress-fill"
+                     id="coverageBar"
+                     style="width:0%">
+                </div>
+
+            </div>
+
+            <div class="muted" id="ruleDescription">
+                Loading detection rules...
+            </div>
+
+            <p id="lastUpdated">
+                Waiting for data...
+            </p>
+
+        </section>
+
+    </div>
+
+
+    <!-- ACTIVITY INDICATORS -->
+
+    <section class="card"
+             id="indicators"
+             style="margin-bottom:22px;">
+
+        <h2>Activity indicators</h2>
+
+        <div class="indicator">
+
+            <span>Repeated authentication failure alerts</span>
+
+            <strong id="repeatedFailures">—</strong>
+
+        </div>
+
+        <div class="indicator">
+
+            <span>Successful logins following repeated failures</span>
+
+            <strong id="suspiciousSuccess">—</strong>
+
+        </div>
+
+        <div class="indicator">
+
+            <span>Accounts with failed authentication</span>
+
+            <strong id="failedAccounts">—</strong>
+
+        </div>
+
+        <div class="indicator">
+
+            <span>Remote interactive logon events</span>
+
+            <strong id="remoteLogins">—</strong>
+
+        </div>
+
+        <div class="indicator">
+
+            <span>High-severity alerts</span>
+
+            <strong id="highAlerts">—</strong>
+
+        </div>
+
+        <div class="indicator">
+
+            <span>Unreviewed alerts</span>
+
+            <strong id="unreviewedAlerts">—</strong>
+
+        </div>
+
+        <p class="muted">
+            Indicators cover the current snapshot.
+            Individual events require investigation before
+            they can be classified as malicious.
+        </p>
+
+    </section>
+
+
+    <!-- SECURITY ANALYTICS -->
+
+    <section class="card"
+             id="analytics"
+             style="margin-bottom:22px;">
+
+        <div class="rule-row">
+
+            <h2>Authentication activity</h2>
+
+            <select id="timeRange"
+                    aria-label="Analytics time range">
+
+                <option value="1">Last 1 hour</option>
+
+                <option value="6">Last 6 hours</option>
+
+                <option value="24">Last 24 hours</option>
+
+                <option value="72">Last 3 days</option>
+
+                <option value="0" selected>
+                    All available events
+                </option>
+
+            </select>
+
+        </div>
+
+        <p class="muted" id="timelineSummary"></p>
+
+        <div class="chart-large">
+
+            <canvas id="activityChart"></canvas>
+
+        </div>
+
+    </section>
+
+
+    <div class="layout">
+
+        <section class="card">
+
+            <h2>Most active accounts</h2>
+
+            <div class="chart-box">
+
+                <canvas id="userChart"></canvas>
+
+            </div>
+
+        </section>
+
+        <section class="card">
+
+            <h2>Top source IP addresses</h2>
+
+            <div class="chart-box">
+
+                <canvas id="ipChart"></canvas>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <div class="layout">
+
+        <section class="card">
+
+            <h2>Logon type distribution</h2>
+
+            <div class="chart-box">
+
+                <canvas id="logonChart"></canvas>
+
+            </div>
+
+        </section>
+
+        <section class="card">
+
+            <h2>Alert severity distribution</h2>
+
+            <div class="chart-box">
+
+                <canvas id="severityChart"></canvas>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- ALERT MANAGEMENT -->
+
+    <div class="investigation">
+
+        <section class="card" id="alerts">
+
+            <h2 id="count">Alert queue</h2>
+
+            <div id="queue"></div>
+
+        </section>
+
+        <section class="card" id="investigation">
+
+            <h2>Incident investigation</h2>
+
+            <div id="empty" class="empty-state">
+
+                <div class="empty-icon">✓</div>
+
+                <strong id="emptyTitle">
+                    Loading events...
+                </strong>
+
+                <p id="emptyText"></p>
+
+            </div>
+
+            <article id="case" hidden>
+
+                <span id="severity" class="badge"></span>
+
+                <p id="tag"></p>
+
+                <h2 id="title"></h2>
+
+                <p id="info"></p>
+
+                <div id="trail" class="scroll"></div>
+
+                <!-- MITRE ATT&CK Investigation Panel -->
+
+                <!-- THREAT INTELLIGENCE PANEL -->
+
+                <!-- AI SOC COPILOT -->
+
+<div id="copilotPanel">
+
+    <div class="rule-row">
+
+        <div>
+
+            <h2>AI SOC Copilot</h2>
+
+            <span class="muted">
+                Local AI · Qwen 2.5 3B
+            </span>
+
+        </div>
+
+        <button
+            id="analyseAI"
+            class="ai-button"
+            type="button">
+
+            ✦ Analyse with AI
+
+        </button>
+
+    </div>
+
+    <p id="aiStatus">
+
+        Generate an evidence-based incident assessment
+        and prioritise investigation steps.
+
+    </p>
+
+    <div id="aiLoading" hidden>
+
+        <div class="ai-loader"></div>
+
+        <span>Analysing security evidence...</span>
+
+    </div>
+
+    <div id="aiResults" hidden>
+
+        <div class="ai-stats">
+
+            <div class="ai-stat">
+
+                <div class="card-label">
+                    Failed attempts
+                </div>
+
+                <strong id="aiFailures">—</strong>
+
+            </div>
+
+            <div class="ai-stat">
+
+                <div class="card-label">
+                    Duration
+                </div>
+
+                <strong id="aiDuration">—</strong>
+
+            </div>
+
+            <div class="ai-stat">
+
+                <div class="card-label">
+                    Evidence records
+                </div>
+
+                <strong id="aiRecords">—</strong>
+
+            </div>
+
+        </div>
+
+        <div id="aiResponse"></div>
+
+        <p id="aiSource"></p>
+
+        <div class="ai-actions">
+
+            <button
+                id="copyAnalysis"
+                type="button">
+
+                Copy analysis
+
+<button
+    id="downloadAnalysis"
+    type="button">
+
+    Download TXT
+
+</button>
+
+<button
+    id="downloadPDF"
+    type="button"
+    class="primary">
+
+    Download PDF
+
+</button>
+
+        </div>
+
+        <p class="ai-disclaimer">
+
+            AI-assisted investigation.
+            Analyst verification required.
+
+        </p>
+
+    </div>
+
+</div>
+
+<div id="threatPanel">
+
+    <div class="rule-row">
+
+        <h2>Threat intelligence</h2>
+
+        <button
+            type="button"
+            id="checkReputation"
+            class="primary">
+
+            Check IP reputation
+
+        </button>
+
+    </div>
+
+    <p id="threatMessage">
+
+        Check the source IP against AbuseIPDB.
+
+    </p>
+
+    <div id="threatResults" hidden>
+
+        <div class="threat-grid">
+
+            <div class="threat-box">
+
+                <div class="card-label">
+                    Abuse confidence
+                </div>
+
+                <strong id="abuseScore">—</strong>
+
+            </div>
+
+            <div class="threat-box">
+
+                <div class="card-label">
+                    Reputation
+                </div>
+
+                <strong id="reputation">—</strong>
+
+            </div>
+
+            <div class="threat-box">
+
+                <div class="card-label">
+                    Country
+                </div>
+
+                <strong id="threatCountry">—</strong>
+
+            </div>
+
+            <div class="threat-box">
+
+                <div class="card-label">
+                    Total reports
+                </div>
+
+                <strong id="totalReports">—</strong>
+
+            </div>
+
+            <div class="threat-box">
+
+                <div class="card-label">
+                    Internet service provider
+                </div>
+
+                <strong id="threatISP">—</strong>
+
+            </div>
+
+            <div class="threat-box">
+
+                <div class="card-label">
+                    Last reported
+                </div>
+
+                <strong id="lastReported">—</strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div id="mitrePanel" hidden>
+
+    <div class="mitre-heading">
+
+        <h2>MITRE ATT&CK</h2>
+
+        <span id="mitreRuleId"></span>
+
+    </div>
+
+    <div class="mitre-grid">
+
+        <div class="mitre-box">
+
+            <div class="card-label">
+                Technique ID
+            </div>
+
+            <strong id="mitreId"></strong>
+
+        </div>
+
+        <div class="mitre-box">
+
+            <div class="card-label">
+                Technique
+            </div>
+
+            <strong id="mitreName"></strong>
+
+        </div>
+
+        <div class="mitre-box">
+
+            <div class="card-label">
+                Tactic
+            </div>
+
+            <strong id="mitreTactic"></strong>
+
+        </div>
+
+    </div>
+
+    <h3>Detection explanation</h3>
+
+    <p id="mitreDescription"></p>
+
+    <div id="relatedTechnique" hidden>
+
+        <h3>Related technique</h3>
+
+        <a id="relatedLink"
+           target="_blank"
+           rel="noopener noreferrer">
+        </a>
+
+        <p id="relatedCondition"></p>
+
+    </div>
+
+    <h3>Potential false positives</h3>
+
+    <ul id="falsePositiveList"></ul>
+
+    <h3>Investigation playbook</h3>
+
+    <ol id="recommendationList"></ol>
+
+    <a id="mitreReference"
+       target="_blank"
+       rel="noopener noreferrer">
+
+        View official MITRE ATT&CK reference ↗
+
+    </a>
+
+</div>
+
+                <form id="reviewForm">
+
+                    <label>
+
+                        Investigation status
+
+                        <select id="status">
+
+                            <option>Investigating</option>
+
+                            <option>Escalated</option>
+
+                            <option>Closed as benign</option>
+
+                        </select>
+
+                    </label>
+
+                    <textarea
+                        id="note"
+                        rows="5"
+                        maxlength="1500"
+                        required
+                        aria-label="Investigation notes"
+                        placeholder="Record findings, evidence and recommended actions..."
+                    ></textarea>
+
+                    <button class="primary"
+                            id="saveButton">
+
+                        Save review
+
+                    </button>
+
+                    <span id="msg"
+                          role="status"></span>
+
+                </form>
+
+                <p id="privateReview" hidden>
+
+                    Investigation notes are hidden in privacy mode.
+
+                </p>
+
+            </article>
+
+        </section>
+
+    </div>
+
+
+    <!-- EVENT EXPLORER -->
+
+    <section class="card" id="logs">
+
+        <h2 id="total">Event explorer</h2>
+
+        <div class="filters">
+
+            <input
+                type="search"
+                id="search"
+                aria-label="Search security events"
+                placeholder="Search account, IP, hostname or event ID..."
+            >
+
+            <select id="resultFilter"
+                    aria-label="Authentication result">
+
+                <option value="all">
+                    All results
+                </option>
+
+                <option value="success">
+                    Successful
+                </option>
+
+                <option value="failure">
+                    Failed
+                </option>
+
+            </select>
+
+            <select id="logonFilter"
+                    aria-label="Logon type">
+
+                <option value="all">
+                    All logon types
+                </option>
+
+            </select>
+
+        </div>
+
+        <div id="all" class="scroll"></div>
+
+    </section>
+
+    <!-- HISTORICAL EVENT EXPLORER -->
+
+<section class="card"
+         id="history"
+         style="margin-top:22px;">
+
+    <div class="rule-row">
+
+        <h2>Historical event explorer</h2>
+
+        <span class="muted">
+            SQLite archive
+        </span>
+
+    </div>
+
+    <p>
+        Search archived Windows authentication events.
+        Dates are interpreted in UTC.
+    </p>
+
+    <div class="history-filters">
+
+        <div>
+
+            <label for="historyStart">
+                Start date
+            </label>
+
+            <input
+                type="date"
+                id="historyStart"
+            >
+
+        </div>
+
+        <div>
+
+            <label for="historyEnd">
+                End date
+            </label>
+
+            <input
+                type="date"
+                id="historyEnd"
+            >
+
+        </div>
+
+        <div>
+
+            <label for="historyAccount">
+                Account
+            </label>
+
+            <input
+                type="search"
+                id="historyAccount"
+                placeholder="Search account..."
+            >
+
+        </div>
+
+        <div>
+
+            <label for="historyResult">
+                Authentication result
+            </label>
+
+            <select id="historyResult">
+
+                <option value="all">
+                    All results
+                </option>
+
+                <option value="success">
+                    Successful
+                </option>
+
+                <option value="failure">
+                    Failed
+                </option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+    <div class="history-actions">
+
+        <button class="primary"
+                id="searchHistory">
+
+            Search archive
+
+        </button>
+
+        <button id="resetHistory">
+
+            Reset filters
+
+        </button>
+
+    </div>
+
+    <div class="history-stats">
+
+        <div class="history-box">
+
+            <div class="card-label">
+                Matching events
+            </div>
+
+            <div class="card-value blue"
+                 id="historyTotal">
+                —
+            </div>
+
+        </div>
+
+        <div class="history-box">
+
+            <div class="card-label">
+                Successful logins
+            </div>
+
+            <div class="card-value green"
+                 id="historySuccess">
+                —
+            </div>
+
+        </div>
+
+        <div class="history-box">
+
+            <div class="card-label">
+                Failed logins
+            </div>
+
+            <div class="card-value red"
+                 id="historyFailure">
+                —
+            </div>
+
+        </div>
+
+    </div>
+
+    <p id="historyMessage"
+       class="muted">
+
+        Loading historical records...
+
+    </p>
+
+    <div id="historyTable"
+         class="scroll">
+    </div>
+
+    <div class="pagination">
+
+        <button id="previousPage">
+            ← Previous
+        </button>
+
+        <span id="pageInfo"
+              class="muted">
+            Page 1
+        </span>
+
+        <button id="nextPage">
+            Next →
+        </button>
+
+    </div>
+
+</section>
+
+<!-- CONVERSATIONAL SOC COPILOT -->
+
+<section class="card"
+         id="socChat"
+         style="margin-top:22px;">
+
+    <div class="rule-row">
+
+        <div>
+
+            <h2 class="chat-title">
+                ✦ SentinelX Copilot
+            </h2>
+
+            <div class="muted">
+                Qwen 2.5 3B · Local AI · SQLite Archive
+            </div>
+
+        </div>
+
+        <button id="clearChat" type="button">
+
+            Clear conversation
+
+        </button>
+
+    </div>
+
+    <div class="chat-suggestions">
+
+        <button type="button" class="suggestion">
+            Summarise the last 24 hours
+        </button>
+
+        <button type="button" class="suggestion">
+            Show failed logins
+        </button>
+
+        <button type="button" class="suggestion">
+            Which accounts are most active?
+        </button>
+
+        <button type="button" class="suggestion">
+            Show remote logins
+        </button>
+
+        <button type="button" class="suggestion">
+            Show logon type distribution
+        </button>
+
+        <button type="button" class="suggestion">
+            Show latest events
+        </button>
+
+    </div>
+
+    <div id="chatMessages"
+         aria-live="polite">
+    </div>
+
+    <div id="chatThinking" hidden>
+
+        <div class="ai-loader"></div>
+
+        <span>
+            Analysing historical security events...
+        </span>
+
+    </div>
+
+    <form id="chatForm">
+
+        <input
+            type="text"
+            id="chatInput"
+            maxlength="500"
+            autocomplete="off"
+            placeholder="Ask SentinelX about your security events..."
+            required
+        >
+
+        <button
+            type="submit"
+            id="sendChat">
+
+            Send ➤
+
+        </button>
+
+    </form>
+
+    <div class="chat-footer">
+
+        <span id="chatContext">
+
+            No previous time range
+
+        </span>
+
+        <span>
+
+            AI-assisted · Verify important findings
+
+        </span>
+
+    </div>
+
+</section>
+
+    <footer>
+
+        SentinelX · Security Operations Center ·
+        Event timestamps in UTC
+
+    </footer>
+
+</main>
+
+
+<script>
+
+// ==========================================
+// APPLICATION CONFIGURATION
+// ==========================================
+
+const el = id => document.getElementById(id);
+
+const windowsMode = location.port === '8001';
+
+let cases = [];
+let events = [];
+let selected = null;
+
+let refreshing = false;
+let dirty = false;
+let saving = false;
+let privacyMode = false;
+
+let currentThreshold = '5';
+
+const charts = {};
+
+const aliases = {
+    user: new Map(),
+    ip: new Map(),
+    host: new Map()
+};
+
+const logonNames = {
+    '0': 'System',
+    '2': 'Interactive',
+    '3': 'Network',
+    '4': 'Batch',
+    '5': 'Service',
+    '7': 'Unlock',
+    '8': 'Network cleartext',
+    '9': 'New credentials',
+    '10': 'Remote interactive',
+    '11': 'Cached interactive',
+    '12': 'Cached remote interactive',
+    '13': 'Cached unlock'
+};
+
+
+// ==========================================
+// HELPER FUNCTIONS
+// ==========================================
+
+function add(parent, type, value) {
+
+    const node = document.createElement(type);
+
+    node.textContent = value;
+
+    parent.append(node);
+
+    return node;
+}
+
+
+function formatTime(time) {
+
+    return time.slice(0, 19).replace('T', ' ');
+
+}
+
+
+// ==========================================
+// PRIVACY MODE
+// ==========================================
+
+function maskValue(value, type) {
+
+    if (!privacyMode || !value || value === '-') {
+
+        return value || '-';
+
+    }
+
+    const map = aliases[type];
+
+    const labels = {
+        user: 'Account',
+        ip: 'IP',
+        host: 'Device'
+    };
+
+    if (!map.has(value)) {
+
+        map.set(
+            value,
+            labels[type] + '-' +
+            String(map.size + 1).padStart(3, '0')
+        );
+
+    }
+
+    return map.get(value);
+
+}
+
+
+function displayValue(event, key) {
+
+    const value = event[key] ?? '-';
+
+    if (key === 'time') {
+
+        return formatTime(value);
+
+    }
+
+    if (key === 'logon') {
+
+        return logonNames[value] || value;
+
+    }
+
+    if (['user', 'ip', 'host'].includes(key)) {
+
+        return maskValue(value, key);
+
+    }
+
+    return value;
+
+}
+
+
+el('privacyButton').onclick = () => {
+
+    if (dirty || saving) {
+
+        alert('Save your investigation before switching privacy mode.');
+
+        return;
+
+    }
+
+    privacyMode = !privacyMode;
+
+    if (windowsMode) {
+
+    resetChat();
+
+    el('socChat').hidden = privacyMode;
+
+    el('chatNav').hidden = privacyMode;
+
+}
+
+    el('privacyButton').textContent =
+        privacyMode ? 'Privacy on' : 'Privacy off';
+
+    el('privacyButton').classList.toggle(
+        'enabled',
+        privacyMode
+    );
+
+    el('privacyNotice').hidden = !privacyMode;
+
+    el('search').value = '';
+
+    if (windowsMode) {
+
+    el('historyAccount').value = '';
+
+    el('historyAccount').disabled = privacyMode;
+
+    historyFilters.account = '';
+
+    renderHistoryTable();
+
+    if (!historyLoading) {
+
+        loadHistory(0, true);
+
+    }
+
+}
+
+    renderEvents();
+
+    show(selected);
+
+    renderAnalytics();
+
+};
+
+
+// ==========================================
+// EVENT TABLES
+// ==========================================
+
+function table(id, rows, keys) {
+
+    const container = el(id);
+
+    const previousScroll = container.scrollTop;
+
+    container.replaceChildren();
+
+    if (!rows.length) {
+
+        add(container, 'p', 'No matching events.');
+
+        return;
+
+    }
+
+    const t = add(container, 'table', '');
+
+    const head = t.createTHead().insertRow();
+
+    const body = t.createTBody();
+
+    const labels = {
+        id: 'Record ID',
+        time: 'Timestamp (UTC)',
+        event: 'Event ID',
+        logon: 'Logon type',
+        user: 'Account',
+        ip: 'Source IP',
+        host: 'Hostname',
+        result: 'Result'
+    };
+
+    keys.forEach(key => {
+
+        add(head, 'th', labels[key] || key);
+
+    });
+
+    for (const event of rows) {
+
+        const row = body.insertRow();
+
+        for (const key of keys) {
+
+            const cell = add(
+                row,
+                'td',
+                displayValue(event, key)
+            );
+
+            if (key === 'result') {
+
+                cell.className = event.result;
+
+            }
+
+        }
+
+    }
+
+    container.scrollTop = previousScroll;
+
+}
+
+
+// ==========================================
+// DASHBOARD STATISTICS
+// ==========================================
+
+function updateStats() {
+
+    const successful = events.filter(
+        e => e.result === 'success'
+    ).length;
+
+    const failed = events.filter(
+        e => e.result === 'failure'
+    ).length;
+
+    const eligible = events.filter(
+        e => windowsMode
+            ? e.eligible
+            : Boolean(e.ip && e.ip !== '-')
+    ).length;
+
+    const rate = events.length
+        ? successful / events.length * 100
+        : 0;
+
+    const coverage = events.length
+        ? eligible / events.length * 100
+        : 0;
+
+    el('totalEvents').textContent = events.length;
+
+    el('successCount').textContent = successful;
+
+    el('failureCount').textContent = failed;
+
+    el('alertCount').textContent = cases.length;
+
+    el('legendSuccess').textContent = successful;
+
+    el('legendFailure').textContent = failed;
+
+    el('successRate').textContent =
+        events.length
+            ? rate.toFixed(1) + '%'
+            : '—';
+
+    el('coverage').textContent =
+        eligible + ' / ' + events.length +
+        ' (' + coverage.toFixed(1) + '%)';
+
+    el('coverageBar').style.width =
+        coverage + '%';
+
+    el('donut').style.background = events.length
+
+        ? `conic-gradient(
+            #2dd4bf 0% ${rate}%,
+            #fb7185 ${rate}% 100%
+          )`
+
+        : '#243247';
+
+    el('ruleDescription').textContent = windowsMode
+
+        ? '2 rules enabled · Repeated failures and failures followed by success'
+
+        : '1 rule enabled · Failures followed by success';
+
+}
+
+
+// ==========================================
+// COLLECTOR HEALTH
+// ==========================================
+
+function updateCollectorHealth(response) {
+
+    if (!windowsMode) return;
+
+    const status = response.headers.get(
+        'X-Collector-Status'
+    ) || 'Unknown';
+
+    const age = response.headers.get(
+        'X-Collector-Age'
+    );
+
+    const colors = {
+
+        Healthy: '#2dd4bf',
+
+        Delayed: '#fbbf24',
+
+        Stale: '#fb7185',
+
+        Unknown: '#94a3b8'
+
+    };
+
+    el('collectorStatus').textContent = status;
+
+    el('collectorStatus').style.color =
+        colors[status] || colors.Unknown;
+
+    el('collectorAge').textContent =
+        age !== null
+            ? age + ' seconds'
+            : 'Unavailable';
+
+}
+
+
+function collectorUnavailable() {
+
+    if (!windowsMode) return;
+
+    el('collectorStatus').textContent =
+        'Unknown';
+
+    el('collectorStatus').style.color =
+        '#94a3b8';
+
+    el('collectorAge').textContent =
+        'Unavailable';
+
+}
+
+
+// ==========================================
+// ACTIVITY INDICATORS
+// ==========================================
+
+function setIndicator(id, value, color) {
+
+    el(id).textContent = value;
+
+    el(id).style.color =
+        value > 0 ? color : '#2dd4bf';
+
+}
+
+
+function updateIndicators() {
+
+    const repeated = cases.filter(
+        item =>
+            item.rule ===
+            'Repeated authentication failures'
+    ).length;
+
+    const suspicious = cases.filter(
+        item =>
+            !item.rule ||
+            item.rule === 'Failures followed by success'
+    ).length;
+
+    const failedUsers = new Set(
+
+        events
+            .filter(e =>
+                e.result === 'failure' &&
+                e.user &&
+                e.user !== '-'
+            )
+            .map(e => e.user.toLowerCase())
+
+    ).size;
+
+    const remote = events.filter(
+        e => ['10', '12'].includes(e.logon)
+    ).length;
+
+    const high = cases.filter(
+        item =>
+            ['High', 'Critical'].includes(
+                item.severity || 'High'
+            )
+    ).length;
+
+    const unreviewed = cases.filter(
+        item => item.status === 'New'
+    ).length;
+
+    if (windowsMode) {
+
+        setIndicator(
+            'repeatedFailures',
+            repeated,
+            '#fbbf24'
+        );
+
+        setIndicator(
+            'remoteLogins',
+            remote,
+            '#60a5fa'
+        );
+
+    } else {
+
+        el('repeatedFailures').textContent = 'N/A';
+
+        el('remoteLogins').textContent = 'N/A';
+
+    }
+
+    setIndicator(
+        'suspiciousSuccess',
+        suspicious,
+        '#fb7185'
+    );
+
+    setIndicator(
+        'failedAccounts',
+        failedUsers,
+        '#fbbf24'
+    );
+
+    setIndicator(
+        'highAlerts',
+        high,
+        '#fb7185'
+    );
+
+    setIndicator(
+        'unreviewedAlerts',
+        unreviewed,
+        '#fbbf24'
+    );
+
+}
+
+
+// ==========================================
+// EVENT FILTERS
+// ==========================================
+
+function populateFilters() {
+
+    const filter = el('logonFilter');
+
+    const previous = filter.value;
+
+    filter.replaceChildren();
+
+    filter.add(
+        new Option('All logon types', 'all')
+    );
+
+    const types = [
+
+        ...new Set(
+            events.map(e => e.logon).filter(Boolean)
+        )
+
+    ].sort((a, b) => Number(a) - Number(b));
+
+    for (const type of types) {
+
+        filter.add(
+
+            new Option(
+                type + ' — ' +
+                (logonNames[type] || 'Other'),
+                type
+            )
+
+        );
+
+    }
+
+    if (types.includes(previous)) {
+
+        filter.value = previous;
+
+    }
+
+    filter.hidden = !windowsMode;
+
+}
+
+
+function renderEvents() {
+
+    const search = el('search').value
+        .trim()
+        .toLowerCase();
+
+    const result = el('resultFilter').value;
+
+    const logon = el('logonFilter').value;
+
+    const filtered = events.filter(event => {
+
+        const searchable = [
+
+            event.id,
+
+            displayValue(event, 'user'),
+
+            displayValue(event, 'host'),
+
+            displayValue(event, 'ip'),
+
+            event.event,
+
+            event.time
+
+        ].join(' ').toLowerCase();
+
+        return (
+
+            searchable.includes(search) &&
+
+            (result === 'all' ||
+                event.result === result) &&
+
+            (logon === 'all' ||
+                event.logon === logon)
+
+        );
+
+    });
+
+    el('total').textContent =
+        'Event explorer (' +
+        filtered.length + ' of ' +
+        events.length + ')';
+
+    const fields = windowsMode
+
+        ? [
+            'id',
+            'time',
+            'event',
+            'logon',
+            'user',
+            'ip',
+            'host',
+            'result'
+          ]
+
+        : [
+            'id',
+            'time',
+            'user',
+            'ip',
+            'host',
+            'result'
+          ];
+
+    table(
+        'all',
+        [...filtered].reverse(),
+        fields
+    );
+
+}
+
+
+// ==========================================
+// ALERT QUEUE
+// ==========================================
+
+function renderQueue() {
+
+    const queue = el('queue');
+
+    queue.replaceChildren();
+
+    el('count').textContent =
+        'Alert queue (' + cases.length + ')';
+
+    if (!cases.length) {
+
+        const box = add(queue, 'div', '');
+
+        box.className = 'empty-state';
+
+        add(
+            box,
+            'div',
+            '✓'
+        ).className = 'empty-icon';
+
+        add(
+            box,
+            'strong',
+            'No matching alerts'
+        );
+
+        add(
+            box,
+            'p',
+            'No events currently match the detection rules.'
+        );
+
+        return;
+
+    }
+
+    for (const alert of cases) {
+
+        const event = alert.evidence.at(-1);
+
+        const button = add(
+            queue,
+            'button',
+            ''
+        );
+
+        button.className =
+            selected?.id === alert.id
+
+                ? 'alert-item active'
+
+                : 'alert-item';
+
+        const severity =
+            alert.severity || 'High';
+
+        const badge = add(
+            button,
+            'span',
+            severity
+        );
+
+        badge.className = 'badge ' + severity;
+
+        add(
+
+            button,
+
+            'div',
+
+            alert.rule ||
+            'Failures followed by success'
+
+        ).className = 'alert-title';
+
+        add(
+
+            button,
+
+            'div',
+
+            displayValue(event, 'user') +
+            ' · ' +
+            displayValue(event, 'host')
+
+        ).className = 'muted';
+
+        add(
+
+            button,
+
+            'div',
+
+            formatTime(event.time)
+
+        ).className = 'muted';
+
+        add(
+
+            button,
+
+            'div',
+
+            alert.status
+
+        ).className = 'muted';
+
+        button.onclick = () => {
+
+            if (saving) return;
+
+            if (selected?.id === alert.id) return;
+
+            if (
+                dirty &&
+                !confirm(
+                    'Discard unsaved investigation notes?'
+                )
+            ) {
+
+                return;
+
+            }
+
+            show(alert);
+
+        };
+
+    }
+
+}
+
+
+// ==========================================
+// INCIDENT INVESTIGATION
+// ==========================================
+
+// ==========================================
+// MITRE ATT&CK INVESTIGATION ENGINE
+// ==========================================
+
+// ==========================================
+// THREAT INTELLIGENCE ENGINE
+// ==========================================
+
+const reputationCache = new Map();
+
+let reputationLoading = false;
+
+
+function renderReputation(data) {
+
+    el('threatResults').hidden = true;
+
+    if (data.status !== 'Success') {
+
+        el('threatMessage').textContent =
+            data.message ||
+            'Reputation information unavailable.';
+
+        el('threatMessage').style.color =
+            '#fbbf24';
+
+        return;
+
+    }
+
+    el('threatResults').hidden = false;
+
+    el('threatMessage').textContent =
+        'Source: AbuseIPDB · Previous 90 days';
+
+    el('threatMessage').style.color =
+        '#94a3b8';
+
+    el('abuseScore').textContent =
+        data.abuse_score + '%';
+
+    el('reputation').textContent =
+        data.reputation;
+
+    el('threatCountry').textContent =
+        data.country || 'Unknown';
+
+    el('totalReports').textContent =
+        data.total_reports ?? 'Unknown';
+
+    el('threatISP').textContent =
+        data.isp || 'Unknown';
+
+    el('lastReported').textContent =
+        data.last_reported
+            ? new Date(
+                data.last_reported
+              ).toLocaleDateString()
+            : 'Unavailable';
+
+    let color = '#2dd4bf';
+
+    if (data.abuse_score >= 75) {
+
+        color = '#fb7185';
+
+    } else if (data.abuse_score >= 25) {
+
+        color = '#fbbf24';
+
+    }
+
+    el('abuseScore').style.color = color;
+
+    el('reputation').style.color = color;
+
+}
+
+
+function resetThreatPanel(alert) {
+
+    el('threatResults').hidden = true;
+
+    el('checkReputation').disabled =
+        privacyMode || reputationLoading;
+
+    if (!alert) return;
+
+    if (privacyMode) {
+
+        el('threatMessage').textContent =
+            'External lookups disabled in privacy mode.';
+
+        return;
+
+    }
+
+    const event = alert.evidence.at(-1);
+
+    const cached = reputationCache.get(event.ip);
+
+    if (
+        cached &&
+        Date.now() - cached.time < 600000
+    ) {
+
+        renderReputation(cached.data);
+
+        return;
+
+    }
+
+    el('threatMessage').textContent =
+        'Check the source IP against AbuseIPDB.';
+
+    el('threatMessage').style.color =
+        '#94a3b8';
+
+}
+
+
+el('checkReputation').onclick = async () => {
+
+    if (
+        !selected ||
+        privacyMode ||
+        reputationLoading
+    ) return;
+
+    const event = selected.evidence.at(-1);
+
+    const selectedId = selected.id;
+
+    const cached = reputationCache.get(event.ip);
+
+    if (
+        cached &&
+        Date.now() - cached.time < 600000
+    ) {
+
+        renderReputation(cached.data);
+
+        return;
+
+    }
+
+    if (!confirm(
+        'Eligible public IP addresses will be sent ' +
+        'to AbuseIPDB. Continue?'
+    )) return;
+
+    reputationLoading = true;
+
+    el('checkReputation').disabled = true;
+
+    el('threatMessage').textContent =
+        'Checking IP reputation...';
+
+    try {
+
+        const response = await fetch(
+
+            '/api/threat-intelligence/' +
+            encodeURIComponent(event.id),
+
+            {
+
+                method: 'POST',
+
+                signal: AbortSignal.timeout(15000)
+
+            }
+
+        );
+
+        if (!response.ok) {
+
+            throw new Error('Lookup failed');
+
+        }
+
+        const data = await response.json();
+
+        if (
+            data.status === 'Success' ||
+            data.status === 'Skipped'
+        ) {
+
+            reputationCache.set(event.ip, {
+
+                data: data,
+
+                time: Date.now()
+
+            });
+
+        }
+
+        if (
+            selected?.id === selectedId &&
+            !privacyMode
+        ) {
+
+            renderReputation(data);
+
+        }
+
+    }
+
+    catch (error) {
+
+        if (
+            selected?.id === selectedId &&
+            !privacyMode
+        ) {
+
+            el('threatMessage').textContent =
+                'Unable to retrieve threat intelligence.';
+
+            el('threatMessage').style.color =
+                '#fb7185';
+
+        }
+
+    }
+
+    finally {
+
+        reputationLoading = false;
+
+        el('checkReputation').disabled =
+            privacyMode;
+
+    }
+
+};
+
+// ==========================================
+// AI SOC COPILOT
+// ==========================================
+
+const aiCache = new Map();
+
+let aiBusy = false;
+
+let currentAnalysis = null;
+
+
+function aiKey(alert) {
+
+    if (!alert) return '';
+
+    return JSON.stringify([
+
+        alert.id,
+
+        currentThreshold,
+
+        alert.evidence.map(
+            event => [event.id, event.time]
+        )
+
+    ]);
+
+}
+
+
+function displayAnalysis(data) {
+
+    currentAnalysis = data;
+
+    el('aiResults').hidden = false;
+
+    el('aiFailures').textContent =
+        data.evidence.failed_attempts;
+
+    el('aiDuration').textContent =
+        data.evidence.duration_seconds + 's';
+
+    el('aiRecords').textContent =
+        data.evidence.record_ids.length;
+
+    el('aiResponse').textContent =
+        data.analysis;
+
+    el('aiSource').textContent =
+        data.source;
+
+    el('aiStatus').textContent =
+        'Assessment generated successfully.';
+
+    el('aiStatus').style.color =
+        '#2dd4bf';
+
+}
+
+
+function resetCopilot(alert) {
+
+    currentAnalysis = null;
+
+    el('aiResults').hidden = true;
+
+    el('aiLoading').hidden = !aiBusy;
+
+    el('analyseAI').disabled =
+        aiBusy || privacyMode;
+
+    if (!alert) return;
+
+    if (privacyMode) {
+
+        el('aiLoading').hidden = true;
+
+        el('aiStatus').textContent =
+            'AI analysis hidden in privacy mode.';
+
+        return;
+
+    }
+
+    const cached = aiCache.get(
+        aiKey(alert)
+    );
+
+    if (cached) {
+
+        displayAnalysis(cached);
+
+        return;
+
+    }
+
+    el('aiStatus').textContent =
+        'Generate an evidence-based incident assessment.';
+
+    el('aiStatus').style.color =
+        '#aab8cf';
+
+}
+
+
+// Generate AI analysis
+
+el('analyseAI').onclick = async () => {
+
+    if (!selected || aiBusy || privacyMode) {
+
+        return;
+
+    }
+
+    const alertId = selected.id;
+
+    const key = aiKey(selected);
+
+    const threshold = currentThreshold;
+
+    aiBusy = true;
+
+    el('analyseAI').disabled = true;
+
+    el('aiLoading').hidden = false;
+
+    el('aiResults').hidden = true;
+
+    el('aiStatus').textContent =
+        'Processing incident evidence...';
+
+    try {
+
+        const response = await fetch(
+
+            '/api/copilot/' +
+
+            encodeURIComponent(alertId) +
+
+            '?threshold=' + threshold,
+
+            {
+
+                method: 'POST',
+
+                signal: AbortSignal.timeout(120000)
+
+            }
+
+        );
+
+        if (!response.ok) {
+
+            throw new Error(
+                'AI analysis unavailable'
+            );
+
+        }
+
+        const data = await response.json();
+
+        if (
+            aiKey(selected) !== key ||
+            privacyMode
+        ) {
+
+            return;
+
+        }
+
+        const expectedRecords =
+            selected.evidence.map(
+                event => String(event.id)
+            );
+
+        const returnedRecords =
+            data.evidence.record_ids.map(String);
+
+        if (
+            JSON.stringify(expectedRecords) !==
+            JSON.stringify(returnedRecords)
+        ) {
+
+            throw new Error(
+                'Incident evidence changed'
+            );
+
+        }
+
+        aiCache.set(key, data);
+
+        displayAnalysis(data);
+
+    }
+
+    catch (error) {
+
+        if (
+            aiKey(selected) === key &&
+            !privacyMode
+        ) {
+
+            el('aiStatus').textContent =
+                'Analysis failed. Refresh the alert and retry.';
+
+            el('aiStatus').style.color =
+                '#fb7185';
+
+        }
+
+        console.error(error);
+
+    }
+
+    finally {
+
+        aiBusy = false;
+
+        el('aiLoading').hidden = true;
+
+        el('analyseAI').disabled = privacyMode;
+
+    }
+
+};
+
+
+// Copy analysis
+
+el('copyAnalysis').onclick = async () => {
+
+    if (!currentAnalysis || privacyMode) {
+
+        return;
+
+    }
+
+    try {
+
+        await navigator.clipboard.writeText(
+            currentAnalysis.analysis
+        );
+
+        el('copyAnalysis').textContent =
+            'Copied!';
+
+        setTimeout(() => {
+
+            el('copyAnalysis').textContent =
+                'Copy analysis';
+
+        }, 2000);
+
+    }
+
+    catch {
+
+        alert('Unable to copy analysis.');
+
+    }
+
+};
+
+
+// Generate downloadable incident report
+
+el('downloadAnalysis').onclick = () => {
+
+    if (!currentAnalysis || privacyMode) {
+
+        return;
+
+    }
+
+    const report = `
+
+SENTINELX
+SECURITY OPERATIONS CENTER
+
+INCIDENT INVESTIGATION REPORT
+
+----------------------------------------
+
+Alert ID: ${currentAnalysis.alert_id}
+
+Severity: ${currentAnalysis.severity}
+
+Generated: ${new Date().toISOString()}
+
+Model: ${currentAnalysis.model}
+
+Assessment source: ${currentAnalysis.source}
+
+----------------------------------------
+
+${currentAnalysis.analysis}
+
+----------------------------------------
+
+VERIFIED EVIDENCE
+
+Failed attempts: ${currentAnalysis.evidence.failed_attempts}
+
+Successful attempts: ${currentAnalysis.evidence.successful_attempts}
+
+Duration: ${currentAnalysis.evidence.duration_seconds} seconds
+
+Record IDs: ${currentAnalysis.evidence.record_ids.join(', ')}
+
+----------------------------------------
+
+Draft report.
+Requires analyst verification.
+
+`;
+
+    const blob = new Blob(
+
+        [report],
+
+        {
+            type: 'text/plain;charset=utf-8'
+        }
+
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement('a');
+
+    link.href = url;
+
+    link.download =
+        'SentinelX_Incident_' +
+        currentAnalysis.alert_id +
+        '.txt';
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    setTimeout(() => {
+
+        URL.revokeObjectURL(url);
+
+    }, 1000);
+
+};
+
+function renderMitre(alert) {
+
+    const panel = el('mitrePanel');
+
+    if (!alert || !alert.mitre) {
+
+        panel.hidden = true;
+
+        return;
+
+    }
+
+    panel.hidden = false;
+
+    const mitre = alert.mitre;
+
+    // Rule information
+
+    el('mitreRuleId').textContent =
+        mitre.rule_id;
+
+    el('mitreId').textContent =
+        mitre.technique_id;
+
+    el('mitreName').textContent =
+        mitre.technique_name;
+
+    el('mitreTactic').textContent =
+        mitre.tactic;
+
+    el('mitreDescription').textContent =
+        mitre.description;
+
+
+    // Official MITRE reference
+
+    el('mitreReference').href =
+        'https://attack.mitre.org/techniques/' +
+        encodeURIComponent(mitre.technique_id) +
+        '/';
+
+
+    // Related technique
+
+    if (mitre.related_technique) {
+
+        const related = mitre.related_technique;
+
+        el('relatedTechnique').hidden = false;
+
+        el('relatedLink').textContent =
+
+            related.id +
+
+            ' — ' +
+
+            related.name +
+
+            ' (' + related.tactic + ')';
+
+        el('relatedLink').href =
+            'https://attack.mitre.org/techniques/' +
+            encodeURIComponent(related.id) +
+            '/';
+
+        el('relatedCondition').textContent =
+            related.condition;
+
+    } else {
+
+        el('relatedTechnique').hidden = true;
+
+    }
+
+
+    // Potential false positives
+
+    const falsePositiveList =
+        el('falsePositiveList');
+
+    falsePositiveList.replaceChildren();
+
+    for (
+        const item of mitre.false_positives || []
+    ) {
+
+        add(
+            falsePositiveList,
+            'li',
+            item
+        );
+
+    }
+
+
+    // Investigation recommendations
+
+    const recommendations =
+        el('recommendationList');
+
+    recommendations.replaceChildren();
+
+    for (
+        const item of mitre.recommendations || []
+    ) {
+
+        add(
+            recommendations,
+            'li',
+            item
+        );
+
+    }
+
+}
+
+function show(alert) {
+
+    selected = alert || null;
+
+    renderMitre(alert);
+
+    resetThreatPanel(alert);
+
+    resetCopilot(alert);
+
+    dirty = false;
+
+    el('draftNotice').hidden = true;
+
+    el('msg').textContent = '';
+
+    el('case').hidden = !alert;
+
+    el('empty').hidden = Boolean(alert);
+
+    renderQueue();
+
+    if (!alert) {
+
+        el('emptyTitle').textContent =
+            'No investigation selected';
+
+        el('emptyText').textContent =
+            'Detected alerts will appear here for investigation.';
+
+        return;
+
+    }
+
+    const event = alert.evidence.at(-1);
+
+    const severity =
+        alert.severity || 'High';
+
+    el('severity').textContent = severity;
+
+    el('severity').className =
+        'badge ' + severity;
+
+    el('tag').textContent =
+        'Alert ID · ' + alert.id;
+
+    el('title').textContent =
+        alert.rule ||
+        'Failures followed by success';
+
+    el('info').textContent =
+
+        'Account: ' +
+        displayValue(event, 'user') +
+
+        ' | IP: ' +
+        displayValue(event, 'ip') +
+
+        ' | Host: ' +
+        displayValue(event, 'host');
+
+    const fields = windowsMode
+
+        ? [
+            'id',
+            'time',
+            'event',
+            'logon',
+            'result'
+          ]
+
+        : [
+            'id',
+            'time',
+            'result'
+          ];
+
+    table(
+        'trail',
+        alert.evidence,
+        fields
+    );
+
+    el('status').value =
+
+        alert.status === 'New'
+
+            ? 'Investigating'
+
+            : alert.status;
+
+    el('reviewForm').hidden = privacyMode;
+
+    el('privateReview').hidden = !privacyMode;
+
+    el('note').value =
+        privacyMode ? '' : alert.note || '';
+
+}
+
+
+// ==========================================
+// DATA LOADING AND AUTO REFRESH
+// ==========================================
+
+async function load() {
+
+    if (refreshing) return;
+
+    refreshing = true;
+
+    el('threshold').disabled = true;
+
+    el('refreshButton').disabled = true;
+
+    try {
+
+        const threshold = el('threshold').value;
+
+        const response = await fetch(
+
+            '/api/lab?threshold=' + threshold,
+
+            {
+
+                cache: 'no-store',
+
+                signal: AbortSignal.timeout(10000)
+
+            }
+
+        );
+
+        if (!response.ok) {
+
+            throw new Error('API unavailable');
+
+        }
+
+        const data = await response.json();
+
+        updateCollectorHealth(response);
+
+        el('statusDot').className = 'online';
+
+        el('connectionStatus').textContent =
+            'Backend connected';
+
+        // Continue monitoring collector health
+        // without overwriting investigation notes.
+
+        if (dirty || saving) return;
+
+        events = data.events;
+
+        cases = data.alerts;
+
+        currentThreshold = threshold;
+
+        updateStats();
+
+        updateIndicators();
+
+        populateFilters();
+
+        renderEvents();
+
+        renderAnalytics();
+
+        const previousCase = cases.find(
+            item => item.id === selected?.id
+        );
+
+        show(previousCase || cases[0]);
+
+        el('lastUpdated').textContent =
+
+            'Last data refresh · ' +
+
+            new Date().toLocaleTimeString();
+
+    }
+
+    catch (error) {
+
+        el('statusDot').className = 'offline';
+
+        el('connectionStatus').textContent =
+            'Refresh failed';
+
+        el('threshold').value = currentThreshold;
+
+        collectorUnavailable();
+
+        console.error(error);
+
+    }
+
+    finally {
+
+        refreshing = false;
+
+        el('threshold').disabled = false;
+
+        el('refreshButton').disabled = false;
+
+    }
+
+}
+
+
+// ==========================================
+// UNSAVED NOTE PROTECTION
+// ==========================================
+
+function markDirty() {
+
+    dirty = true;
+
+    el('draftNotice').hidden = false;
+
+    el('msg').textContent =
+        'Unsaved changes';
+
+    el('msg').style.color = '#fbbf24';
+
+}
+
+
+el('note').addEventListener(
+    'input',
+    markDirty
+);
+
+el('status').addEventListener(
+    'change',
+    markDirty
+);
+
+
+window.addEventListener(
+    'beforeunload',
+    event => {
+
+        if (dirty || saving) {
+
+            event.preventDefault();
+
+            event.returnValue = '';
+
+        }
+
+    }
+);
+
+
+// ==========================================
+// SAVE INVESTIGATION
+// ==========================================
+
+el('reviewForm').onsubmit = async event => {
+
+    event.preventDefault();
+
+    if (
+        !selected ||
+        saving ||
+        privacyMode
+    ) {
+
+        return;
+
+    }
+
+    const alert = selected;
+
+    const body = {
+
+        status: el('status').value,
+
+        note: el('note').value.trim()
+
+    };
+
+    if (!body.note) {
+
+        el('msg').textContent =
+            'Enter an investigation note.';
+
+        return;
+
+    }
+
+    saving = true;
+
+    el('saveButton').disabled = true;
+
+    el('note').disabled = true;
+
+    el('status').disabled = true;
+
+    try {
+
+        const response = await fetch(
+
+            '/api/reviews/' +
+            encodeURIComponent(alert.id),
+
+            {
+
+                method: 'PUT',
+
+                headers: {
+
+                    'Content-Type':
+                        'application/json'
+
+                },
+
+                body: JSON.stringify(body),
+
+                signal: AbortSignal.timeout(10000)
+
+            }
+
+        );
+
+        if (!response.ok) {
+
+            throw new Error('Save failed');
+
+        }
+
+        Object.assign(alert, body);
+
+        dirty = false;
+
+        el('draftNotice').hidden = true;
+
+        renderQueue();
+
+        updateIndicators();
+
+        el('msg').textContent =
+            'Review saved';
+
+        el('msg').style.color =
+            '#2dd4bf';
+
+    }
+
+    catch (error) {
+
+        dirty = true;
+
+        el('draftNotice').hidden = false;
+
+        el('msg').textContent =
+            'Save failed. Your notes are retained.';
+
+        el('msg').style.color =
+            '#fb7185';
+
+    }
+
+    finally {
+
+        saving = false;
+
+        el('saveButton').disabled = false;
+
+        el('note').disabled = false;
+
+        el('status').disabled = false;
+
+    }
+
+};
+
+
+// ==========================================
+// SECURITY ANALYTICS
+// ==========================================
+
+if (typeof Chart !== 'undefined') {
+
+    Chart.defaults.color = '#94a3b8';
+
+    Chart.defaults.font.family = 'Segoe UI';
+
+    Chart.defaults.borderColor = '#243247';
+
+}
+
+
+function createChart(id, config) {
+
+    if (typeof Chart === 'undefined') {
+
+        el('chartWarning').hidden = false;
+
+        return;
+
+    }
+
+    const canvas = el(id);
+
+    if (!canvas) return;
+
+    try {
+
+        if (charts[id]) {
+
+            charts[id].destroy();
+
+            delete charts[id];
+
+        }
+
+        charts[id] = new Chart(canvas, config);
+
+    }
+
+    catch (error) {
+
+        el('chartWarning').hidden = false;
+
+        console.error(error);
+
+    }
+
+}
+
+
+// Count field occurrences
+
+function countValues(data, field) {
+
+    const counts = new Map();
+
+    for (const event of data) {
+
+        const value = event[field];
+
+        if (!value || value === '-') {
+
+            continue;
+
+        }
+
+        counts.set(
+
+            value,
+
+            (counts.get(value) || 0) + 1
+
+        );
+
+    }
+
+    return [...counts.entries()]
+        .sort((a, b) => b[1] - a[1]);
+
+}
+
+
+// Time range filtering
+
+function getFilteredEvents() {
+
+    const hours = Number(
+        el('timeRange').value
+    );
+
+    if (!hours || !events.length) {
+
+        return events;
+
+    }
+
+    const referenceTime = windowsMode
+
+        ? Date.now()
+
+        : Math.max(
+
+            ...events.map(
+                event => Date.parse(event.time)
+            )
+
+          );
+
+    const cutoff =
+        referenceTime - hours * 3600000;
+
+    return events.filter(event => {
+
+        const timestamp = Date.parse(
+            event.time
+        );
+
+        return (
+
+            timestamp >= cutoff &&
+
+            timestamp <= referenceTime
+
+        );
+
+    });
+
+}
+
+
+// ==========================================
+// AUTHENTICATION ACTIVITY TIMELINE
+// ==========================================
+
+function renderActivityChart(data) {
+
+    const hours = Number(
+        el('timeRange').value
+    );
+
+    const times = data.map(
+        event => Date.parse(event.time)
+    );
+
+    const buckets = new Map();
+
+    let interval = 3600000;
+
+    if (data.length) {
+
+        const referenceTime = windowsMode
+
+            ? Date.now()
+
+            : Math.max(
+                ...events.map(
+                    e => Date.parse(e.time)
+                )
+              );
+
+        const start = hours
+
+            ? referenceTime - hours * 3600000
+
+            : Math.min(...times);
+
+        const end = hours
+
+            ? referenceTime
+
+            : Math.max(...times);
+
+        const span = end - start;
+
+        if (span <= 3600000) {
+
+            interval = 5 * 60000;
+
+        } else if (span <= 6 * 3600000) {
+
+            interval = 15 * 60000;
+
+        } else if (span > 7 * 24 * 3600000) {
+
+            interval = Math.ceil(
+
+                span / 100 / 3600000
+
+            ) * 3600000;
+
+        }
+
+        const first =
+            Math.floor(start / interval) * interval;
+
+        const last =
+            Math.floor(end / interval) * interval;
+
+        for (
+            let t = first;
+            t <= last;
+            t += interval
+        ) {
+
+            buckets.set(t, {
+
+                success: 0,
+
+                failure: 0
+
+            });
+
+        }
+
+        for (const event of data) {
+
+            const time = Date.parse(event.time);
+
+            const bucket =
+                Math.floor(time / interval) * interval;
+
+            if (!buckets.has(bucket)) {
+
+                continue;
+
+            }
+
+            if (event.result === 'success') {
+
+                buckets.get(bucket).success++;
+
+            } else if (event.result === 'failure') {
+
+                buckets.get(bucket).failure++;
+
+            }
+
+        }
+
+    }
+
+    const labels = [...buckets.keys()].map(
+
+        time => new Date(time).toLocaleString(
+
+            'en-IN',
+
+            {
+
+                day: '2-digit',
+
+                month: 'short',
+
+                hour: '2-digit',
+
+                minute: '2-digit',
+
+                timeZone: 'UTC',
+
+                hour12: false
+
+            }
+
+        )
+
+    );
+
+    const successful = [...buckets.values()]
+        .map(bucket => bucket.success);
+
+    const failed = [...buckets.values()]
+        .map(bucket => bucket.failure);
+
+    el('timelineSummary').textContent =
+
+        data.length
+
+            ? `${data.length} available events · ${
+                interval / 60000
+              }-minute intervals · UTC`
+
+            : 'No events in the selected period';
+
+    createChart('activityChart', {
+
+        type: 'line',
+
+        data: {
+
+            labels: labels,
+
+            datasets: [
+
+                {
+
+                    label: 'Successful logins',
+
+                    data: successful,
+
+                    borderColor: '#2dd4bf',
+
+                    backgroundColor:
+                        'rgba(45,212,191,0.10)',
+
+                    borderWidth: 2,
+
+                    tension: 0.25,
+
+                    fill: true,
+
+                    pointRadius: 3
+
+                },
+
+                {
+
+                    label: 'Failed logins',
+
+                    data: failed,
+
+                    borderColor: '#fb7185',
+
+                    backgroundColor:
+                        'rgba(251,113,133,0.10)',
+
+                    borderWidth: 2,
+
+                    tension: 0.25,
+
+                    fill: true,
+
+                    pointRadius: 3
+
+                }
+
+            ]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            animation: false,
+
+            interaction: {
+
+                mode: 'index',
+
+                intersect: false
+
+            },
+
+            plugins: {
+
+                legend: {
+
+                    position: 'top'
+
+                }
+
+            },
+
+            scales: {
+
+                x: {
+
+                    grid: {
+
+                        display: false
+
+                    },
+
+                    ticks: {
+
+                        maxTicksLimit: 10
+
+                    }
+
+                },
+
+                y: {
+
+                    beginAtZero: true,
+
+                    ticks: {
+
+                        precision: 0
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    });
+
+}
+
+
+// ==========================================
+// BAR CHARTS
+// ==========================================
+
+function renderBarChart(id, entries, color) {
+
+    const top = entries.slice(0, 5);
+
+    createChart(id, {
+
+        type: 'bar',
+
+        data: {
+
+            labels: top.map(
+                item => item[0]
+            ),
+
+            datasets: [{
+
+                label: 'Events',
+
+                data: top.map(
+                    item => item[1]
+                ),
+
+                backgroundColor: color,
+
+                borderRadius: 5,
+
+                maxBarThickness: 30
+
+            }]
+
+        },
+
+        options: {
+
+            indexAxis: 'y',
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            animation: false,
+
+            plugins: {
+
+                legend: {
+
+                    display: false
+
+                },
+
+                title: {
+
+                    display: top.length === 0,
+
+                    text: 'No matching records'
+
+                }
+
+            },
+
+            scales: {
+
+                x: {
+
+                    beginAtZero: true,
+
+                    ticks: {
+
+                        precision: 0
+
+                    }
+
+                },
+
+                y: {
+
+                    grid: {
+
+                        display: false
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    });
+
+}
+
+
+// ==========================================
+// DOUGHNUT CHARTS
+// ==========================================
+
+function renderDoughnut(id, entries, colors) {
+
+    createChart(id, {
+
+        type: 'doughnut',
+
+        data: {
+
+            labels: entries.map(
+                item => item[0]
+            ),
+
+            datasets: [{
+
+                data: entries.map(
+                    item => item[1]
+                ),
+
+                backgroundColor: colors,
+
+                borderColor: '#111c2e',
+
+                borderWidth: 3
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            animation: false,
+
+            cutout: '68%',
+
+            plugins: {
+
+                legend: {
+
+                    position: 'right',
+
+                    labels: {
+
+                        padding: 16,
+
+                        usePointStyle: true,
+
+                        pointStyle: 'circle'
+
+                    }
+
+                },
+
+                title: {
+
+                    display: entries.length === 0,
+
+                    text: 'No matching records'
+
+                }
+
+            }
+
+        }
+
+    });
+
+}
+
+
+// ==========================================
+// RENDER ALL ANALYTICS
+// ==========================================
+
+function renderAnalytics() {
+
+    const data = getFilteredEvents();
+
+    el('chartWarning').hidden =
+        typeof Chart !== 'undefined';
+
+    renderActivityChart(data);
+
+
+    // Most active accounts
+
+    const users = countValues(
+        data,
+        'user'
+    ).map(([user, count]) => [
+
+        maskValue(user, 'user'),
+
+        count
+
+    ]);
+
+    renderBarChart(
+
+        'userChart',
+
+        users,
+
+        '#60a5fa'
+
+    );
+
+
+    // Top source IP addresses
+
+    const ipAddresses = countValues(
+        data,
+        'ip'
+    ).map(([ip, count]) => [
+
+        maskValue(ip, 'ip'),
+
+        count
+
+    ]);
+
+    renderBarChart(
+
+        'ipChart',
+
+        ipAddresses,
+
+        '#2dd4bf'
+
+    );
+
+
+    // Logon type distribution
+
+    const logonTypes = countValues(
+        data,
+        'logon'
+    );
+
+    const logonEntries = logonTypes.map(
+
+        ([type, count]) => [
+
+            logonNames[type] || 'Type ' + type,
+
+            count
+
+        ]
+
+    );
+
+    renderDoughnut(
+
+        'logonChart',
+
+        logonEntries,
+
+        [
+
+            '#2dd4bf',
+
+            '#60a5fa',
+
+            '#a78bfa',
+
+            '#fbbf24',
+
+            '#fb7185',
+
+            '#38bdf8',
+
+            '#f97316'
+
+        ]
+
+    );
+
+
+    // Severity distribution
+
+    const selectedIds = new Set(
+
+        data.map(event => event.id)
+
+    );
+
+    const severityCounts = {
+
+        Critical: 0,
+
+        High: 0,
+
+        Medium: 0,
+
+        Low: 0
+
+    };
+
+    for (const alert of cases) {
+
+        const lastEvent = alert.evidence.at(-1);
+
+        if (!selectedIds.has(lastEvent.id)) {
+
+            continue;
+
+        }
+
+        const severity =
+            alert.severity || 'High';
+
+        if (Object.hasOwn(severityCounts, severity)) {
+
+            severityCounts[severity]++;
+
+        }
+
+    }
+
+    const severityColors = {
+
+        Critical: '#dc2626',
+
+        High: '#fb7185',
+
+        Medium: '#fbbf24',
+
+        Low: '#60a5fa'
+
+    };
+
+    const severityEntries = Object.entries(
+
+        severityCounts
+
+    ).filter(item => item[1] > 0);
+
+    renderDoughnut(
+
+        'severityChart',
+
+        severityEntries,
+
+        severityEntries.map(
+
+            item => severityColors[item[0]]
+
+        )
+
+    );
+
+}
+
+
+// ==========================================
+// EVENT LISTENERS
+// ==========================================
+
+for (let i = 1; i <= 10; i++) {
+
+    el('threshold').add(
+
+        new Option(
+
+            i,
+            i,
+            false,
+            i === 5
+
+        )
+
+    );
+
+}
+
+
+el('threshold').onchange = () => {
+
+    if (dirty || saving) {
+
+        el('threshold').value =
+            currentThreshold;
+
+        alert(
+            'Save your investigation before changing the threshold.'
+        );
+
+        return;
+
+    }
+
+    load();
+
+};
+
+
+el('refreshButton').onclick = () => {
+
+    if (dirty || saving) {
+
+        alert(
+            'Save your investigation before refreshing.'
+        );
+
+        return;
+
+    }
+
+    load();
+
+};
+
+
+el('search').addEventListener(
+    'input',
+    renderEvents
+);
+
+el('resultFilter').addEventListener(
+    'change',
+    renderEvents
+);
+
+el('logonFilter').addEventListener(
+    'change',
+    renderEvents
+);
+
+el('timeRange').addEventListener(
+    'change',
+    renderAnalytics
+);
+
+
+// ==========================================
+// SIDEBAR NAVIGATION
+// ==========================================
+
+function updateNavigation() {
+
+    const hash = location.hash || '#overview';
+
+    document.querySelectorAll(
+        '.nav-item'
+    ).forEach(item => {
+
+        item.classList.toggle(
+
+            'active',
+
+            item.getAttribute('href') === hash
+
+        );
+
+    });
+
+}
+
+
+window.addEventListener(
+    'hashchange',
+    updateNavigation
+);
+
+updateNavigation();
+
+
+// ==========================================
+// ENVIRONMENT CONFIGURATION
+// ==========================================
+
+el('sourceLabel').textContent = windowsMode
+
+    ? 'Windows Security · Authentication monitoring'
+
+    : 'Synthetic data · Training environment';
+
+
+if (!windowsMode) {
+
+    el('healthPanel').hidden = true;
+
+    el('healthNav').hidden = true;
+
+}
+
+// ==========================================
+// HISTORICAL EVENT EXPLORER
+// ==========================================
+
+let historyOffset = 0;
+
+let historyTotal = 0;
+
+let historySnapshot = null;
+
+let historyRows = [];
+
+let historyLoading = false;
+
+let historyFilters = {};
+
+const historyLimit = 20;
+
+
+// Render historical records
+
+function renderHistoryTable() {
+
+    table(
+
+        'historyTable',
+
+        historyRows,
+
+        [
+
+            'id',
+
+            'time',
+
+            'event',
+
+            'logon',
+
+            'user',
+
+            'ip',
+
+            'host',
+
+            'result'
+
+        ]
+
+    );
+
+}
+
+
+// Update pagination controls
+
+function updateHistoryPagination() {
+
+    const currentPage = historyTotal
+
+        ? Math.floor(
+            historyOffset / historyLimit
+          ) + 1
+
+        : 0;
+
+    const totalPages = Math.ceil(
+
+        historyTotal / historyLimit
+
+    );
+
+    el('pageInfo').textContent =
+
+        'Page ' +
+
+        currentPage +
+
+        ' of ' +
+
+        totalPages;
+
+    el('previousPage').disabled =
+
+        historyLoading ||
+
+        historyOffset === 0;
+
+    el('nextPage').disabled =
+
+        historyLoading ||
+
+        historyOffset + historyLimit >= historyTotal;
+
+}
+
+
+// Load historical events
+
+async function loadHistory(
+
+    offset = 0,
+
+    freshSearch = false
+
+) {
+
+    if (!windowsMode || historyLoading) {
+
+        return;
+
+    }
+
+    let filters = historyFilters;
+
+    if (freshSearch) {
+
+        filters = {
+
+            start: el('historyStart').value,
+
+            end: el('historyEnd').value,
+
+            account: privacyMode
+
+                ? ''
+
+                : el('historyAccount').value.trim(),
+
+            result: el('historyResult').value
+
+        };
+
+    }
+
+    if (
+
+        filters.start &&
+
+        filters.end &&
+
+        filters.start > filters.end
+
+    ) {
+
+        el('historyMessage').textContent =
+
+            'Start date cannot be after end date.';
+
+        return;
+
+    }
+
+    historyLoading = true;
+
+    el('searchHistory').disabled = true;
+
+    el('resetHistory').disabled = true;
+
+    updateHistoryPagination();
+
+    el('historyMessage').textContent =
+
+        'Retrieving archived events...';
+
+    try {
+
+        const parameters = new URLSearchParams();
+
+        parameters.set('limit', historyLimit);
+
+        parameters.set('offset', offset);
+
+        if (filters.start) {
+
+            parameters.set('start', filters.start);
+
+        }
+
+        if (filters.end) {
+
+            parameters.set('end', filters.end);
+
+        }
+
+        if (filters.account && !privacyMode) {
+
+            parameters.set(
+                'account',
+                filters.account
+            );
+
+        }
+
+        parameters.set(
+            'result',
+            filters.result || 'all'
+        );
+
+        if (
+
+            !freshSearch &&
+
+            historySnapshot !== null
+
+        ) {
+
+            parameters.set(
+                'snapshot',
+                historySnapshot
+            );
+
+        }
+
+        const response = await fetch(
+
+            '/api/history?' + parameters.toString(),
+
+            {
+
+                cache: 'no-store',
+
+                signal: AbortSignal.timeout(10000)
+
+            }
+
+        );
+
+        if (!response.ok) {
+
+            throw new Error(
+                'Historical data unavailable'
+            );
+
+        }
+
+        const data = await response.json();
+
+        historyRows = data.events;
+
+        historyTotal = data.total;
+
+        historySnapshot = data.snapshot;
+
+        historyOffset = offset;
+
+        historyFilters = filters;
+
+        // Update historical statistics
+
+        el('historyTotal').textContent =
+
+            data.total.toLocaleString();
+
+        el('historySuccess').textContent =
+
+            data.successful.toLocaleString();
+
+        el('historyFailure').textContent =
+
+            data.failed.toLocaleString();
+
+        renderHistoryTable();
+
+        el('historyTable').scrollTop = 0;
+
+        const first = data.total
+
+            ? historyOffset + 1
+
+            : 0;
+
+        const last =
+
+            historyOffset + historyRows.length;
+
+        el('historyMessage').textContent =
+
+            `Showing ${first}–${last} of ` +
+
+            `${historyTotal} archived events`;
+
+    }
+
+    catch (error) {
+
+        el('historyMessage').textContent =
+
+            'Unable to load archive. Check the Windows backend.';
+
+        console.error(error);
+
+    }
+
+    finally {
+
+        historyLoading = false;
+
+        el('searchHistory').disabled = false;
+
+        el('resetHistory').disabled = false;
+
+        updateHistoryPagination();
+
+    }
+
+}
+
+
+// Search button
+
+el('searchHistory').onclick = () => {
+
+    loadHistory(0, true);
+
+};
+
+
+// Reset filters
+
+el('resetHistory').onclick = () => {
+
+    el('historyStart').value = '';
+
+    el('historyEnd').value = '';
+
+    el('historyAccount').value = '';
+
+    el('historyResult').value = 'all';
+
+    loadHistory(0, true);
+
+};
+
+
+// Previous page
+
+el('previousPage').onclick = () => {
+
+    if (historyOffset >= historyLimit) {
+
+        loadHistory(
+
+            historyOffset - historyLimit
+
+        );
+
+    }
+
+};
+
+
+// Next page
+
+el('nextPage').onclick = () => {
+
+    if (
+
+        historyOffset + historyLimit < historyTotal
+
+    ) {
+
+        loadHistory(
+
+            historyOffset + historyLimit
+
+        );
+
+    }
+
+};
+
+
+// Search using Enter key
+
+el('historyAccount').addEventListener(
+
+    'keydown',
+
+    event => {
+
+        if (event.key === 'Enter') {
+
+            loadHistory(0, true);
+
+        }
+
+    }
+
+);
+
+
+// Windows environment only
+
+if (windowsMode) {
+
+    loadHistory(0, true);
+
+} else {
+
+    el('history').hidden = true;
+
+    el('historyNav').hidden = true;
+
+}
+
+// ==========================================
+// SENTINELX CONVERSATIONAL COPILOT
+// ==========================================
+
+let chatBusy = false;
+
+let previousHours = null;
+
+let previousIntent = null;
+
+let chatGeneration = 0;
+
+
+// Format message timestamp
+
+function chatTime() {
+
+    return new Date().toLocaleTimeString(
+
+        'en-IN',
+
+        {
+
+            hour: '2-digit',
+
+            minute: '2-digit'
+
+        }
+
+    );
+
+}
+
+
+// Render chat messages
+
+function addChatMessage(
+
+    role,
+
+    text,
+
+    records = [],
+
+    source = ''
+
+) {
+
+    const container = el('chatMessages');
+
+    const message = document.createElement('div');
+
+    message.className = 'chat-message ' + role;
+
+    const name = add(
+
+        message,
+
+        'div',
+
+        role === 'user'
+            ? 'You'
+            : '✦ SentinelX Copilot'
+
+    );
+
+    name.className = 'chat-name';
+
+    const content = add(
+
+        message,
+
+        'div',
+
+        text
+
+    );
+
+    content.className = 'chat-content';
+
+
+    // Render database records
+
+    if (records && records.length > 0) {
+
+        const wrapper =
+            document.createElement('div');
+
+        wrapper.className = 'chat-table';
+
+        const resultTable =
+            document.createElement('table');
+
+        const header =
+            resultTable.createTHead().insertRow();
+
+        const body =
+            resultTable.createTBody();
+
+        const keys = Object.keys(records[0]);
+
+        for (const key of keys) {
+
+            add(
+
+                header,
+
+                'th',
+
+                key.replaceAll('_', ' ').toUpperCase()
+
+            );
+
+        }
+
+        for (const record of records) {
+
+            const row = body.insertRow();
+
+            for (const key of keys) {
+
+                let value = record[key] ?? '-';
+
+                if (key === 'account') {
+
+                    value = maskValue(value, 'user');
+
+                }
+
+                if (key === 'ip') {
+
+                    value = maskValue(value, 'ip');
+
+                }
+
+                if (key === 'host') {
+
+                    value = maskValue(value, 'host');
+
+                }
+
+                if (key === 'logon') {
+
+                    value = logonNames[value] || value;
+
+                }
+
+                if (key === 'time') {
+
+                    value = formatTime(value);
+
+                }
+
+                const cell = add(
+
+                    row,
+
+                    'td',
+
+                    value
+
+                );
+
+                if (key === 'result') {
+
+                    cell.className = value;
+
+                }
+
+            }
+
+        }
+
+        wrapper.appendChild(resultTable);
+
+        message.appendChild(wrapper);
+
+    }
+
+
+    // Evidence source
+
+    if (source) {
+
+        add(
+
+            message,
+
+            'div',
+
+            source
+
+        ).className = 'chat-source';
+
+    }
+
+
+    // Timestamp
+
+    add(
+
+        message,
+
+        'div',
+
+        chatTime()
+
+    ).className = 'chat-time';
+
+    container.appendChild(message);
+
+    container.scrollTop =
+        container.scrollHeight;
+
+}
+
+
+// Initial welcome message
+
+function resetChat() {
+
+    chatGeneration++;
+
+    previousHours = null;
+
+    previousIntent = null;
+
+    el('chatMessages').replaceChildren();
+
+    el('chatInput').value = '';
+
+    el('chatContext').textContent =
+        'No previous time range';
+
+    addChatMessage(
+    'assistant',
+    `Hello, I am your SentinelX SOC Copilot.
+
+I can help you investigate archived login activity, identify failed authentication attempts, analyse active accounts and review recent events.
+
+What would you like to investigate?`
+);
+
+}
+
+
+// Send question to FastAPI
+
+async function askCopilot(question) {
+
+    if (
+
+        chatBusy ||
+
+        !question.trim() ||
+
+        !windowsMode
+
+    ) {
+
+        return;
+
+    }
+
+    if (privacyMode) {
+
+        addChatMessage(
+
+            'assistant',
+
+            'Chat is disabled during privacy mode.'
+
+        );
+
+        return;
+
+    }
+
+    const generation = chatGeneration;
+
+    chatBusy = true;
+
+    el('sendChat').disabled = true;
+
+    el('chatInput').disabled = true;
+
+    el('chatThinking').hidden = false;
+
+    document.querySelectorAll(
+        '.suggestion'
+    ).forEach(button => {
+
+        button.disabled = true;
+
+    });
+
+    addChatMessage(
+
+        'user',
+
+        question
+
+    );
+
+    el('chatInput').value = '';
+
+    try {
+
+        const payload = {
+
+            question: question,
+
+            previous_hours:
+                previousHours || null,
+
+            previous_intent:
+                previousIntent
+
+        };
+
+        const response = await fetch(
+
+            '/api/chat',
+
+            {
+
+                method: 'POST',
+
+                headers: {
+
+                    'Content-Type': 'application/json'
+
+                },
+
+                body: JSON.stringify(payload),
+
+                signal: AbortSignal.timeout(120000)
+
+            }
+
+        );
+
+        if (!response.ok) {
+
+            throw new Error(
+                'Copilot request failed'
+            );
+
+        }
+
+        const data = await response.json();
+
+        if (
+
+            generation !== chatGeneration ||
+
+            privacyMode
+
+        ) {
+
+            return;
+
+        }
+
+        if (data.intent !== 'unknown') {
+
+            previousHours = data.hours;
+
+            previousIntent = data.intent;
+
+        }
+
+        const source =
+
+            data.source +
+
+            ' · ' +
+
+            data.period +
+
+            ' · ' +
+
+            data.total_events +
+
+            ' archived events';
+
+        addChatMessage(
+
+            'assistant',
+
+            data.answer,
+
+            data.records,
+
+            source
+
+        );
+
+        el('chatContext').textContent =
+
+            'Query period: ' +
+
+            data.period;
+
+    }
+
+    catch (error) {
+
+        if (
+
+            generation === chatGeneration &&
+
+            !privacyMode
+
+        ) {
+
+            addChatMessage(
+
+                'error',
+
+                'Unable to process the question. ' +
+
+                'Check Ollama and the Windows backend, ' +
+
+                'or try rephrasing your question.'
+
+            );
+
+        }
+
+        console.error(error);
+
+    }
+
+    finally {
+
+        chatBusy = false;
+
+        el('sendChat').disabled = false;
+
+        el('chatInput').disabled = false;
+
+        el('chatThinking').hidden = true;
+
+        document.querySelectorAll(
+
+            '.suggestion'
+
+        ).forEach(button => {
+
+            button.disabled = false;
+
+        });
+
+        if (!privacyMode) {
+
+            el('chatInput').focus();
+
+        }
+
+    }
+
+}
+
+
+// Submit question
+
+el('chatForm').addEventListener(
+
+    'submit',
+
+    event => {
+
+        event.preventDefault();
+
+        const question =
+            el('chatInput').value.trim();
+
+        askCopilot(question);
+
+    }
+
+);
+
+
+// Suggested questions
+
+document.querySelectorAll(
+
+    '.suggestion'
+
+).forEach(button => {
+
+    button.addEventListener(
+
+        'click',
+
+        () => {
+
+            askCopilot(
+
+                button.textContent.trim()
+
+            );
+
+        }
+
+    );
+
+});
+
+
+// Clear conversation
+
+el('clearChat').onclick = () => {
+
+    resetChat();
+
+};
+
+
+// Windows environment only
+
+if (windowsMode) {
+
+    resetChat();
+
+} else {
+
+    el('socChat').hidden = true;
+
+    el('chatNav').hidden = true;
+
+}
+
+// ==========================================
+// INITIAL APPLICATION LOAD
+// ==========================================
+
+load();
+
+
+// ==========================================
+// AUTOMATIC REFRESH
+// ==========================================
+
+if (windowsMode) {
+
+    setInterval(load, 15000);
+
+}
+
+// ==========================================
+// PDF REPORT DOWNLOAD
+// ==========================================
+
+el('downloadPDF').onclick = async () => {
+
+    if (!selected || privacyMode) {
+
+        return;
+
+    }
+
+    if (dirty || saving) {
+
+        alert(
+            'Save your investigation notes before exporting.'
+        );
+
+        return;
+
+    }
+
+    const alertId = selected.id;
+
+    const threshold = currentThreshold;
+
+    const button = el('downloadPDF');
+
+    button.disabled = true;
+
+    button.textContent = 'Generating PDF...';
+
+    try {
+
+        const response = await fetch(
+
+            '/api/report/' +
+
+            encodeURIComponent(alertId) +
+
+            '?threshold=' + threshold,
+
+            {
+
+                cache: 'no-store',
+
+                signal: AbortSignal.timeout(120000)
+
+            }
+
+        );
+
+        if (!response.ok) {
+
+            throw new Error(
+                'PDF generation failed'
+            );
+
+        }
+
+        const blob = await response.blob();
+
+        if (
+            privacyMode ||
+            selected?.id !== alertId ||
+            currentThreshold !== threshold
+        ) {
+
+            return;
+
+        }
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement('a');
+
+        link.href = url;
+
+        link.download =
+            'SentinelX_Incident_' +
+            alertId +
+            '.pdf';
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        link.remove();
+
+        setTimeout(() => {
+
+            URL.revokeObjectURL(url);
+
+        }, 1000);
+
+    }
+
+    catch (error) {
+
+        alert(
+            'Unable to generate PDF. Check the backend terminal.'
+        );
+
+        console.error(error);
+
+    }
+
+    finally {
+
+        button.disabled = false;
+
+        button.textContent = 'Download PDF';
+
+    }
+
+};
+
+// ==========================================
+// AUTHENTICATED USER
+// ==========================================
+
+async function loadCurrentUser() {
+
+    try {
+
+        const response = await fetch(
+
+            '/api/me',
+
+            {
+                cache: 'no-store'
+            }
+
+        );
+
+        if (response.status === 401) {
+
+            window.location.replace('/');
+
+            return;
+
+        }
+
+        if (!response.ok) {
+
+            throw new Error('User unavailable');
+
+        }
+
+        const user = await response.json();
+
+        el('currentUser').textContent =
+
+            user.username +
+
+            ' · ' +
+
+            user.role.toUpperCase();
+
+        // Disable incident closure for analysts
+
+        if (user.role === 'analyst') {
+
+            const options = el('status').options;
+
+            for (const option of options) {
+
+                if (
+                    option.value === 'Closed as benign'
+                ) {
+
+                    option.disabled = true;
+
+                }
+
+            }
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+    }
+
+}
+
+
+// ==========================================
+// LOGOUT
+// ==========================================
+
+el('logoutButton').onclick = async () => {
+
+    if (
+
+        dirty &&
+
+        !confirm(
+            'You have unsaved notes. Log out anyway?'
+        )
+
+    ) {
+
+        return;
+
+    }
+
+    try {
+
+        const response = await fetch(
+
+            '/logout',
+
+            {
+                method: 'POST'
+            }
+
+        );
+
+        if (
+
+            response.ok ||
+
+            response.status === 401
+
+        ) {
+
+            dirty = false;
+
+            window.location.replace('/');
+
+        } else {
+
+            alert('Logout failed.');
+
+        }
+
+    }
+
+    catch {
+
+        alert('Unable to reach the server.');
+
+    }
+
+};
+
+
+// Load authenticated identity
+
+loadCurrentUser();
+
+
+// Check session expiration every minute
+
+setInterval(loadCurrentUser, 60000);
+
+</script>
+
+<!-- SENTINELX ADMINISTRATION -->
+
+<style>
+
+#sxAdminPanel {
+    background: #111c2e;
+    color: #e4edf7;
+    border: 1px solid #304158;
+    border-radius: 18px;
+    width: min(850px, 94vw);
+    max-height: 88vh;
+    padding: 28px;
+    overflow: auto;
+}
+
+#sxAdminPanel::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(5px);
+}
+
+.sx-admin-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.sx-admin-head h2 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.sx-admin-sub {
+    color: #91a4bc;
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+.sx-admin-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+.sx-admin-stat {
+    background: #0b1422;
+    border: 1px solid #29384c;
+    padding: 18px;
+    border-radius: 12px;
+}
+
+.sx-admin-stat span {
+    color: #99abc2;
+    font-size: 13px;
+}
+
+.sx-admin-stat strong {
+    display: block;
+    font-size: 28px;
+    margin-top: 8px;
+    color: #2dd4bf;
+}
+
+.sx-create-box {
+    padding: 20px;
+    background: #0b1422;
+    border: 1px solid #29384c;
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+
+.sx-create-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 140px;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+#sxAdminPanel input,
+#sxAdminPanel select {
+    background: #101c2d;
+    border: 1px solid #34445b;
+    color: #e4edf7;
+    padding: 12px;
+    border-radius: 8px;
+    width: 100%;
+    min-width: 0;
+    font: inherit;
+}
+
+#sxAdminPanel button,
+#sxAdminButton {
+    cursor: pointer;
+    padding: 11px 17px;
+    border-radius: 9px;
+    font: inherit;
+    font-weight: 600;
+    border: 1px solid #34445b;
+    background: #0b1422;
+    color: #dce8f6;
+}
+
+#sxAdminButton {
+    color: #2dd4bf;
+    border-color: #24695e;
+}
+
+#sxAdminPanel .sx-primary {
+    background: #2dd4bf;
+    color: #071b1a;
+    border-color: #2dd4bf;
+}
+
+#sxAdminPanel button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+#sxAdminPanel .sx-danger {
+    color: #fb7185;
+    border-color: #773447;
+}
+
+#sxAdminPanel .sx-enable {
+    color: #2dd4bf;
+    border-color: #24695e;
+}
+
+.sx-admin-table {
+    overflow-x: auto;
+}
+
+.sx-admin-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.sx-admin-table th,
+.sx-admin-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #29384c;
+    white-space: nowrap;
+}
+
+.sx-admin-table th {
+    color: #93a7bf;
+    font-size: 13px;
+}
+
+#sxAdminMessage {
+    min-height: 22px;
+    margin: 14px 0;
+    font-size: 14px;
+}
+
+@media(max-width: 700px) {
+
+    .sx-create-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sx-admin-stats {
+        grid-template-columns: 1fr;
+    }
+
+    #sxAdminPanel {
+        padding: 16px;
+    }
+}
+
+</style>
+
+
+<dialog id="sxAdminPanel">
+
+    <div class="sx-admin-head">
+
+        <div>
+
+            <h2>User management</h2>
+
+            <div class="sx-admin-sub">
+                Manage SentinelX accounts and access permissions
+            </div>
+
+        </div>
+
+        <button type="button" id="sxCloseAdmin">
+            Close
+        </button>
+
+    </div>
+
+
+    <div class="sx-admin-stats">
+
+        <div class="sx-admin-stat">
+            <span>Total users</span>
+            <strong id="sxTotalUsers">0</strong>
+        </div>
+
+        <div class="sx-admin-stat">
+            <span>Active accounts</span>
+            <strong id="sxActiveUsers">0</strong>
+        </div>
+
+        <div class="sx-admin-stat">
+            <span>Disabled accounts</span>
+            <strong id="sxDisabledUsers"
+                    style="color:#fb7185">0</strong>
+        </div>
+
+    </div>
+
+
+    <div class="sx-create-box">
+
+        <h3>Create user</h3>
+
+        <form id="sxCreateForm">
+
+            <div class="sx-create-grid">
+
+                <input
+                    id="sxNewUsername"
+                    placeholder="Username"
+                    aria-label="Username"
+                    autocomplete="off"
+                    maxlength="60"
+                    required
+                >
+
+                <input
+                    id="sxNewPassword"
+                    type="password"
+                    placeholder="Password (15+ characters)"
+                    aria-label="New password"
+                    minlength="15"
+                    maxlength="128"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <select id="sxNewRole" aria-label="Role">
+
+                    <option value="analyst">
+                        Analyst
+                    </option>
+
+                    <option value="manager">
+                        Manager
+                    </option>
+
+                    <option value="admin">
+                        Admin
+                    </option>
+
+                </select>
+
+            </div>
+
+            <button
+                type="submit"
+                class="sx-primary"
+                id="sxCreateButton">
+
+                + Create user
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <div id="sxAdminMessage" role="status"></div>
+
+
+    <div class="sx-admin-head">
+
+        <h3>Registered users</h3>
+
+        <button type="button" id="sxRefreshUsers">
+            Refresh
+        </button>
+
+    </div>
+
+
+    <div class="sx-admin-table">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Username</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Account action</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="sxUserRows"></tbody>
+
+        </table>
+
+    </div>
+
+</dialog>
+
+
+<script>
+
+(() => {
+
+    const get = id => document.getElementById(id)
+
+    const panel = get("sxAdminPanel")
+
+    let currentAdmin = null
+
+    const endpoint = "/api/admin/users"
+
+
+    function message(text, success = false) {
+
+        const box = get("sxAdminMessage")
+
+        box.textContent = text
+
+        box.style.color = success
+            ? "#2dd4bf"
+            : "#fb7185"
+
+    }
+
+
+    async function api(url, options = {}) {
+
+        const response = await fetch(url, {
+            ...options,
+            cache: "no-store"
+        })
+
+        if (response.status === 401) {
+
+            location.replace("/")
+
+            throw new Error("Session expired")
+
+        }
+
+        const data = await response.json()
+
+        if (!response.ok) {
+
+            throw new Error(
+                typeof data.detail === "string"
+                    ? data.detail
+                    : "Please check your input."
+            )
+
+        }
+
+        return data
+
+    }
+
+
+    function cell(row, value) {
+
+        const td = document.createElement("td")
+
+        td.textContent = value
+
+        row.appendChild(td)
+
+        return td
+
+    }
+
+
+    async function loadUsers() {
+
+        try {
+
+            const users = await api(endpoint)
+
+            const body = get("sxUserRows")
+
+            body.replaceChildren()
+
+            const active = users.filter(
+                user => user.enabled
+            ).length
+
+            get("sxTotalUsers").textContent =
+                users.length
+
+            get("sxActiveUsers").textContent =
+                active
+
+            get("sxDisabledUsers").textContent =
+                users.length - active
+
+
+            for (const user of users) {
+
+                const row = document.createElement("tr")
+
+                const ownAccount =
+                    user.username === currentAdmin
+
+                cell(
+                    row,
+                    user.username +
+                    (ownAccount ? " (You)" : "")
+                )
+
+
+                const roleCell = cell(row, "")
+
+                const role = document.createElement("select")
+
+                role.setAttribute(
+                    "aria-label",
+                    "Role for " + user.username
+                )
+
+                for (const value of [
+                    "analyst",
+                    "manager",
+                    "admin"
+                ]) {
+
+                    const option =
+                        document.createElement("option")
+
+                    option.value = value
+
+                    option.textContent =
+                        value.toUpperCase()
+
+                    role.appendChild(option)
+
+                }
+
+                role.value = user.role
+
+                role.disabled = ownAccount
+
+                role.onchange = async () => {
+
+                    const approved = confirm(
+                        "Change " + user.username +
+                        " to " + role.value +
+                        "? Existing sessions will expire."
+                    )
+
+                    if (!approved) {
+
+                        role.value = user.role
+
+                        return
+
+                    }
+
+                    role.disabled = true
+
+                    await updateUser(
+                        user,
+                        role.value,
+                        user.enabled
+                    )
+
+                }
+
+                roleCell.appendChild(role)
+
+
+                const status = cell(
+                    row,
+                    user.enabled
+                        ? "Active"
+                        : "Disabled"
+                )
+
+                status.style.color = user.enabled
+                    ? "#2dd4bf"
+                    : "#fb7185"
+
+
+                const actionCell = cell(row, "")
+
+                const button =
+                    document.createElement("button")
+
+                button.type = "button"
+
+                button.textContent = user.enabled
+                    ? "Disable"
+                    : "Enable"
+
+                button.className = user.enabled
+                    ? "sx-danger"
+                    : "sx-enable"
+
+                button.disabled = ownAccount
+
+                button.onclick = async () => {
+
+                    const approved = confirm(
+                        button.textContent +
+                        " account " +
+                        user.username + "?"
+                    )
+
+                    if (!approved) return
+
+                    button.disabled = true
+
+                    await updateUser(
+                        user,
+                        user.role,
+                        !user.enabled
+                    )
+
+                }
+
+                actionCell.appendChild(button)
+
+                body.appendChild(row)
+
+            }
+
+        } catch (error) {
+
+            message(error.message)
+
+        }
+
+    }
+
+
+    async function updateUser(user, role, enabled) {
+
+        try {
+
+            await api(endpoint, {
+
+                method: "PUT",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    username: user.username,
+                    version: user.version,
+                    role: role,
+                    enabled: enabled
+                })
+
+            })
+
+            message(
+                "Account updated successfully.",
+                true
+            )
+
+        } catch (error) {
+
+            message(error.message)
+
+        } finally {
+
+            await loadUsers()
+
+        }
+
+    }
+
+
+    get("sxCreateForm").onsubmit = async event => {
+
+        event.preventDefault()
+
+        const button = get("sxCreateButton")
+
+        const username =
+            get("sxNewUsername").value.trim()
+
+        const password =
+            get("sxNewPassword").value
+
+        const role = get("sxNewRole").value
+
+        if (!username) {
+
+            message("Enter a username.")
+
+            return
+
+        }
+
+        if (role === "admin" && !confirm(
+            "Grant administrator access to " +
+            username + "?"
+        )) {
+
+            return
+
+        }
+
+        button.disabled = true
+
+        try {
+
+            await api(endpoint, {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    username,
+                    password,
+                    role
+                })
+
+            })
+
+            get("sxCreateForm").reset()
+
+            message(
+                "User created successfully.",
+                true
+            )
+
+            await loadUsers()
+
+        } catch (error) {
+
+            message(error.message)
+
+        } finally {
+
+            button.disabled = false
+
+            get("sxNewPassword").value = ""
+
+        }
+
+    }
+
+
+    get("sxCloseAdmin").onclick = () => {
+
+        panel.close()
+
+    }
+
+
+    panel.addEventListener("close", () => {
+
+        get("sxCreateForm").reset()
+
+        get("sxUserRows").replaceChildren()
+
+        message("")
+
+    })
+
+
+    get("sxRefreshUsers").onclick = loadUsers
+
+
+    async function initialiseAdmin() {
+
+        try {
+
+            const user = await api("/api/me")
+
+            if (user.role !== "admin") return
+
+            currentAdmin = user.username
+
+            const button =
+                document.createElement("button")
+
+            button.id = "sxAdminButton"
+
+            button.type = "button"
+
+            button.textContent = "Manage users"
+
+            button.onclick = async () => {
+
+                message("")
+
+                panel.showModal()
+
+                await loadUsers()
+
+            }
+
+            const logout =
+                document.getElementById("logoutButton")
+
+            if (logout) {
+
+                logout.before(button)
+
+            } else {
+
+                const target =
+                    document.querySelector("main")
+                    || document.body
+
+                target.prepend(button)
+
+            }
+
+        } catch (error) {
+
+            console.error(
+                "Admin panel initialization failed",
+                error
+            )
+
+        }
+
+    }
+
+
+    initialiseAdmin()
+
+})()
+
+</script>
+
+<!-- SENTINELX SECURITY AUDIT DASHBOARD -->
+
+<style>
+
+#sxAuditPanel {
+    background: #111c2e;
+    color: #e4edf7;
+    border: 1px solid #304158;
+    border-radius: 18px;
+    width: min(1200px, 94vw);
+    max-height: 88vh;
+    padding: 28px;
+    overflow: auto;
+}
+
+#sxAuditPanel::backdrop {
+    background: rgba(0,0,0,0.78);
+    backdrop-filter: blur(6px);
+}
+
+#sxAuditButton {
+    background: #101c2d;
+    color: #a78bfa;
+    border: 1px solid #58468a;
+    padding: 11px 17px;
+    border-radius: 9px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+}
+
+#sxAuditButton:hover {
+    background: #241e40;
+}
+
+.sx-audit-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.sx-audit-heading h2 {
+    margin: 0;
+    font-size: 25px;
+}
+
+.sx-audit-description {
+    color: #93a4ba;
+    font-size: 14px;
+    margin-top: 7px;
+}
+
+.sx-audit-actions {
+    display: flex;
+    gap: 10px;
+}
+
+#sxAuditPanel button {
+    background: #0b1422;
+    color: #dce8f6;
+    border: 1px solid #34445b;
+    padding: 11px 16px;
+    border-radius: 8px;
+    font: inherit;
+    cursor: pointer;
+}
+
+#sxAuditPanel button:hover {
+    border-color: #2dd4bf;
+}
+
+.sx-audit-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.sx-audit-card {
+    background: #0b1422;
+    border: 1px solid #29384c;
+    border-radius: 13px;
+    padding: 20px;
+}
+
+.sx-audit-card span {
+    color: #97a8bf;
+    font-size: 14px;
+}
+
+.sx-audit-card strong {
+    display: block;
+    margin-top: 10px;
+    font-size: 32px;
+}
+
+.sx-audit-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+#sxAuditPanel input,
+#sxAuditPanel select {
+    background: #0b1422;
+    color: #e4edf7;
+    border: 1px solid #34445b;
+    border-radius: 9px;
+    padding: 12px;
+    font: inherit;
+    min-width: 0;
+    width: 100%;
+}
+
+.sx-audit-table {
+    overflow: auto;
+    max-height: 420px;
+    border: 1px solid #29384c;
+    border-radius: 12px;
+}
+
+.sx-audit-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.sx-audit-table th {
+    background: #0b1422;
+    color: #9bacc2;
+    position: sticky;
+    top: 0;
+    font-size: 13px;
+    text-align: left;
+    padding: 15px;
+    white-space: nowrap;
+}
+
+.sx-audit-table td {
+    padding: 15px;
+    border-bottom: 1px solid #253449;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.sx-audit-table tbody tr:hover {
+    background: #192a41;
+}
+
+.sx-audit-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.sx-audit-success {
+    color: #2dd4bf;
+    background: #103b37;
+}
+
+.sx-audit-denied {
+    color: #fbbf24;
+    background: #453617;
+}
+
+.sx-audit-failed {
+    color: #fb7185;
+    background: #482132;
+}
+
+.sx-audit-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #91a4bb;
+    font-size: 13px;
+    margin-top: 16px;
+}
+
+#sxAuditMessage {
+    color: #fb7185;
+    margin-bottom: 12px;
+}
+
+@media(max-width: 850px) {
+
+    .sx-audit-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sx-audit-filters {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 500px) {
+
+    .sx-audit-filters {
+        grid-template-columns: 1fr;
+    }
+
+    #sxAuditPanel {
+        padding: 15px;
+    }
+}
+
+</style>
+
+
+<dialog id="sxAuditPanel">
+
+    <div class="sx-audit-heading">
+
+        <div>
+
+            <h2>Security audit log</h2>
+
+            <div class="sx-audit-description">
+                Authentication, administrative actions
+                and incident investigation history
+            </div>
+
+        </div>
+
+        <div class="sx-audit-actions">
+
+            <button type="button" id="sxAuditRefresh">
+                Refresh
+            </button>
+
+            <button type="button" id="sxAuditClose">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="sx-audit-stats">
+
+        <div class="sx-audit-card">
+
+            <span>Matching activities</span>
+
+            <strong id="sxAuditTotal"
+                    style="color:#60a5fa">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="sx-audit-card">
+
+            <span>Successful actions</span>
+
+            <strong id="sxAuditSuccess"
+                    style="color:#2dd4bf">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="sx-audit-card">
+
+            <span>Access denied</span>
+
+            <strong id="sxAuditDenied"
+                    style="color:#fbbf24">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="sx-audit-card">
+
+            <span>Failed actions</span>
+
+            <strong id="sxAuditFailed"
+                    style="color:#fb7185">
+                0
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <div class="sx-audit-filters">
+
+        <input
+            id="sxAuditSearch"
+            placeholder="Search username, action or target..."
+            aria-label="Search audit records"
+        >
+
+        <select id="sxAuditAction"
+                aria-label="Activity type">
+
+            <option value="">
+                All activities
+            </option>
+
+        </select>
+
+
+        <select id="sxAuditOutcome"
+                aria-label="Activity outcome">
+
+            <option value="">
+                All outcomes
+            </option>
+
+            <option value="success">
+                Successful
+            </option>
+
+            <option value="denied">
+                Access denied
+            </option>
+
+            <option value="failed">
+                Failed
+            </option>
+
+        </select>
+
+
+        <button type="button" id="sxAuditReset">
+            Reset
+        </button>
+
+    </div>
+
+
+    <div id="sxAuditMessage" role="status"></div>
+
+
+    <div class="sx-audit-table">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Timestamp (UTC)</th>
+                    <th>Actor</th>
+                    <th>Activity</th>
+                    <th>Target</th>
+                    <th>Details</th>
+                    <th>Port</th>
+                    <th>Outcome</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="sxAuditRows"></tbody>
+
+        </table>
+
+    </div>
+
+
+    <div class="sx-audit-footer">
+
+        <span id="sxAuditCount">
+            Loading audit records...
+        </span>
+
+        <span id="sxAuditUpdated">
+            Auto-refresh every 30 seconds
+        </span>
+
+    </div>
+
+</dialog>
+
+
+<script>
+
+(() => {
+
+    const get = id => document.getElementById(id)
+
+    const panel = get("sxAuditPanel")
+
+    let auditRecords = []
+
+    let refreshTimer = null
+
+    let controller = null
+
+
+    function outcome(status) {
+
+        if (status >= 200 && status < 300) {
+
+            return "success"
+
+        }
+
+        if (status === 401 || status === 403) {
+
+            return "denied"
+
+        }
+
+        return "failed"
+
+    }
+
+
+    function addCell(row, value) {
+
+        const cell = document.createElement("td")
+
+        cell.textContent = value ?? "-"
+
+        row.appendChild(cell)
+
+        return cell
+
+    }
+
+
+    function renderAudit() {
+
+        const search = get("sxAuditSearch")
+            .value
+            .trim()
+            .toLowerCase()
+
+        const action = get("sxAuditAction").value
+
+        const result = get("sxAuditOutcome").value
+
+
+        const filtered = auditRecords.filter(record => {
+
+            const searchable = [
+
+                record.id,
+
+                record.actor,
+
+                record.action,
+
+                record.target,
+
+                record.details,
+
+                record.utc,
+
+                record.status,
+
+                record.port
+
+            ].join(" ").toLowerCase()
+
+
+            return (
+
+                searchable.includes(search)
+
+                && (!action || record.action === action)
+
+                && (
+                    !result
+                    || outcome(record.status) === result
+                )
+
+            )
+
+        })
+
+
+        get("sxAuditTotal").textContent =
+            filtered.length
+
+
+        get("sxAuditSuccess").textContent =
+            filtered.filter(
+                record => outcome(record.status)
+                === "success"
+            ).length
+
+
+        get("sxAuditDenied").textContent =
+            filtered.filter(
+                record => outcome(record.status)
+                === "denied"
+            ).length
+
+
+        get("sxAuditFailed").textContent =
+            filtered.filter(
+                record => outcome(record.status)
+                === "failed"
+            ).length
+
+
+        const body = get("sxAuditRows")
+
+        body.replaceChildren()
+
+
+        if (!filtered.length) {
+
+            const row = document.createElement("tr")
+
+            const cell = addCell(
+                row,
+                "No matching audit records."
+            )
+
+            cell.colSpan = 8
+
+            cell.style.textAlign = "center"
+
+            cell.style.color = "#94a3b8"
+
+            body.appendChild(row)
+
+        }
+
+
+        for (const record of filtered) {
+
+            const row = document.createElement("tr")
+
+            addCell(row, record.id)
+
+            addCell(row, record.utc)
+
+            const actor = addCell(row, record.actor)
+
+            actor.style.color = "#60a5fa"
+
+            addCell(row, record.action)
+
+            addCell(row, record.target)
+
+            addCell(row, record.details || "-")
+
+            addCell(row, record.port)
+
+
+            const cell = addCell(row, "")
+
+            const badge = document.createElement("span")
+
+            const category = outcome(record.status)
+
+
+            const labels = {
+
+                success: "Success",
+
+                denied: "Denied",
+
+                failed: "Failed"
+
+            }
+
+
+            badge.className =
+                "sx-audit-badge sx-audit-" + category
+
+
+            badge.textContent =
+                record.status + " · " + labels[category]
+
+
+            cell.appendChild(badge)
+
+            body.appendChild(row)
+
+        }
+
+
+        get("sxAuditCount").textContent =
+
+            "Showing " + filtered.length +
+
+            " of " + auditRecords.length +
+
+            " loaded records · Latest 100 available"
+
+    }
+
+
+    async function loadAudit() {
+
+        if (!panel.open) return
+
+        if (controller) controller.abort()
+
+        controller = new AbortController()
+
+        const signal = controller.signal
+
+        try {
+
+            const response = await fetch(
+
+                "/api/admin/audit",
+
+                {
+
+                    cache: "no-store",
+
+                    signal
+
+                }
+
+            )
+
+
+            if (response.status === 401) {
+
+                panel.close()
+
+                location.replace("/")
+
+                return
+
+            }
+
+
+            if (response.status === 403) {
+
+                panel.close()
+
+                document.getElementById(
+                    "sxAuditButton"
+                )?.remove()
+
+                return
+
+            }
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Unable to retrieve audit records."
+                )
+
+            }
+
+
+            const data = await response.json()
+
+
+            if (!Array.isArray(data)) {
+
+                throw new Error(
+                    "Unexpected audit response."
+                )
+
+            }
+
+
+            if (!panel.open || signal.aborted) return
+
+
+            auditRecords = data
+
+
+            const actionDropdown =
+                get("sxAuditAction")
+
+
+            const previous =
+                actionDropdown.value
+
+
+            const actions = [
+
+                ...new Set(
+
+                    auditRecords.map(
+                        record => record.action
+                    )
+
+                )
+
+            ].sort()
+
+
+            actionDropdown.replaceChildren()
+
+            actionDropdown.add(
+
+                new Option("All activities", "")
+
+            )
+
+
+            for (const action of actions) {
+
+                actionDropdown.add(
+
+                    new Option(action, action)
+
+                )
+
+            }
+
+
+            if (actions.includes(previous)) {
+
+                actionDropdown.value = previous
+
+            }
+
+
+            get("sxAuditMessage").textContent = ""
+
+
+            get("sxAuditUpdated").textContent =
+
+                "Updated " +
+
+                new Date().toLocaleTimeString() +
+
+                " · Auto-refresh 30s"
+
+
+            renderAudit()
+
+
+        } catch (error) {
+
+            if (error.name === "AbortError") return
+
+            get("sxAuditMessage").textContent =
+
+                "Refresh failed. Displayed records may be outdated."
+
+        }
+
+    }
+
+
+    get("sxAuditSearch").addEventListener(
+
+        "input",
+
+        renderAudit
+
+    )
+
+
+    get("sxAuditAction").onchange = renderAudit
+
+    get("sxAuditOutcome").onchange = renderAudit
+
+    get("sxAuditRefresh").onclick = loadAudit
+
+
+    get("sxAuditReset").onclick = () => {
+
+        get("sxAuditSearch").value = ""
+
+        get("sxAuditAction").value = ""
+
+        get("sxAuditOutcome").value = ""
+
+        renderAudit()
+
+    }
+
+
+    get("sxAuditClose").onclick = () => {
+
+        panel.close()
+
+    }
+
+
+    panel.addEventListener("close", () => {
+
+        clearInterval(refreshTimer)
+
+        if (controller) controller.abort()
+
+        auditRecords = []
+
+        get("sxAuditSearch").value = ""
+
+        get("sxAuditAction").value = ""
+
+        get("sxAuditOutcome").value = ""
+
+        get("sxAuditMessage").textContent = ""
+
+        renderAudit()
+
+    })
+
+
+    async function initialiseAudit() {
+
+        try {
+
+            const response = await fetch(
+
+                "/api/me",
+
+                {cache: "no-store"}
+
+            )
+
+
+            if (!response.ok) return
+
+
+            const user = await response.json()
+
+
+            if (user.role !== "admin") return
+
+
+            if (get("sxAuditButton")) return
+
+
+            const button =
+                document.createElement("button")
+
+
+            button.id = "sxAuditButton"
+
+            button.type = "button"
+
+            button.textContent = "Audit logs"
+
+
+            button.onclick = () => {
+
+                panel.showModal()
+
+                loadAudit()
+
+                clearInterval(refreshTimer)
+
+                refreshTimer = setInterval(
+
+                    loadAudit,
+
+                    30000
+
+                )
+
+            }
+
+
+            const logout = get("logoutButton")
+
+
+            if (logout) {
+
+                logout.before(button)
+
+            } else {
+
+                const target =
+
+                    document.querySelector("main")
+
+                    || document.body
+
+                target.prepend(button)
+
+            }
+
+
+        } catch (error) {
+
+            console.error(
+                "Audit dashboard unavailable",
+                error
+            )
+
+        }
+
+    }
+
+
+    initialiseAudit()
+
+})()
+
+</script>
+
+<script>
+
+(() => {
+
+    const button = document.createElement("button")
+
+    button.type = "button"
+
+    button.id = "otDashboardButton"
+
+    button.textContent = "Industrial security"
+
+    button.style.background = "#102b31"
+
+    button.style.color = "#2dd4bf"
+
+    button.style.border = "1px solid #28665e"
+
+    button.style.borderRadius = "9px"
+
+    button.style.padding = "12px 17px"
+
+    button.style.cursor = "pointer"
+
+    button.style.fontWeight = "600"
+
+
+    button.onclick = () => {
+
+        window.location.href = "/ot"
+
+    }
+
+
+    const logout =
+        document.getElementById("logoutButton")
+
+
+    if (logout) {
+
+        logout.before(button)
+
+    } else {
+
+        const target =
+            document.querySelector("main")
+            || document.body
+
+        target.prepend(button)
+
+    }
+
+})()
+
+</script>
+
+</body>
+
+</html>

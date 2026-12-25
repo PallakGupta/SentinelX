@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>SentinelX | Incident Management</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #090f1a;
+    color: #e2e8f0;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+header {
+    background: #0c1524;
+    border-bottom: 1px solid #25344a;
+    padding: 22px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.logo span {
+    color: #2dd4bf;
+}
+
+header small {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #94a3b8;
+}
+
+main {
+    width: 90%;
+    max-width: 1450px;
+    margin: 35px auto;
+}
+
+h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+h2 {
+    font-size: 21px;
+    margin: 12px 0;
+}
+
+p {
+    color: #a3b3c8;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+a, button {
+    display: inline-block;
+    background: #101c2d;
+    color: #e2e8f0;
+    border: 1px solid #304158;
+    border-radius: 9px;
+    padding: 12px 17px;
+    text-decoration: none;
+    font: inherit;
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+a:hover, button:hover {
+    border-color: #2dd4bf;
+}
+
+.toolbar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 24px 0;
+}
+
+#start {
+    background: #2dd4bf;
+    color: #081d20;
+    font-weight: 700;
+}
+
+#stats {
+    background: #111d2f;
+    border: 1px solid #29394e;
+    padding: 22px;
+    border-radius: 13px;
+    color: #60a5fa;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.8;
+}
+
+#msg {
+    color: #94a3b8;
+    font-size: 14px;
+    margin: 16px 0;
+}
+
+#list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+article {
+    background: #111d2f;
+    border: 1px solid #29394e;
+    border-radius: 15px;
+    padding: 24px;
+    min-width: 0;
+}
+
+article:hover {
+    border-color: #415673;
+}
+
+article small {
+    color: #a78bfa;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+article > div {
+    background: #0b1524;
+    border: 1px solid #25354a;
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 9px;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+}
+
+article button {
+    margin: 10px 10px 0 0;
+    color: #2dd4bf;
+    border-color: #28665e;
+    font-weight: 600;
+}
+
+article button:hover {
+    background: #12322f;
+}
+
+textarea {
+    display: block;
+    width: 100%;
+    min-height: 95px;
+    margin-top: 16px;
+    background: #0b1524;
+    color: #e2e8f0;
+    border: 1px solid #34445b;
+    border-radius: 10px;
+    padding: 14px;
+    font: inherit;
+    resize: vertical;
+}
+
+textarea:focus {
+    outline: 1px solid #2dd4bf;
+}
+
+details {
+    margin-top: 18px;
+    background: #0b1524;
+    padding: 16px;
+    border-radius: 10px;
+}
+
+summary {
+    cursor: pointer;
+    color: #60a5fa;
+    font-weight: 600;
+}
+
+details p {
+    font-size: 14px;
+    border-left: 2px solid #354861;
+    padding-left: 12px;
+}
+
+.notice {
+    color: #fbbf24;
+    background: #322815;
+    border: 1px solid #5c4922;
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+footer {
+    color: #94a3b8;
+    font-size: 13px;
+    padding: 25px;
+    text-align: center;
+}
+
+@media(max-width: 850px) {
+
+    #list {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    article {
+        padding: 18px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<header>
+
+    <div>
+
+        <div class="logo">
+            Sentinel<span>X</span>
+        </div>
+
+        <small>
+            INCIDENT RESPONSE MANAGEMENT
+        </small>
+
+    </div>
+
+    <a href="/ot">
+        ← Industrial security
+    </a>
+
+</header>
+
+
+<main>
+
+    <h1>Incident management</h1>
+
+    <p>
+        Investigate, prioritise and resolve
+        industrial security incidents.
+    </p>
+
+
+    <div class="notice">
+
+        SIMULATED ENVIRONMENT · SLA timers begin
+        when the exercise is started.
+
+    </div>
+
+
+    <div class="toolbar">
+
+        <button id="start" hidden>
+            Start exercise
+        </button>
+
+        <button id="refresh">
+            Refresh incidents
+        </button>
+
+        <a href="/">
+            Main dashboard
+        </a>
+
+    </div>
+
+
+    <div id="stats">
+        Loading incident metrics...
+    </div>
+
+
+    <div id="msg" role="status"></div>
+
+
+    <section id="list"></section>
+
+
+    <footer>
+
+        SentinelX · Industrial Incident Management
+        · Investigation history in UTC
+
+    </footer>
+
+</main>
+
+
+<script>
+
+const $ = id => document.getElementById(id)
+
+let data
+
+let synced
+
+let busy = false
+
+const drafts = new Map()
+
+
+// ==========================================
+// CREATE DOM ELEMENTS
+// ==========================================
+
+function add(parent, tag, text) {
+
+    const node = document.createElement(tag)
+
+    node.textContent = text
+
+    parent.append(node)
+
+    return node
+
+}
+
+
+// ==========================================
+// FORMAT TIME
+// ==========================================
+
+function duration(n) {
+
+    if (n == null) return "—"
+
+    n = Math.round(Math.abs(n))
+
+    return (
+
+        Math.floor(n / 3600) + "h " +
+
+        Math.floor(n % 3600 / 60) + "m " +
+
+        n % 60 + "s"
+
+    )
+
+}
+
+
+// ==========================================
+// LIVE SLA COUNTDOWN
+// ==========================================
+
+function tick() {
+
+    if (!data) return
+
+    const now = Math.floor(
+
+        data.now +
+
+        (performance.now() - synced) / 1000
+
+    )
+
+
+    for (const ticket of data.tickets) {
+
+        for (const [key, due, label] of [
+
+            [
+                "ack",
+                "ack_due",
+                "Acknowledgement"
+            ],
+
+            [
+                "resolved",
+                "due",
+                "Resolution"
+            ]
+
+        ]) {
+
+            const node = $(key + ticket.id)
+
+            const seconds =
+
+                ticket[due] -
+
+                (ticket[key] ?? now)
+
+
+            node.style.color =
+
+                seconds < 0
+
+                ? "#fb7185"
+
+                : "#2dd4bf"
+
+
+            node.textContent =
+
+                label + " · " +
+
+                (
+
+                    ticket[key] != null
+
+                    ? (
+
+                        seconds < 0
+
+                        ? "Late by " + duration(seconds)
+
+                        : "Met"
+
+                    )
+
+                    : (
+
+                        seconds < 0
+
+                        ? "Overdue by "
+
+                        : "Due in "
+
+                    ) + duration(seconds)
+
+                )
+
+        }
+
+    }
+
+}
+
+
+// ==========================================
+// RENDER INCIDENT QUEUE
+// ==========================================
+
+function draw() {
+
+    const boss = [
+
+        "admin",
+
+        "manager"
+
+    ].includes(data.role)
+
+
+    $("start").hidden =
+
+        !boss || data.tickets.length > 0
+
+
+    const open = data.tickets.filter(
+
+        ticket => ticket.state !== "Resolved"
+
+    ).length
+
+
+    $("stats").textContent =
+
+        data.user +
+
+        " · " + open + " open" +
+
+        " · MTTA " + duration(data.mtta_seconds) +
+
+        " · MTTR " + duration(data.mttr_seconds)
+
+
+    const list = $("list")
+
+    list.replaceChildren()
+
+
+    if (!data.tickets.length) {
+
+        add(
+
+            list,
+
+            "p",
+
+            "A manager or admin can start the exercise."
+
+        )
+
+    }
+
+
+    for (const ticket of data.tickets) {
+
+        const card = add(
+
+            list,
+
+            "article",
+
+            ""
+
+        )
+
+
+        const colours = {
+
+            "P1": "#fb7185",
+
+            "P2": "#fb923c",
+
+            "P3": "#facc15"
+
+        }
+
+
+        card.style.borderLeft =
+
+            "4px solid " +
+
+            colours[ticket.priority]
+
+
+        add(
+
+            card,
+
+            "small",
+
+            ticket.code +
+
+            " · " + ticket.priority +
+
+            " · " + ticket.score + "/100"
+
+        )
+
+
+        add(card, "h2", ticket.name)
+
+
+        add(
+
+            card,
+
+            "p",
+
+            ticket.state +
+
+            " · Owner " +
+
+            (ticket.owner || "Unassigned")
+
+        )
+
+
+        add(card, "div", "").id =
+            "ack" + ticket.id
+
+
+        add(card, "div", "").id =
+            "resolved" + ticket.id
+
+
+        // Investigation history
+
+        const log = add(
+
+            card,
+
+            "details",
+
+            ""
+
+        )
+
+
+        add(
+
+            log,
+
+            "summary",
+
+            "Investigation history (" +
+
+            ticket.history.length +
+
+            ")"
+
+        )
+
+
+        for (const entry of ticket.history) {
+
+            add(
+
+                log,
+
+                "p",
+
+                new Date(
+
+                    entry.at * 1000
+
+                ).toISOString() +
+
+                " · " + entry.actor +
+
+                " · " + entry.state +
+
+                " — " + entry.note
+
+            )
+
+        }
+
+
+        // Available actions
+
+        const actions = []
+
+
+        if (ticket.state === "New") {
+
+            actions.push([
+
+                "ack",
+
+                "Acknowledge and claim"
+
+            ])
+
+        }
+
+
+        if (
+
+            ticket.state === "Acknowledged"
+
+            && (
+
+                boss ||
+
+                ticket.owner === data.user
+
+            )
+
+        ) {
+
+            actions.push([
+
+                "escalate",
+
+                "Escalate"
+
+            ])
+
+        }
+
+
+        if (
+
+            boss &&
+
+            [
+
+                "Acknowledged",
+
+                "Escalated"
+
+            ].includes(ticket.state)
+
+        ) {
+
+            actions.push([
+
+                "resolve",
+
+                "Resolve"
+
+            ])
+
+        }
+
+                // ==================================
+        // INDUSTRIAL INCIDENT PDF EXPORT
+        // ==================================
+
+        if (boss) {
+
+            const exportButton = add(
+
+                card,
+
+                "button",
+
+                "↓ Download incident PDF"
+
+            )
+
+            exportButton.type = "button"
+
+            exportButton.style.background =
+                "#241e40"
+
+            exportButton.style.color =
+                "#c4b5fd"
+
+            exportButton.style.border =
+                "1px solid #65509a"
+
+            exportButton.style.display =
+                "block"
+
+            exportButton.style.marginTop =
+                "18px"
+
+
+            exportButton.onclick = async () => {
+
+                exportButton.disabled = true
+
+                exportButton.textContent =
+                    "Generating report..."
+
+
+                try {
+
+                    const response = await fetch(
+
+                        "/api/incidents/" +
+
+                        ticket.id +
+
+                        "/report",
+
+                        {
+
+                            cache: "no-store"
+
+                        }
+
+                    )
+
+
+                    if (response.status === 401) {
+
+                        location.replace("/")
+
+                        return
+
+                    }
+
+
+                    if (response.status === 403) {
+
+                        throw new Error(
+                            "Administrator or manager access required."
+                        )
+
+                    }
+
+
+                    if (!response.ok) {
+
+                        throw new Error(
+                            "Report generation failed."
+                        )
+
+                    }
+
+
+                    const blob = await response.blob()
+
+                    const url =
+                        URL.createObjectURL(blob)
+
+
+                    const link =
+                        document.createElement("a")
+
+
+                    link.href = url
+
+                    link.download =
+
+                        "SentinelX_" +
+
+                        ticket.code +
+
+                        ".pdf"
+
+
+                    document.body.appendChild(link)
+
+                    link.click()
+
+                    link.remove()
+
+
+                    setTimeout(
+
+                        () => URL.revokeObjectURL(url),
+
+                        10000
+
+                    )
+
+
+                    $("msg").textContent =
+                        "Incident report generated successfully."
+
+
+                } catch (error) {
+
+                    $("msg").textContent =
+                        error.message
+
+                } finally {
+
+                    exportButton.disabled = false
+
+                    exportButton.textContent =
+                        "↓ Download incident PDF"
+
+                }
+
+            }
+
+        }
+
+
+        if (!actions.length) continue
+
+
+        const note = add(
+
+            card,
+
+            "textarea",
+
+            ""
+
+        )
+
+
+        note.placeholder =
+            "Add a required investigation note"
+
+        note.maxLength = 1500
+
+        note.setAttribute(
+            "aria-label",
+            "Investigation note for " + ticket.code
+        )
+
+        note.value = drafts.get(ticket.id) || ""
+
+        note.oninput = () => {
+
+            drafts.set(
+                ticket.id,
+                note.value
+            )
+
+        }
+
+
+        for (const [action, label] of actions) {
+
+            add(
+
+                card,
+
+                "button",
+
+                label
+
+            ).onclick = () => {
+
+
+                if (!note.value.trim()) {
+
+                    $("msg").textContent =
+                        "Please enter an investigation note."
+
+                    note.focus()
+
+                    return
+
+                }
+
+
+                if (
+
+                    action === "resolve"
+
+                    && !confirm(
+
+                        "Resolve " + ticket.code + "?"
+
+                    )
+
+                ) return
+
+
+                run(
+
+                    "/" + ticket.id,
+
+                    {
+
+                        action,
+
+                        note: note.value.trim()
+
+                    },
+
+                    ticket.id
+
+                )
+
+            }
+
+        }
+
+    }
+
+    tick()
+
+}
+
+
+// ==========================================
+// API COMMUNICATION
+// ==========================================
+
+async function api(path, options) {
+
+    const response = await fetch(
+
+        "/api/incidents" + path,
+
+        {
+
+            cache: "no-store",
+
+            ...options
+
+        }
+
+    )
+
+
+    if (response.status === 401) {
+
+        location.replace("/")
+
+        throw Error("Sign in again")
+
+    }
+
+
+    const body = await response.json()
+
+
+    if (!response.ok) {
+
+        throw Error(
+
+            typeof body.detail === "string"
+
+            ? body.detail
+
+            : "Request failed " + response.status
+
+        )
+
+    }
+
+
+    return body
+
+}
+
+
+// ==========================================
+// UPDATE INCIDENT
+// ==========================================
+
+async function run(
+
+    path = "",
+
+    body = {},
+
+    id
+
+) {
+
+    if (busy) return
+
+    busy = true
+
+    $("msg").textContent = "Updating..."
+
+
+    try {
+
+        if (path) {
+
+            await api(
+
+                path,
+
+                {
+
+                    method: "POST",
+
+                    headers: {
+
+                        "Content-Type": "application/json"
+
+                    },
+
+                    body: JSON.stringify(body)
+
+                }
+
+            )
+
+            drafts.delete(id)
+
+        }
+
+
+        data = await api("")
+
+        synced = performance.now()
+
+        draw()
+
+
+        $("msg").textContent =
+
+            "Updated " +
+
+            new Date().toLocaleTimeString()
+
+
+    } catch (error) {
+
+        $("msg").textContent =
+
+            error.message +
+
+            " · Refresh to check the latest state."
+
+    } finally {
+
+        busy = false
+
+    }
+
+}
+
+
+// ==========================================
+// INITIALISE DASHBOARD
+// ==========================================
+
+$("start").onclick = () => run("/start")
+
+$("refresh").onclick = () => run()
+
+setInterval(tick, 1000)
+
+run()
+
+</script>
+
+</body>
+
+</html>

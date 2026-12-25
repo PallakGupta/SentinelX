@@ -1,0 +1,46 @@
+# Environment
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Databases
+*.sqlite3*
+*.sqlite*
+*.db
+*.db-*
+
+# Security records
+*.xml
+*.evtx
+*.log
+*.pdf
+reports/
+exports/
+
+# Backup files
+*_backup.py
+*.bak
+
+# Credentials
+*.pem
+*.key
+*.pfx
+
+# Editor files
+.vscode/
+.idea/
+.github/modernize/
+
+# Operating system
+Thumbs.db
+.DS_Store
