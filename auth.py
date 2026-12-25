@@ -63,6 +63,22 @@ def initialise_database():
     with closing(sqlite3.connect(DB)) as db, db:
 
         db.execute("BEGIN IMMEDIATE")
+        
+        db.execute("""
+            CREATE TABLE IF NOT EXISTS sessions (
+                sid TEXT PRIMARY KEY,
+                name TEXT NOT NULL,
+                expires INTEGER NOT NULL
+            )
+        """)
+
+        db.execute("""
+            CREATE TABLE IF NOT EXISTS login_attempts (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                at INTEGER NOT NULL
+            )
+        """)
 
         db.execute("""
             CREATE TABLE IF NOT EXISTS users (
@@ -100,6 +116,72 @@ def initialise_database():
 # ==========================================
 # USER LOOKUP
 # ==========================================
+
+def reserve(name):
+
+    with closing(sqlite3.connect(DB)) as db, db:
+
+        db.execute("BEGIN IMMEDIATE")
+
+        now = int(time.time())
+
+        db.execute(
+            "DELETE FROM login_attempts WHERE at <= ?",
+            (now - 60,)
+        )
+
+        db.execute(
+            "DELETE FROM sessions WHERE expires <= ?",
+            (now,)
+        )
+
+        rows = db.execute(
+            "SELECT name, at FROM login_attempts ORDER BY at"
+        ).fetchall()
+
+        own = [
+            at for user, at in rows
+            if user == name
+        ]
+
+        waits = [0]
+
+        if len(own) >= 5:
+            waits.append(own[0] + 60 - now)
+
+        if len(rows) >= 20:
+            waits.append(rows[0][1] + 60 - now)
+
+        if max(waits):
+            return None, max(waits)
+
+        attempt = db.execute(
+            """
+            INSERT INTO login_attempts(name, at)
+            VALUES (?, ?)
+            """,
+            (name, now)
+        ).lastrowid
+
+        return attempt, 0
+
+
+def session_user(name, sid):
+
+    with closing(sqlite3.connect(DB)) as db:
+
+        return db.execute(
+            """
+            SELECT u.role, u.version
+            FROM users u
+            JOIN sessions s ON s.name = u.name
+            WHERE u.enabled = 1
+            AND u.name = ?
+            AND s.sid = ?
+            AND s.expires > ?
+            """,
+            (name, sid, int(time.time()))
+        ).fetchone()
 
 def lookup(name):
 
@@ -249,25 +331,25 @@ def install_auth(app):
                     KEY,
                     algorithms=["HS256"],
                     options={
-                        "require": [
-                            "sub",
-                            "exp",
-                            "v"
-                        ]
-                    }
+"require": [
+    "sub",
+    "exp",
+    "v",
+    "jti"
+]
+}
                 )
 
                 name = claims["sub"]
 
                 row = await run_in_threadpool(
-                    lookup,
-                    name
+                    session_user,
+                    name,
+                    claims["jti"]
                 )
-
                 if (
                     not row
-                    or row[3] != claims["v"]
-                    or row[0] not in (
+                    or row[1] != claims["v"]                    or row[0] not in (
                         "admin",
                         "manager",
                         "analyst"
@@ -298,7 +380,8 @@ def install_auth(app):
 
             request.state.role = row[0]
 
-            request.state.version = row[3]
+            request.state.version = row[1]
+            request.state.sid = claims["jti"]
 
         response = await call_next(request)
 
@@ -317,12 +400,24 @@ def install_auth(app):
     def login(data: Login, request: Request):
 
         name = data.username.strip().lower()
+
         request.state.audit_target = name
 
         password = data.password.get_secret_value()
 
-        if not 1 <= len(password) <= 128:
+        attempt, wait = reserve(name)
 
+        if wait:
+
+            return JSONResponse(
+                {"detail": "Too many login attempts"},
+                status_code=429,
+                headers={
+                    "Retry-After": str(wait)
+                }
+            )
+
+        if not 1 <= len(password) <= 128:
             return error(401)
 
         row = lookup(name)
@@ -332,21 +427,37 @@ def install_auth(app):
             row[1] if row else bytes(16)
         )
 
-        if (
-            not row
-            or not hmac.compare_digest(
-                candidate,
-                row[2]
-            )
+        if not row or not hmac.compare_digest(
+            candidate,
+            row[2]
         ):
-
             return error(401)
+
+        sid = secrets.token_urlsafe(32)
+
+        expires = int(time.time()) + TTL
+
+        with closing(sqlite3.connect(DB)) as db, db:
+
+            db.execute(
+                "DELETE FROM login_attempts WHERE id=?",
+                (attempt,)
+            )
+
+            db.execute(
+                """
+                INSERT INTO sessions(sid, name, expires)
+                VALUES (?, ?, ?)
+                """,
+                (sid, name, expires)
+            )
 
         token = jwt.encode(
             {
                 "sub": name,
                 "v": row[3],
-                "exp": int(time.time()) + TTL
+                "exp": expires,
+                "jti": sid
             },
             KEY,
             algorithm="HS256"
@@ -368,7 +479,6 @@ def install_auth(app):
 
         return response
 
-
     # ======================================
     # CURRENT USER
     # ======================================
@@ -389,6 +499,13 @@ def install_auth(app):
     @app.post("/logout")
     def logout(request: Request):
 
+        with closing(sqlite3.connect(DB)) as db, db:
+
+            db.execute(
+                "DELETE FROM sessions WHERE sid=?",
+                (request.state.sid,)
+            )
+
         response = JSONResponse({
             "message": "Logged out"
         })
@@ -398,8 +515,6 @@ def install_auth(app):
         )
 
         return response
-
-
     # ======================================
     # LIST REGISTERED USERS
     # ======================================

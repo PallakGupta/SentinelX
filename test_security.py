@@ -382,6 +382,87 @@ class SecurityTests(unittest.TestCase):
         self.assertIn(("analyst", "List users", 403), rows)
         self.assertIn(("analyst", "Logout", 200), rows)
         self.assertIn(("admin", "Login", 200), rows)
+        
+    def test_logout_revokes_only_one_session(self):
+        self.login()
+
+        first = self.client.cookies["sx_8002"]
+
+        self.login()
+
+        second = self.client.cookies["sx_8002"]
+
+        self.assertNotEqual(first, second)
+
+        self.assertEqual(
+            self.client.post("/logout").status_code,
+            200
+        )
+
+        for cookie, status in [
+            (second, 401),
+            (first, 200)
+        ]:
+
+            self.client.cookies.clear()
+
+            self.client.cookies.set(
+                "sx_8002", cookie
+            )
+
+            self.assertEqual(
+                self.client.get("/api/me").status_code,
+                status
+            )
+
+    def test_limit_and_recovery(self):
+
+        with patch.object(auth, "time") as clock:
+
+            clock.time.return_value = 2000
+
+            with patch.object(
+                auth,
+                "digest",
+                return_value=b"wrong"
+            ) as digest:
+
+                for _ in range(5):
+                    self.login("analyst", 401, "bad")
+
+                response = self.login(" Analyst ", 429)
+
+                self.assertEqual(
+                    response.headers["Retry-After"],
+                    "60"
+                )
+
+                self.assertEqual(digest.call_count, 5)
+
+            clock.time.return_value = 2060
+
+            self.login("analyst")
+
+        self.login()
+
+        self.assertIn(
+            429,
+            [
+                event["status"]
+                for event in self.client.get(LOG).json()
+            ]
+        )
+
+    def test_shared_limit(self):
+
+        for i in range(20):
+
+            self.assertEqual(
+                auth.reserve(str(i))[1],
+                0
+            )
+
+        self.login("admin", 429)
 
 
 if __name__ == "__main__":
