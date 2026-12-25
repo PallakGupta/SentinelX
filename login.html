@@ -327,6 +327,19 @@ form.addEventListener('submit', async event => {
 
         );
 
+        if (response.status === 429) {
+
+    const wait = response.headers.get(
+        "Retry-After"
+    ) || "60";
+
+    errorBox.textContent =
+        "Too many attempts. Try again in "
+        + wait + " seconds.";
+
+    return;
+}
+
         if (!response.ok) {
 
             errorBox.textContent =
