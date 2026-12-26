@@ -176,7 +176,7 @@ flowchart TD
 | Backend | Python, FastAPI, Uvicorn |
 | Frontend | HTML, CSS, JavaScript |
 | Database | SQLite |
-| Visualisation | Chart.js |
+| Visualisation | Native JavaScript and CSS charts |
 | Local AI | Ollama, Qwen 2.5 3B |
 | Threat intelligence | AbuseIPDB |
 | Authentication | PyJWT, scrypt |

@@ -10,14 +10,12 @@
 
 <link rel="icon" href="data:,">
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-
 <style>
 
 
 #mitrePanel {
-    background: #0b1423;
-    border: 1px solid #293b54;
+    background: #f5f7f6;
+    border: 1px solid #d7dfde;
     border-radius: 12px;
     padding: 22px;
     margin: 24px 0;
@@ -37,8 +35,8 @@
 }
 
 #mitreRuleId {
-    background: #203354;
-    color: #93c5fd;
+    background: #edf2f8;
+    color: #245980;
     padding: 7px 14px;
     border-radius: 6px;
     font-family: monospace;
@@ -51,33 +49,33 @@
 }
 
 .mitre-box {
-    background: #111c2e;
-    border: 1px solid #243247;
+    background: #ffffff;
+    border: 1px solid #d7dfde;
     border-radius: 10px;
     padding: 16px;
     overflow-wrap: anywhere;
 }
 
 .mitre-box strong {
-    color: #2dd4bf;
+    color: #096854;
     font-size: 16px;
 }
 
 #mitrePanel h3 {
-    color: #e4eaf3;
+    color: #192e30;
     font-size: 15px;
     margin-top: 24px;
 }
 
 #mitrePanel li {
-    color: #b4c2d6;
+    color: #526363;
     font-size: 14px;
     line-height: 1.7;
     margin-bottom: 6px;
 }
 
 #mitrePanel a {
-    color: #60a5fa;
+    color: #245980;
     text-decoration: none;
 }
 
@@ -86,8 +84,8 @@
 }
 
 #relatedTechnique {
-    background: #15213a;
-    border-left: 3px solid #60a5fa;
+    background: #ffffff;
+    border-left: 3px solid #245980;
     padding: 15px;
     border-radius: 8px;
     margin-top: 18px;
@@ -98,11 +96,11 @@
 }
 
 #falsePositiveList li::marker {
-    color: #fbbf24;
+    color: #895900;
 }
 
 #recommendationList li::marker {
-    color: #2dd4bf;
+    color: #096854;
 }
 
 @media(max-width:760px) {
@@ -113,17 +111,17 @@
 
 
 :root {
-    --background: #090f1b;
-    --sidebar: #0d1524;
-    --card: #111c2e;
-    --border: #243247;
-    --text: #e4eaf3;
-    --muted: #94a3b8;
-    --green: #2dd4bf;
-    --red: #fb7185;
-    --yellow: #fbbf24;
-    --blue: #60a5fa;
-    --purple: #a78bfa;
+    --background: #f5f7f6;
+    --sidebar: #f5f7f6;
+    --card: #ffffff;
+    --border: #d7dfde;
+    --text: #192e30;
+    --muted: #526363;
+    --green: #096854;
+    --red: #b33028;
+    --yellow: #895900;
+    --blue: #245980;
+    --purple: #40536c;
 }
 
 * {
@@ -194,7 +192,7 @@ body {
 
 .nav-item:hover,
 .nav-item.active {
-    background: #123332;
+    background: #e1f3ed;
     color: var(--green);
 }
 
@@ -264,7 +262,7 @@ p {
 
 #statusDot.online {
     background: var(--green);
-    box-shadow: 0 0 10px #2dd4bf66;
+    box-shadow: 0 0 10px #09685466;
 }
 
 #statusDot.offline {
@@ -345,7 +343,7 @@ button,
 select,
 input,
 textarea {
-    background: #0b1423;
+    background: #f5f7f6;
     color: var(--text);
     border: 1px solid var(--border);
     padding: 11px 14px;
@@ -378,17 +376,17 @@ button:focus-visible {
 
 .primary {
     background: var(--green);
-    color: #062822;
+    color: #f5f7f6;
     font-weight: 600;
     border: none;
 }
 
 .primary:hover {
-    background: #5eead4;
+    background: #096854;
 }
 
 #privacyButton.enabled {
-    background: #123332;
+    background: #e1f3ed;
     color: var(--green);
     border-color: var(--green);
 }
@@ -500,14 +498,14 @@ button:focus-visible {
     text-align: left;
     padding: 15px;
     margin-bottom: 12px;
-    background: #0b1423;
+    background: #f5f7f6;
     line-height: 1.6;
     overflow-wrap: anywhere;
 }
 
 .alert-item.active {
     border-color: var(--green);
-    background: #102d30;
+    background: #ffffff;
 }
 
 .alert-title {
@@ -526,17 +524,17 @@ button:focus-visible {
 
 .High,
 .Critical {
-    background: #401f2c;
+    background: #fcece8;
     color: var(--red);
 }
 
 .Medium {
-    background: #40351d;
+    background: #fdf3db;
     color: var(--yellow);
 }
 
 .Low {
-    background: #16304a;
+    background: #ffffff;
     color: var(--blue);
 }
 
@@ -563,7 +561,7 @@ table {
 }
 
 th {
-    background: #0d1728;
+    background: #f5f7f6;
     color: var(--muted);
     position: sticky;
     top: 0;
@@ -584,7 +582,7 @@ td {
 }
 
 tr:hover td {
-    background: #16243a;
+    background: #ffffff;
 }
 
 .success {
@@ -637,7 +635,7 @@ form {
 #draftNotice {
     padding: 14px;
     border-radius: 8px;
-    background: #302816;
+    background: #fdf3db;
     color: var(--yellow);
     margin-bottom: 20px;
     font-size: 13px;
@@ -660,7 +658,7 @@ footer {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #34445d;
+    background: #d7dfde;
     border-radius: 8px;
 }
 
@@ -728,8 +726,8 @@ footer {
 }
 
 #threatPanel {
-    background: #0b1423;
-    border: 1px solid #293b54;
+    background: #f5f7f6;
+    border: 1px solid #d7dfde;
     border-radius: 12px;
     padding: 22px;
     margin-top: 24px;
@@ -747,15 +745,15 @@ footer {
 }
 
 .threat-box {
-    background: #111c2e;
-    border: 1px solid #243247;
+    background: #ffffff;
+    border: 1px solid #d7dfde;
     padding: 16px;
     border-radius: 10px;
     overflow-wrap: anywhere;
 }
 
 .threat-box strong {
-    color: #60a5fa;
+    color: #245980;
     font-size: 15px;
 }
 
@@ -817,8 +815,8 @@ input[type="date"] {
 }
 
 .history-box {
-    background: #0b1423;
-    border: 1px solid #243247;
+    background: #f5f7f6;
+    border: 1px solid #d7dfde;
     border-radius: 12px;
     padding: 18px;
 }
@@ -863,23 +861,23 @@ input[type="date"] {
 #copilotPanel {
     background: linear-gradient(
         135deg,
-        #131c34,
-        #101927
+        #ffffff,
+        #ffffff
     );
 
-    border: 1px solid #514078;
+    border: 1px solid #d7dfde;
     border-radius: 14px;
     padding: 22px;
     margin: 24px 0;
 }
 
 #copilotPanel h2 {
-    color: #c4b5fd;
+    color: #40536c;
     margin-bottom: 5px;
 }
 
 .ai-button {
-    background: #8b5cf6;
+    background: #526363;
     color: white;
     border: none;
     font-weight: 600;
@@ -888,7 +886,7 @@ input[type="date"] {
 }
 
 .ai-button:hover {
-    background: #7c3aed;
+    background: #d7dfde;
 }
 
 .ai-button:disabled {
@@ -898,7 +896,7 @@ input[type="date"] {
 
 #aiStatus {
     font-size: 13px;
-    color: #aab8cf;
+    color: #526363;
     margin-top: 18px;
 }
 
@@ -910,31 +908,31 @@ input[type="date"] {
 }
 
 .ai-stat {
-    background: #0b1423;
-    border: 1px solid #30405a;
+    background: #f5f7f6;
+    border: 1px solid #d7dfde;
     padding: 16px;
     border-radius: 10px;
 }
 
 .ai-stat strong {
     font-size: 20px;
-    color: #c4b5fd;
+    color: #40536c;
 }
 
 #aiResponse {
-    background: #0b1423;
-    border: 1px solid #293b54;
+    background: #f5f7f6;
+    border: 1px solid #d7dfde;
     border-radius: 10px;
     padding: 20px;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     line-height: 1.8;
     font-size: 14px;
-    color: #d3deef;
+    color: #192e30;
 }
 
 #aiSource {
-    color: #a78bfa;
+    color: #40536c;
     font-size: 12px;
 }
 
@@ -946,7 +944,7 @@ input[type="date"] {
 }
 
 .ai-disclaimer {
-    color: #fbbf24;
+    color: #895900;
     font-size: 12px;
     margin-bottom: 0;
 }
@@ -957,14 +955,14 @@ input[type="date"] {
     gap: 12px;
     padding: 18px 0;
     font-size: 14px;
-    color: #c4b5fd;
+    color: #40536c;
 }
 
 .ai-loader {
     width: 22px;
     height: 22px;
-    border: 3px solid #39445f;
-    border-top-color: #a78bfa;
+    border: 3px solid #d7dfde;
+    border-top-color: #40536c;
     border-radius: 50%;
     animation: aiSpin 0.8s linear infinite;
 }
@@ -994,22 +992,22 @@ input[type="date"] {
 #socChat {
     background: linear-gradient(
         145deg,
-        #111c2e,
-        #10172a
+        #ffffff,
+        #ffffff
     );
 
-    border: 1px solid #514078;
+    border: 1px solid #d7dfde;
     padding: 25px;
 }
 
 .chat-title {
     font-size: 22px;
-    color: #c4b5fd;
+    color: #40536c;
     margin-bottom: 8px;
 }
 
 #chatNav {
-    color: #c4b5fd;
+    color: #40536c;
 }
 
 .chat-suggestions {
@@ -1020,18 +1018,18 @@ input[type="date"] {
 }
 
 .suggestion {
-    background: #1c2340;
-    border: 1px solid #3d4164;
+    background: #edf2f8;
+    border: 1px solid #d7dfde;
     border-radius: 20px;
-    color: #c4b5fd;
+    color: #40536c;
     padding: 9px 16px;
     font-size: 13px;
     transition: 0.2s;
 }
 
 .suggestion:hover {
-    background: #302653;
-    border-color: #a78bfa;
+    background: #d7dfde;
+    border-color: #40536c;
 }
 
 #chatMessages {
@@ -1042,8 +1040,8 @@ input[type="date"] {
     max-height: 550px;
     overflow-y: auto;
     padding: 20px;
-    background: #090f1b;
-    border: 1px solid #243247;
+    background: #f5f7f6;
+    border: 1px solid #d7dfde;
     border-radius: 12px;
 }
 
@@ -1057,24 +1055,24 @@ input[type="date"] {
 }
 
 .chat-message.user {
-    background: #5035a1;
+    background: #d7dfde;
     color: white;
     align-self: flex-end;
     border-bottom-right-radius: 3px;
 }
 
 .chat-message.assistant {
-    background: #152136;
-    border: 1px solid #293b54;
-    color: #e4eaf3;
+    background: #ffffff;
+    border: 1px solid #d7dfde;
+    color: #192e30;
     align-self: flex-start;
     border-bottom-left-radius: 3px;
 }
 
 .chat-message.error {
-    background: #371d2b;
-    border: 1px solid #743648;
-    color: #fb7185;
+    background: #fcece8;
+    border: 1px solid #d7dfde;
+    color: #b33028;
     align-self: flex-start;
 }
 
@@ -1082,7 +1080,7 @@ input[type="date"] {
     font-weight: 600;
     font-size: 12px;
     margin-bottom: 8px;
-    color: #c4b5fd;
+    color: #40536c;
 }
 
 .chat-content {
@@ -1091,7 +1089,7 @@ input[type="date"] {
 
 .chat-source {
     font-size: 11px;
-    color: #94a3b8;
+    color: #526363;
     margin-top: 14px;
 }
 
@@ -1126,15 +1124,15 @@ input[type="date"] {
     min-width: 0;
     padding: 15px;
     font-size: 14px;
-    background: #090f1b;
+    background: #f5f7f6;
 }
 
 #chatInput:focus {
-    border-color: #a78bfa;
+    border-color: #40536c;
 }
 
 #sendChat {
-    background: #8b5cf6;
+    background: #526363;
     color: white;
     border: none;
     padding: 14px 24px;
@@ -1142,14 +1140,14 @@ input[type="date"] {
 }
 
 #sendChat:hover {
-    background: #7c3aed;
+    background: #d7dfde;
 }
 
 #chatThinking {
     display: flex;
     align-items: center;
     gap: 12px;
-    color: #c4b5fd;
+    color: #40536c;
     font-size: 13px;
     padding: 15px 0;
 }
@@ -1161,7 +1159,7 @@ input[type="date"] {
     gap: 10px;
     margin-top: 15px;
     font-size: 12px;
-    color: #94a3b8;
+    color: #526363;
 }
 
 @media(max-width:760px) {
@@ -1186,87 +1184,185 @@ input[type="date"] {
 
 </style>
 
-</head>
+<style>
+:root{--line:#d8e1de;--ink:#172c2d;--dim:#556665;--accent:#096854;--paper:#f5f7f6;--rail:222px;--shadow:none}
+*{box-sizing:border-box}
+body{font:14px/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink);margin:0;background:var(--paper);font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+a{color:var(--accent);text-decoration:none;font-weight:600}
+h1,h2,h3{color:var(--ink);font-weight:600;letter-spacing:-.022em;line-height:1.25}
+h1{font-size:27px;margin:0 0 6px}
+h2{font-size:17px;margin:0 0 16px}
+p,small,footer{color:var(--dim)}
+button,input,select,textarea,.jump{font:inherit;line-height:1.4;border:1px solid #bfcac6;border-radius:6px;background:white;padding:8px 12px;min-height:37px;max-width:100%;color:var(--ink);box-shadow:none}
+button,select,summary,.jump{cursor:pointer}
+button,.jump{font-size:13px;font-weight:600}
+button:hover,select:hover,.jump:hover{background:#edf5f1;border-color:#8daaa0;color:#104d42}
+button:disabled{cursor:default;opacity:.6}
+:focus-visible{outline:3px solid #2f8dbd!important;outline-offset:2px}
+body main{width:auto;max-width:1620px;margin:0 auto 0 var(--rail);padding:32px clamp(25px,3vw,60px) 70px}
+.wordmark,.mast,.line{display:flex;align-items:center}
+.wordmark{gap:10px;font-size:22px;font-weight:650;letter-spacing:-1px}
+.mast,.line{justify-content:space-between}
+.mast{margin:0 10px 10px}
+body .sidebar{position:fixed;inset:0 auto 0 0;background:#10292a;width:var(--rail);height:100dvh;padding:25px 13px 14px;display:flex;flex-direction:column;overflow-y:auto;color:white;z-index:4;border:0}
+#menu{display:none}
+.nav-title{font-size:10px;text-transform:uppercase;font-weight:600;letter-spacing:1.6px;color:#95b4af;margin:23px 12px 7px}
+.sidebar .nav-item,.sidebar #adminTools button{color:#cededa;background:transparent;display:flex;align-items:center;gap:12px;font-size:13.5px;padding:0 12px;border:0;border-radius:5px;margin:1px 0;min-height:40px;width:100%;font-weight:400;transition:none}
+.sidebar svg{flex:none}
+.sidebar .nav-item.active,.sidebar .nav-item:hover,.sidebar #adminTools button:hover{color:white;background:#214545}
+.sidebar .active svg{color:#66deba}
+#adminTools:not(:empty){border-top:1px solid #345050;margin:20px 0 0;padding-top:14px;display:flex;flex-direction:column}
+#sxAdminButton{order:-1}
+.sidebar-footer{margin-top:auto;padding:25px 11px 5px;font-size:12px;color:#a4bfbb}
+body .primary,body .ai-button,body #start,body .jump,body #loginButton,body #refreshButton,body #list button:first-of-type{background:var(--accent);color:white;border:1px solid var(--accent);border-radius:6px;padding:9px 14px}
+body :is(.primary,.ai-button,#start,.jump,#loginButton,#refreshButton,#list button:first-of-type):hover{background:#074c40;color:white}
+body .panel,body .card,body #list article{background:white;border:1px solid var(--line);border-radius:9px;box-shadow:none;padding:20px;min-width:0}
+body table{font-size:13px;color:var(--ink);width:100%}
+body th,body td{font-family:"Segoe UI",Arial,sans-serif;padding:11px 13px;border-color:var(--line);font-size:13px}
+body th{font-weight:600;background:#f4f7f6;color:var(--dim);font-size:12px}
+body .cards,.ot #stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:white;border:1px solid var(--line);border-radius:9px;gap:0;padding:17px 0;margin:22px 0 18px}
+.cards .card,.ot #stats>div{padding:0 20px;border:0;border-right:1px solid var(--line);border-radius:0}
+.cards .card:last-child,.ot #stats>div:last-child{border:0}
+.cards .card-label,.ot #stats span{font-size:13px;color:var(--dim);margin:0}
+.cards .card-value,.ot #stats strong{display:block;font-weight:600;font-size:29px;margin:5px 0 0;line-height:1.2;letter-spacing:-1px;color:var(--ink)}
+#failureCount,.ot #stats .Critical{color:#b33028}
+#successCount{color:var(--accent)}
+@media(max-width:960px){
+ :root{--rail:0px}
+ body .sidebar{position:relative;width:100%;height:auto;padding:12px 16px;max-height:95dvh}
+ .mast{margin:0}
+ #menu{display:flex;align-items:center;gap:8px;background:transparent;border-color:#436363;color:white}
+ #sections,.sidebar-footer{display:none}
+ #sections.expanded{display:block}
+ body main{padding:22px 16px 48px}
+ h1{font-size:24px}
+}
+@media(max-width:700px){
+ body .cards,.ot #stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 0}
+ .cards .card,.ot #stats>div{padding:0 13px}
+ .cards .card:nth-child(even),.ot #stats>div:nth-child(even){border:0}
+ .cards .card:last-child,.ot #stats>div:last-child{grid-column:span 2;border-top:1px solid var(--line);padding-top:12px;display:flex;align-items:center;justify-content:space-between}
+ .cards .card-value,.ot #stats strong{font-size:23px;margin:0}
+ body .panel,body section.card,body #list article{padding:15px}
+}
+@media(pointer:coarse),(max-width:700px){body button,body select,body input,.sidebar .nav-item,.sidebar #adminTools button,.jump{min-height:44px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 
-<body>
+.topbar{margin:0 0 20px}
+.monitor{gap:9px}
+#refreshButton{display:flex;align-items:center;gap:6px}
+#statusDot.online{box-shadow:none;background:#138360}
+#statusDot{width:7px;height:7px}
+#connectionStatus{color:var(--dim);margin-right:6px}
+#currentUser{padding-left:14px;margin:0 4px;border-left:1px solid #cdd5d2}
+#logoutButton{background:transparent;border-color:transparent;padding:8px}
+#triage{padding:0;overflow:hidden;margin-bottom:18px}
+#triage .line{padding:16px 20px}
+.line h2,.rule-row h2{margin:0}
+.line a{font-size:13px}
+#recent p{margin:0 20px 20px}
+.alert-line{display:grid;align-items:center;grid-template-columns:9% 27% 22% 21% 16% 5%;width:100%;text-align:left;font-size:13px;font-weight:400;border:none;border-top:1px solid var(--line);border-radius:0;padding:15px 20px;overflow-wrap:anywhere;gap:0}
+.alert-line>*{justify-self:start;padding-right:6px}
+.alert-line b{color:var(--accent);font-size:18px;justify-self:end}
+.alert-line.fields{font-size:12px;color:var(--dim);padding:8px 20px;background:#f6f8f7}
+.alert-line:focus-visible{outline-offset:-3px}
+.badge{font-size:12px;padding:3px 8px;border-radius:4px;text-transform:capitalize}
+.alert-item.active{background:#eaf5f1}
+.layout,.investigation{gap:18px;margin-bottom:18px}
+@media(min-width:1101px){.primary-grid{grid-template-columns:minmax(0,1.8fr) minmax(315px,1fr)}}
+.rule-row{margin:0;gap:8px;flex-wrap:wrap}
+#rules>.rule-row,#rules>p{display:flex;justify-content:space-between;align-items:center;margin:15px 0;color:var(--dim);font-size:13px}
+#rules strong,#coverage{color:var(--ink);font-weight:600}
+.progress{height:5px;background:#e4ebe8;margin:0 0 17px}
+.progress-fill{background:var(--accent)}
+#rules #lastUpdated{border-top:1px solid var(--line);padding-top:14px;margin-bottom:0;font-size:12px}
+#timelineSummary{font-size:12px;margin:4px 0 0}
+.series{display:flex;gap:16px;font-size:12px;margin:15px 0;color:var(--dim)}
+.series span:before{content:"";display:inline-block;width:9px;height:9px;background:#137561;margin-right:6px;border-radius:2px}
+.series span+span:before,.sample .fail{background:#b95037}
+.chart-large,.chart-box{height:auto;margin:0}
+#activityChart{padding:8px 14px 32px 24px}
+.plot{height:143px;display:flex;position:relative}
+.gridline{position:absolute;left:0;right:0;height:1px;background:#e0e7e4}
+.gridline span{position:absolute;top:-9px;right:calc(100% + 8px);font-size:11px;color:var(--dim)}
+.sample{flex:1;min-width:0;display:flex;flex-direction:column-reverse;align-items:center;position:relative}
+.sample:hover{background:#12352b08}
+.sample div{display:grid;place-items:center;max-width:37px;width:58%;background:#137561;color:white;font-size:11px;font-weight:600;overflow:hidden}
+.sample small{position:absolute;top:calc(100% + 9px);width:56px;text-align:center;font-size:11px}
+.ranking{display:grid;grid-template-columns:38% 1fr 10%;align-items:center;gap:8px;height:auto;padding:8px 0;font-size:13px;overflow-wrap:anywhere}
+.ranking>div{background:#eef2f1}
+.ranking>div>div{height:7px;background:#438071}
+.ranking strong{text-align:right}
+.indicator{padding:10px 0;font-size:13px}
+#copilotPanel,#threatPanel,#mitrePanel,#socChat,.ai-stat,.mitre-box,.threat-box{background:#f5f8f7;border:1px solid var(--line);border-radius:7px;padding:16px}
+#copilotPanel h2,#socChat h2,#chatNav{color:inherit}
+#chatForm button,.chat-message.user{background:#096854;color:white}
+body :is(#sxAdminPanel,#sxAuditPanel){border-radius:10px;padding:22px;color:var(--ink)}
+body dialog h2{font-size:20px!important}
+body dialog :is(input,select,button){border-radius:6px!important;padding:9px 12px!important}
+body dialog::backdrop{background:#10292a88!important;backdrop-filter:none!important}
+body dialog table td{font-family:inherit}
+body #sxAdminPanel .sx-primary{color:white}
+@media(max-width:1100px){.alert-line{grid-template-columns:13% 32% 30% 20% 5%}.alert-line>:nth-child(4){display:none}}
+@media(max-width:700px){
+ #currentUser{order:-2;width:100%;padding:0;border:0;margin:0}
+ .monitor{gap:5px}.monitor button{padding:6px 8px;font-size:12px}
+ #statusDot,#connectionStatus{order:3}
+ .alert-line.fields{display:none}
+ .alert-line{grid-template-columns:1fr auto;gap:5px;padding:14px}
+ .alert-line strong{grid-area:2/1/3/-1}.alert-line>:nth-child(5){grid-area:1/2}
+ .alert-line>:nth-child(4){display:block;font-size:11px;grid-area:4/1}
+ .alert-line b{grid-area:3/2}
+ .plot{height:120px}
+ .mitre-grid,.ai-stats,.threat-grid,.history-stats,.history-filters{grid-template-columns:minmax(0,1fr)}
+ .filters>*{min-width:0}.sample small{font-size:10px}
+ .ranking{grid-template-columns:45% 1fr 10%}
+}
+#triage{padding:0}
+#alerts{align-self:start}
+#analytics{min-width:0}
+#analytics .chart-large{min-height:0}
+#privacyButton.enabled{background:#dff2ec;color:#085641}
+#recent time{font-variant-numeric:tabular-nums}
+.sample div{border-radius:3px 3px 0 0}
+.sample .pass:has(+.fail){border-radius:0}
+.alert-line strong{font-weight:600}
+@media(max-width:420px){#connectionStatus{margin:0}.monitor{gap:6px}#statusDot,#connectionStatus{order:-1}#currentUser{width:auto;margin-right:auto}.monitor:after{content:'';order:-1;flex-basis:100%;height:0}}
+</style></head>
+
+<body class="index">
 
 <!-- SIDEBAR -->
 
-<aside class="sidebar">
-
-    <div class="logo">
-        Sentinel<span>X</span>
-    </div>
-
-    <div class="subtitle">
-        SECURITY OPERATIONS
-    </div>
-
-    <div class="nav-title">
-        MONITORING
-    </div>
-
-    <a class="nav-item active" href="#overview">
-        Dashboard
-    </a>
-
-    <a class="nav-item" href="#healthPanel" id="healthNav">
-        System health
-    </a>
-
-    <a class="nav-item" href="#alerts">
-        Security alerts
-    </a>
-
-    <a class="nav-item" href="#logs">
-        Event explorer
-    </a>
-
-    <a class="nav-item"
-   id="historyNav"
-   href="#history">
-
-    Historical events
-
-</a>
-
-    <div class="nav-title">
-        ANALYSIS
-    </div>
-
-    <a class="nav-item"
-   href="#socChat"
-   id="chatNav">
-
-    ✦ AI SOC Copilot
-
-</a>
-
-    <a class="nav-item" href="#analytics">
-        Security analytics
-    </a>
-
-    <a class="nav-item" href="#indicators">
-        Activity indicators
-    </a>
-
-    <a class="nav-item" href="#rules">
-        Detection rules
-    </a>
-
-    <a class="nav-item" href="#investigation">
-        Investigations
-    </a>
-
-    <div class="sidebar-footer">
-        SentinelX v1.1<br>
-        Local SOC Environment
-    </div>
-
-</aside>
-
-
-<!-- MAIN DASHBOARD -->
+<aside class="sidebar"><div class="mast"><div class="wordmark"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32"><path fill="currentColor" d="M1 3h9l19 26h-9z"/><path fill="#32b596" d="M22 3h9L21 16l-4.5-6zM1 29l10-13 4.5 6L10 29z"/></svg>SentinelX</div><button aria-controls="sections" aria-expanded="false" id="menu"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button></div><nav id="sections" aria-label="Workspace"><div class="nav-title">Monitoring</div><a class="nav-item" href="#overview"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Overview</a>
+<a class="nav-item" href="#healthPanel" id="healthNav"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>System health</a>
+<a class="nav-item" href="#alerts"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 21h20zM12 10v4m0 3v.4"/></svg>Alert queue</a>
+<a class="nav-item" href="#logs"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM3 9h18M9 9v11"/></svg>Event explorer</a>
+<a class="nav-item" href="#history" id="historyNav"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 1 6M3 5v6h5m4-4v6l4 2"/></svg>Historical events</a>
+<div class="nav-title">Analysis</div><a class="nav-item" href="#socChat" id="chatNav"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H9l-6 4zM7 9h10m-10 4h6"/></svg>SOC copilot</a>
+<a class="nav-item" href="#analytics"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9m7 11V3m7 17v-7"/></svg>Analytics</a>
+<a class="nav-item" href="#indicators"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M3 14l6-7 4 5 8-9"/></svg>Activity indicators</a>
+<a class="nav-item" href="#rules"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6m4 0h8M3 17h10m4 0h4M9 4h4v6H9zm4 10h4v6h-4z"/></svg>Detection rules</a>
+<a class="nav-item" href="#investigation"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0zm-2 5 6 6"/></svg>Investigations</a>
+<div class="nav-title">Operations</div><a class="nav-item" href="/ot" id="otDashboardButton"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V4h4v9l7-5v5l7-5v13zM7 17h1m4 0h1m4 0h1"/></svg>Industrial security</a>
+<a class="nav-item" href="/incidents"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v16H4zM9 3h6v4H9zm-1 9h8m-8 4h5"/></svg>Incidents</a>
+<div id="adminTools"></div></nav><div class="sidebar-footer">SentinelX  /  Local workspace</div></aside>
+<script>
+const navMenu = document.getElementById("menu"), sections = document.getElementById("sections");
+function setMenu(open) {
+    navMenu.setAttribute("aria-expanded", String(open));
+    sections.classList.toggle("expanded", open);
+}
+navMenu.onclick = () => setMenu(!sections.classList.contains("expanded"));
+sections.onclick = () => setMenu(false);
+document.addEventListener("keydown", e => {
+    if(e.key === "Escape" && sections.classList.contains("expanded")) {
+        setMenu(false);
+        navMenu.focus();
+    }
+});
+</script><!-- MAIN DASHBOARD -->
 
 <main id="overview">
 
@@ -1300,12 +1396,12 @@ input[type="date"] {
 
 <button id="logoutButton" type="button">
 
-    Logout
+    Sign out
 
 </button>
 
             <button id="refreshButton" type="button">
-                Refresh
+                <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0 0 5m0-11v6h-6"/></svg> Refresh
             </button>
 
         </div>
@@ -1325,14 +1421,6 @@ input[type="date"] {
         Collector health monitoring remains active.
 
     </div>
-
-    <div id="chartWarning" hidden>
-
-        Chart.js could not be loaded or a chart failed to render.
-        Check your internet connection and browser console.
-
-    </div>
-
 
     <!-- SYSTEM HEALTH -->
 
@@ -1417,9 +1505,7 @@ input[type="date"] {
                 —
             </div>
 
-            <div class="card-description">
-                Latest authentication records
-            </div>
+            
 
         </div>
 
@@ -1433,9 +1519,7 @@ input[type="date"] {
                 —
             </div>
 
-            <div class="card-description">
-                Successful authentication
-            </div>
+            
 
         </div>
 
@@ -1449,9 +1533,7 @@ input[type="date"] {
                 —
             </div>
 
-            <div class="card-description">
-                Failed authentication
-            </div>
+            
 
         </div>
 
@@ -1465,79 +1547,52 @@ input[type="date"] {
                 —
             </div>
 
-            <div class="card-description">
-                Current detection matches
-            </div>
+            
 
         </div>
 
-    </div>
+<div class="card"><div class="card-label">Success rate</div><div id="successRate" class="card-value">—</div></div></div>
+<section id="triage" class="card"><div class="line"><h2>Alerts</h2><a href="#alerts">Open queue →</a></div><div id="recent"></div></section>
+<div class="layout primary-grid"><section class="card"
+             id="analytics"
+             >
 
+        <div class="rule-row">
 
-    <!-- AUTHENTICATION DISTRIBUTION -->
+            <h2>Authentication activity</h2>
 
-    <div class="layout">
+            <select id="timeRange"
+                    aria-label="Analytics time range">
 
-        <section class="card">
+                <option value="1">Last 1 hour</option>
 
-            <h2>Authentication distribution</h2>
+                <option value="6">Last 6 hours</option>
 
-            <div class="chart-container">
+                <option value="24">Last 24 hours</option>
 
-                <div class="donut" id="donut">
+                <option value="72">Last 3 days</option>
 
-                    <div class="donut-inner">
+                <option value="0" selected>
+                    All events
+                </option>
 
-                        <strong id="successRate">
-                            —
-                        </strong>
+            </select>
 
-                        <span class="muted">
-                            Success rate
-                        </span>
+        </div>
 
-                    </div>
+        <p class="muted" id="timelineSummary"></p>
 
-                </div>
+        <div class="series"><span>Successful</span><span>Failed</span></div><div class="chart-large">
 
-                <div class="legend">
+            <div id="activityChart"></div>
 
-                    <div class="legend-item">
+        </div>
 
-                        <span class="green">
-                            Successful
-                        </span>
-
-                        <strong id="legendSuccess">
-                            —
-                        </strong>
-
-                    </div>
-
-                    <div class="legend-item">
-
-                        <span class="red">
-                            Failed
-                        </span>
-
-                        <strong id="legendFailure">
-                            —
-                        </strong>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- DETECTION CONFIGURATION -->
+    </section><!-- DETECTION CONFIGURATION -->
 
         <section class="card" id="rules">
 
-            <h2>Detection configuration</h2>
+            <h2>Detection rules</h2>
 
             <div class="rule-row">
 
@@ -1551,7 +1606,7 @@ input[type="date"] {
 
             </div>
 
-            <p>Correlation window of 5 minutes</p>
+            <p>Correlation window <strong>5 minutes</strong></p>
 
             <div class="rule-row">
 
@@ -1654,42 +1709,7 @@ input[type="date"] {
 
     <!-- SECURITY ANALYTICS -->
 
-    <section class="card"
-             id="analytics"
-             style="margin-bottom:22px;">
-
-        <div class="rule-row">
-
-            <h2>Authentication activity</h2>
-
-            <select id="timeRange"
-                    aria-label="Analytics time range">
-
-                <option value="1">Last 1 hour</option>
-
-                <option value="6">Last 6 hours</option>
-
-                <option value="24">Last 24 hours</option>
-
-                <option value="72">Last 3 days</option>
-
-                <option value="0" selected>
-                    All available events
-                </option>
-
-            </select>
-
-        </div>
-
-        <p class="muted" id="timelineSummary"></p>
-
-        <div class="chart-large">
-
-            <canvas id="activityChart"></canvas>
-
-        </div>
-
-    </section>
+    <div id="breakdowns"></div>
 
 
     <div class="layout">
@@ -1700,7 +1720,7 @@ input[type="date"] {
 
             <div class="chart-box">
 
-                <canvas id="userChart"></canvas>
+                <div id="userChart"></div>
 
             </div>
 
@@ -1712,7 +1732,7 @@ input[type="date"] {
 
             <div class="chart-box">
 
-                <canvas id="ipChart"></canvas>
+                <div id="ipChart"></div>
 
             </div>
 
@@ -1729,7 +1749,7 @@ input[type="date"] {
 
             <div class="chart-box">
 
-                <canvas id="logonChart"></canvas>
+                <div id="logonChart"></div>
 
             </div>
 
@@ -1741,7 +1761,7 @@ input[type="date"] {
 
             <div class="chart-box">
 
-                <canvas id="severityChart"></canvas>
+                <div id="severityChart"></div>
 
             </div>
 
@@ -1815,7 +1835,7 @@ input[type="date"] {
             class="ai-button"
             type="button">
 
-            ✦ Analyse with AI
+            Analyse with AI
 
         </button>
 
@@ -2375,7 +2395,7 @@ input[type="date"] {
         <div>
 
             <h2 class="chat-title">
-                ✦ SentinelX Copilot
+                SentinelX Copilot
             </h2>
 
             <div class="muted">
@@ -2504,7 +2524,7 @@ let privacyMode = false;
 
 let currentThreshold = '5';
 
-const charts = {};
+
 
 const aliases = {
     user: new Map(),
@@ -2780,10 +2800,6 @@ function updateStats() {
 
     el('alertCount').textContent = cases.length;
 
-    el('legendSuccess').textContent = successful;
-
-    el('legendFailure').textContent = failed;
-
     el('successRate').textContent =
         events.length
             ? rate.toFixed(1) + '%'
@@ -2795,15 +2811,6 @@ function updateStats() {
 
     el('coverageBar').style.width =
         coverage + '%';
-
-    el('donut').style.background = events.length
-
-        ? `conic-gradient(
-            #2dd4bf 0% ${rate}%,
-            #fb7185 ${rate}% 100%
-          )`
-
-        : '#243247';
 
     el('ruleDescription').textContent = windowsMode
 
@@ -2832,13 +2839,13 @@ function updateCollectorHealth(response) {
 
     const colors = {
 
-        Healthy: '#2dd4bf',
+        Healthy: '#096854',
 
-        Delayed: '#fbbf24',
+        Delayed: '#895900',
 
-        Stale: '#fb7185',
+        Stale: '#b33028',
 
-        Unknown: '#94a3b8'
+        Unknown: '#526363'
 
     };
 
@@ -2863,7 +2870,7 @@ function collectorUnavailable() {
         'Unknown';
 
     el('collectorStatus').style.color =
-        '#94a3b8';
+        '#526363';
 
     el('collectorAge').textContent =
         'Unavailable';
@@ -2880,7 +2887,7 @@ function setIndicator(id, value, color) {
     el(id).textContent = value;
 
     el(id).style.color =
-        value > 0 ? color : '#2dd4bf';
+        value > 0 ? color : '#096854';
 
 }
 
@@ -2931,13 +2938,13 @@ function updateIndicators() {
         setIndicator(
             'repeatedFailures',
             repeated,
-            '#fbbf24'
+            '#895900'
         );
 
         setIndicator(
             'remoteLogins',
             remote,
-            '#60a5fa'
+            '#245980'
         );
 
     } else {
@@ -2951,25 +2958,25 @@ function updateIndicators() {
     setIndicator(
         'suspiciousSuccess',
         suspicious,
-        '#fb7185'
+        '#b33028'
     );
 
     setIndicator(
         'failedAccounts',
         failedUsers,
-        '#fbbf24'
+        '#895900'
     );
 
     setIndicator(
         'highAlerts',
         high,
-        '#fb7185'
+        '#b33028'
     );
 
     setIndicator(
         'unreviewedAlerts',
         unreviewed,
-        '#fbbf24'
+        '#895900'
     );
 
 }
@@ -3111,6 +3118,7 @@ function renderQueue() {
     const queue = el('queue');
 
     queue.replaceChildren();
+    renderRecent();
 
     el('count').textContent =
         'Alert queue (' + cases.length + ')';
@@ -3268,7 +3276,7 @@ function renderReputation(data) {
             'Reputation information unavailable.';
 
         el('threatMessage').style.color =
-            '#fbbf24';
+            '#895900';
 
         return;
 
@@ -3280,7 +3288,7 @@ function renderReputation(data) {
         'Source: AbuseIPDB · Previous 90 days';
 
     el('threatMessage').style.color =
-        '#94a3b8';
+        '#526363';
 
     el('abuseScore').textContent =
         data.abuse_score + '%';
@@ -3304,15 +3312,15 @@ function renderReputation(data) {
               ).toLocaleDateString()
             : 'Unavailable';
 
-    let color = '#2dd4bf';
+    let color = '#096854';
 
     if (data.abuse_score >= 75) {
 
-        color = '#fb7185';
+        color = '#b33028';
 
     } else if (data.abuse_score >= 25) {
 
-        color = '#fbbf24';
+        color = '#895900';
 
     }
 
@@ -3360,7 +3368,7 @@ function resetThreatPanel(alert) {
         'Check the source IP against AbuseIPDB.';
 
     el('threatMessage').style.color =
-        '#94a3b8';
+        '#526363';
 
 }
 
@@ -3464,7 +3472,7 @@ el('checkReputation').onclick = async () => {
                 'Unable to retrieve threat intelligence.';
 
             el('threatMessage').style.color =
-                '#fb7185';
+                '#b33028';
 
         }
 
@@ -3536,7 +3544,7 @@ function displayAnalysis(data) {
         'Assessment generated successfully.';
 
     el('aiStatus').style.color =
-        '#2dd4bf';
+        '#096854';
 
 }
 
@@ -3581,7 +3589,7 @@ function resetCopilot(alert) {
         'Generate an evidence-based incident assessment.';
 
     el('aiStatus').style.color =
-        '#aab8cf';
+        '#526363';
 
 }
 
@@ -3688,7 +3696,7 @@ el('analyseAI').onclick = async () => {
                 'Analysis failed. Refresh the alert and retry.';
 
             el('aiStatus').style.color =
-                '#fb7185';
+                '#b33028';
 
         }
 
@@ -4096,7 +4104,7 @@ async function load() {
         el('statusDot').className = 'online';
 
         el('connectionStatus').textContent =
-            'Backend connected';
+            'Connected';
 
         // Continue monitoring collector health
         // without overwriting investigation notes.
@@ -4174,7 +4182,7 @@ function markDirty() {
     el('msg').textContent =
         'Unsaved changes';
 
-    el('msg').style.color = '#fbbf24';
+    el('msg').style.color = '#895900';
 
 }
 
@@ -4297,7 +4305,7 @@ el('reviewForm').onsubmit = async event => {
             'Review saved';
 
         el('msg').style.color =
-            '#2dd4bf';
+            '#096854';
 
     }
 
@@ -4311,7 +4319,7 @@ el('reviewForm').onsubmit = async event => {
             'Save failed. Your notes are retained.';
 
         el('msg').style.color =
-            '#fb7185';
+            '#b33028';
 
     }
 
@@ -4334,55 +4342,83 @@ el('reviewForm').onsubmit = async event => {
 // SECURITY ANALYTICS
 // ==========================================
 
-if (typeof Chart !== 'undefined') {
-
-    Chart.defaults.color = '#94a3b8';
-
-    Chart.defaults.font.family = 'Segoe UI';
-
-    Chart.defaults.borderColor = '#243247';
-
-}
-
-
-function createChart(id, config) {
-
-    if (typeof Chart === 'undefined') {
-
-        el('chartWarning').hidden = false;
-
+function renderRecent() {
+    const box = el('recent');
+    box.replaceChildren();
+    if (!cases.length) {
+        add(box, 'p', 'No alerts match the current rules.');
         return;
-
     }
-
-    const canvas = el(id);
-
-    if (!canvas) return;
-
-    try {
-
-        if (charts[id]) {
-
-            charts[id].destroy();
-
-            delete charts[id];
-
-        }
-
-        charts[id] = new Chart(canvas, config);
-
-    }
-
-    catch (error) {
-
-        el('chartWarning').hidden = false;
-
-        console.error(error);
-
-    }
-
+    const labels = add(box,'div','');
+    labels.className = 'alert-line fields';
+    ['Severity','Detection','Account / host','Time (UTC)','Status',''].forEach(t=>add(labels,'span',t));
+    cases.slice(0,3).forEach((item,i)=>{
+        const e=item.evidence.at(-1);
+        const row=add(box,'button','');
+        row.className='alert-line';
+        const sev=item.severity || 'High';
+        add(row,'span',sev).className='badge '+sev;
+        add(row,'strong',item.rule || 'Failures followed by success');
+        add(row,'span',displayValue(e,'user')+' / '+displayValue(e,'host'));
+        add(row,'time',formatTime(e.time));
+        add(row,'span',item.status || 'New');
+        add(row,'b','→');
+        row.onclick=()=>{
+            if(saving) return;
+            el('queue').children[i]?.click();
+            if(selected?.id===item.id) location.hash='investigation';
+        };
+    });
 }
 
+function rankedBars(id, entries) {
+    const node=el(id);
+    node.replaceChildren();
+    if(!entries.length) { add(node,'p','No matching records'); return; }
+    const peak=Math.max(1,...entries.map(pair=>pair[1]));
+    entries.forEach(([label,value])=>{
+        const row=add(node,'div','');
+        row.className='ranking';
+        add(row,'span',label);
+        const track=add(row,'div','');
+        add(track,'div','').style.width=(value/peak*100)+'%';
+        add(row,'strong',value);
+    });
+}
+
+function drawActivity(labels,success,failed,interval) {
+    const node=el('activityChart');
+    node.replaceChildren();
+    if(!labels.length) return;
+    const max=Math.max(2,...success.map((n,i)=>n+failed[i]));
+    const step=Math.ceil(max/4);
+    const scale=step*Math.ceil(max/step);
+    const plot=add(node,'div','');
+    plot.className='plot';
+    for(let tick=0;tick<=scale;tick+=step){
+        const grid=add(plot,'div','');
+        grid.className='gridline';
+        grid.style.bottom=(tick/scale*100)+'%';
+        add(grid,'span',tick);
+    }
+    const nth=Math.ceil(labels.length/(node.clientWidth<480 ? 4:9));
+    labels.forEach((date,i)=>{
+        const group=add(plot,'div','');
+        group.className='sample';
+        const tip=date+' UTC · '+success[i]+' successful · '+failed[i]+' failed';
+        group.setAttribute('aria-label',tip);
+        group.setAttribute('role','img');
+        group.title=tip;
+        for (const [value,cls] of [[success[i],'pass'],[failed[i],'fail']]) {
+            if(!value) continue;
+            const bar=add(group,'div',value);
+            bar.className=cls;
+            bar.style.height=(value/scale*100)+'%';
+            if(value/scale<0.18) bar.textContent='';
+        }
+        if(i%nth===0) add(group,'small',interval<3600000 ? date.slice(-5) : date);
+    });
+}
 
 // Count field occurrences
 
@@ -4508,7 +4544,7 @@ function renderActivityChart(data) {
 
         const span = end - start;
 
-        if (span <= 3600000) {
+        if (span <= 20 * 60000) { interval = 60000; } else if (span <= 3600000) {
 
             interval = 5 * 60000;
 
@@ -4617,311 +4653,13 @@ function renderActivityChart(data) {
 
             : 'No events in the selected period';
 
-    createChart('activityChart', {
-
-        type: 'line',
-
-        data: {
-
-            labels: labels,
-
-            datasets: [
-
-                {
-
-                    label: 'Successful logins',
-
-                    data: successful,
-
-                    borderColor: '#2dd4bf',
-
-                    backgroundColor:
-                        'rgba(45,212,191,0.10)',
-
-                    borderWidth: 2,
-
-                    tension: 0.25,
-
-                    fill: true,
-
-                    pointRadius: 3
-
-                },
-
-                {
-
-                    label: 'Failed logins',
-
-                    data: failed,
-
-                    borderColor: '#fb7185',
-
-                    backgroundColor:
-                        'rgba(251,113,133,0.10)',
-
-                    borderWidth: 2,
-
-                    tension: 0.25,
-
-                    fill: true,
-
-                    pointRadius: 3
-
-                }
-
-            ]
-
-        },
-
-        options: {
-
-            responsive: true,
-
-            maintainAspectRatio: false,
-
-            animation: false,
-
-            interaction: {
-
-                mode: 'index',
-
-                intersect: false
-
-            },
-
-            plugins: {
-
-                legend: {
-
-                    position: 'top'
-
-                }
-
-            },
-
-            scales: {
-
-                x: {
-
-                    grid: {
-
-                        display: false
-
-                    },
-
-                    ticks: {
-
-                        maxTicksLimit: 10
-
-                    }
-
-                },
-
-                y: {
-
-                    beginAtZero: true,
-
-                    ticks: {
-
-                        precision: 0
-
-                    }
-
-                }
-
-            }
-
-        }
-
-    });
-
+    drawActivity(labels,successful,failed,interval);
 }
-
-
-// ==========================================
-// BAR CHARTS
-// ==========================================
-
-function renderBarChart(id, entries, color) {
-
-    const top = entries.slice(0, 5);
-
-    createChart(id, {
-
-        type: 'bar',
-
-        data: {
-
-            labels: top.map(
-                item => item[0]
-            ),
-
-            datasets: [{
-
-                label: 'Events',
-
-                data: top.map(
-                    item => item[1]
-                ),
-
-                backgroundColor: color,
-
-                borderRadius: 5,
-
-                maxBarThickness: 30
-
-            }]
-
-        },
-
-        options: {
-
-            indexAxis: 'y',
-
-            responsive: true,
-
-            maintainAspectRatio: false,
-
-            animation: false,
-
-            plugins: {
-
-                legend: {
-
-                    display: false
-
-                },
-
-                title: {
-
-                    display: top.length === 0,
-
-                    text: 'No matching records'
-
-                }
-
-            },
-
-            scales: {
-
-                x: {
-
-                    beginAtZero: true,
-
-                    ticks: {
-
-                        precision: 0
-
-                    }
-
-                },
-
-                y: {
-
-                    grid: {
-
-                        display: false
-
-                    }
-
-                }
-
-            }
-
-        }
-
-    });
-
-}
-
-
-// ==========================================
-// DOUGHNUT CHARTS
-// ==========================================
-
-function renderDoughnut(id, entries, colors) {
-
-    createChart(id, {
-
-        type: 'doughnut',
-
-        data: {
-
-            labels: entries.map(
-                item => item[0]
-            ),
-
-            datasets: [{
-
-                data: entries.map(
-                    item => item[1]
-                ),
-
-                backgroundColor: colors,
-
-                borderColor: '#111c2e',
-
-                borderWidth: 3
-
-            }]
-
-        },
-
-        options: {
-
-            responsive: true,
-
-            maintainAspectRatio: false,
-
-            animation: false,
-
-            cutout: '68%',
-
-            plugins: {
-
-                legend: {
-
-                    position: 'right',
-
-                    labels: {
-
-                        padding: 16,
-
-                        usePointStyle: true,
-
-                        pointStyle: 'circle'
-
-                    }
-
-                },
-
-                title: {
-
-                    display: entries.length === 0,
-
-                    text: 'No matching records'
-
-                }
-
-            }
-
-        }
-
-    });
-
-}
-
-
-// ==========================================
-// RENDER ALL ANALYTICS
-// ==========================================
-
+function renderBarChart(id,entries) { rankedBars(id,entries.slice(0,5)); }
+function renderDoughnut(id,entries) { rankedBars(id,entries); }
 function renderAnalytics() {
 
     const data = getFilteredEvents();
-
-    el('chartWarning').hidden =
-        typeof Chart !== 'undefined';
 
     renderActivityChart(data);
 
@@ -4945,7 +4683,7 @@ function renderAnalytics() {
 
         users,
 
-        '#60a5fa'
+        '#245980'
 
     );
 
@@ -4969,7 +4707,7 @@ function renderAnalytics() {
 
         ipAddresses,
 
-        '#2dd4bf'
+        '#096854'
 
     );
 
@@ -5001,19 +4739,19 @@ function renderAnalytics() {
 
         [
 
-            '#2dd4bf',
+            '#096854',
 
-            '#60a5fa',
+            '#245980',
 
-            '#a78bfa',
+            '#40536c',
 
-            '#fbbf24',
+            '#895900',
 
-            '#fb7185',
+            '#b33028',
 
-            '#38bdf8',
+            '#245980',
 
-            '#f97316'
+            '#ab460d'
 
         ]
 
@@ -5063,13 +4801,13 @@ function renderAnalytics() {
 
     const severityColors = {
 
-        Critical: '#dc2626',
+        Critical: '#b33028',
 
-        High: '#fb7185',
+        High: '#b33028',
 
-        Medium: '#fbbf24',
+        Medium: '#895900',
 
-        Low: '#60a5fa'
+        Low: '#245980'
 
     };
 
@@ -5696,7 +5434,7 @@ function addChatMessage(
 
         role === 'user'
             ? 'You'
-            : '✦ SentinelX Copilot'
+            : 'SentinelX Copilot'
 
     );
 
@@ -6453,9 +6191,9 @@ setInterval(loadCurrentUser, 60000);
 <style>
 
 #sxAdminPanel {
-    background: #111c2e;
-    color: #e4edf7;
-    border: 1px solid #304158;
+    background: #ffffff;
+    color: #192e30;
+    border: 1px solid #d7dfde;
     border-radius: 18px;
     width: min(850px, 94vw);
     max-height: 88vh;
@@ -6482,7 +6220,7 @@ setInterval(loadCurrentUser, 60000);
 }
 
 .sx-admin-sub {
-    color: #91a4bc;
+    color: #526363;
     font-size: 14px;
     margin-top: 6px;
 }
@@ -6495,14 +6233,14 @@ setInterval(loadCurrentUser, 60000);
 }
 
 .sx-admin-stat {
-    background: #0b1422;
-    border: 1px solid #29384c;
+    background: #f5f7f6;
+    border: 1px solid #d7dfde;
     padding: 18px;
     border-radius: 12px;
 }
 
 .sx-admin-stat span {
-    color: #99abc2;
+    color: #526363;
     font-size: 13px;
 }
 
@@ -6510,13 +6248,13 @@ setInterval(loadCurrentUser, 60000);
     display: block;
     font-size: 28px;
     margin-top: 8px;
-    color: #2dd4bf;
+    color: #096854;
 }
 
 .sx-create-box {
     padding: 20px;
-    background: #0b1422;
-    border: 1px solid #29384c;
+    background: #f5f7f6;
+    border: 1px solid #d7dfde;
     border-radius: 12px;
     margin-bottom: 24px;
 }
@@ -6530,9 +6268,9 @@ setInterval(loadCurrentUser, 60000);
 
 #sxAdminPanel input,
 #sxAdminPanel select {
-    background: #101c2d;
-    border: 1px solid #34445b;
-    color: #e4edf7;
+    background: #ffffff;
+    border: 1px solid #d7dfde;
+    color: #192e30;
     padding: 12px;
     border-radius: 8px;
     width: 100%;
@@ -6547,20 +6285,20 @@ setInterval(loadCurrentUser, 60000);
     border-radius: 9px;
     font: inherit;
     font-weight: 600;
-    border: 1px solid #34445b;
-    background: #0b1422;
-    color: #dce8f6;
+    border: 1px solid #d7dfde;
+    background: #f5f7f6;
+    color: #192e30;
 }
 
 #sxAdminButton {
-    color: #2dd4bf;
-    border-color: #24695e;
+    color: #096854;
+    border-color: #d7dfde;
 }
 
 #sxAdminPanel .sx-primary {
-    background: #2dd4bf;
-    color: #071b1a;
-    border-color: #2dd4bf;
+    background: #096854;
+    color: #f5f7f6;
+    border-color: #096854;
 }
 
 #sxAdminPanel button:disabled {
@@ -6569,13 +6307,13 @@ setInterval(loadCurrentUser, 60000);
 }
 
 #sxAdminPanel .sx-danger {
-    color: #fb7185;
-    border-color: #773447;
+    color: #b33028;
+    border-color: #d7dfde;
 }
 
 #sxAdminPanel .sx-enable {
-    color: #2dd4bf;
-    border-color: #24695e;
+    color: #096854;
+    border-color: #d7dfde;
 }
 
 .sx-admin-table {
@@ -6591,12 +6329,12 @@ setInterval(loadCurrentUser, 60000);
 .sx-admin-table td {
     padding: 12px;
     text-align: left;
-    border-bottom: 1px solid #29384c;
+    border-bottom: 1px solid #d7dfde;
     white-space: nowrap;
 }
 
 .sx-admin-table th {
-    color: #93a7bf;
+    color: #526363;
     font-size: 13px;
 }
 
@@ -6660,7 +6398,7 @@ setInterval(loadCurrentUser, 60000);
         <div class="sx-admin-stat">
             <span>Disabled accounts</span>
             <strong id="sxDisabledUsers"
-                    style="color:#fb7185">0</strong>
+                    style="color:#b33028">0</strong>
         </div>
 
     </div>
@@ -6784,8 +6522,8 @@ setInterval(loadCurrentUser, 60000);
         box.textContent = text
 
         box.style.color = success
-            ? "#2dd4bf"
-            : "#fb7185"
+            ? "#096854"
+            : "#b33028"
 
     }
 
@@ -6941,8 +6679,8 @@ setInterval(loadCurrentUser, 60000);
                 )
 
                 status.style.color = user.enabled
-                    ? "#2dd4bf"
-                    : "#fb7185"
+                    ? "#096854"
+                    : "#b33028"
 
 
                 const actionCell = cell(row, "")
@@ -7166,7 +6904,8 @@ setInterval(loadCurrentUser, 60000);
 
             if (logout) {
 
-                logout.before(button)
+                button.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0zM2 21v-2a8 6 0 0 1 16 0v2M17 4q7 4 0 8m2 2q3 1 3 6"/></svg>')
+                document.getElementById("adminTools").append(button)
 
             } else {
 
@@ -7201,9 +6940,9 @@ setInterval(loadCurrentUser, 60000);
 <style>
 
 #sxAuditPanel {
-    background: #111c2e;
-    color: #e4edf7;
-    border: 1px solid #304158;
+    background: #ffffff;
+    color: #192e30;
+    border: 1px solid #d7dfde;
     border-radius: 18px;
     width: min(1200px, 94vw);
     max-height: 88vh;
@@ -7217,9 +6956,9 @@ setInterval(loadCurrentUser, 60000);
 }
 
 #sxAuditButton {
-    background: #101c2d;
-    color: #a78bfa;
-    border: 1px solid #58468a;
+    background: #ffffff;
+    color: #40536c;
+    border: 1px solid #d7dfde;
     padding: 11px 17px;
     border-radius: 9px;
     cursor: pointer;
@@ -7228,7 +6967,7 @@ setInterval(loadCurrentUser, 60000);
 }
 
 #sxAuditButton:hover {
-    background: #241e40;
+    background: #edf2f8;
 }
 
 .sx-audit-heading {
@@ -7246,7 +6985,7 @@ setInterval(loadCurrentUser, 60000);
 }
 
 .sx-audit-description {
-    color: #93a4ba;
+    color: #526363;
     font-size: 14px;
     margin-top: 7px;
 }
@@ -7257,9 +6996,9 @@ setInterval(loadCurrentUser, 60000);
 }
 
 #sxAuditPanel button {
-    background: #0b1422;
-    color: #dce8f6;
-    border: 1px solid #34445b;
+    background: #f5f7f6;
+    color: #192e30;
+    border: 1px solid #d7dfde;
     padding: 11px 16px;
     border-radius: 8px;
     font: inherit;
@@ -7267,7 +7006,7 @@ setInterval(loadCurrentUser, 60000);
 }
 
 #sxAuditPanel button:hover {
-    border-color: #2dd4bf;
+    border-color: #096854;
 }
 
 .sx-audit-stats {
@@ -7278,14 +7017,14 @@ setInterval(loadCurrentUser, 60000);
 }
 
 .sx-audit-card {
-    background: #0b1422;
-    border: 1px solid #29384c;
+    background: #f5f7f6;
+    border: 1px solid #d7dfde;
     border-radius: 13px;
     padding: 20px;
 }
 
 .sx-audit-card span {
-    color: #97a8bf;
+    color: #526363;
     font-size: 14px;
 }
 
@@ -7304,9 +7043,9 @@ setInterval(loadCurrentUser, 60000);
 
 #sxAuditPanel input,
 #sxAuditPanel select {
-    background: #0b1422;
-    color: #e4edf7;
-    border: 1px solid #34445b;
+    background: #f5f7f6;
+    color: #192e30;
+    border: 1px solid #d7dfde;
     border-radius: 9px;
     padding: 12px;
     font: inherit;
@@ -7317,7 +7056,7 @@ setInterval(loadCurrentUser, 60000);
 .sx-audit-table {
     overflow: auto;
     max-height: 420px;
-    border: 1px solid #29384c;
+    border: 1px solid #d7dfde;
     border-radius: 12px;
 }
 
@@ -7327,8 +7066,8 @@ setInterval(loadCurrentUser, 60000);
 }
 
 .sx-audit-table th {
-    background: #0b1422;
-    color: #9bacc2;
+    background: #f5f7f6;
+    color: #526363;
     position: sticky;
     top: 0;
     font-size: 13px;
@@ -7339,14 +7078,14 @@ setInterval(loadCurrentUser, 60000);
 
 .sx-audit-table td {
     padding: 15px;
-    border-bottom: 1px solid #253449;
+    border-bottom: 1px solid #d7dfde;
     font-family: Consolas, monospace;
     font-size: 14px;
     white-space: nowrap;
 }
 
 .sx-audit-table tbody tr:hover {
-    background: #192a41;
+    background: #ffffff;
 }
 
 .sx-audit-badge {
@@ -7358,18 +7097,18 @@ setInterval(loadCurrentUser, 60000);
 }
 
 .sx-audit-success {
-    color: #2dd4bf;
-    background: #103b37;
+    color: #096854;
+    background: #ffffff;
 }
 
 .sx-audit-denied {
-    color: #fbbf24;
-    background: #453617;
+    color: #895900;
+    background: #fdf3db;
 }
 
 .sx-audit-failed {
-    color: #fb7185;
-    background: #482132;
+    color: #b33028;
+    background: #fcece8;
 }
 
 .sx-audit-footer {
@@ -7377,13 +7116,13 @@ setInterval(loadCurrentUser, 60000);
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 10px;
-    color: #91a4bb;
+    color: #526363;
     font-size: 13px;
     margin-top: 16px;
 }
 
 #sxAuditMessage {
-    color: #fb7185;
+    color: #b33028;
     margin-bottom: 12px;
 }
 
@@ -7449,7 +7188,7 @@ setInterval(loadCurrentUser, 60000);
             <span>Matching activities</span>
 
             <strong id="sxAuditTotal"
-                    style="color:#60a5fa">
+                    style="color:#245980">
                 0
             </strong>
 
@@ -7461,7 +7200,7 @@ setInterval(loadCurrentUser, 60000);
             <span>Successful actions</span>
 
             <strong id="sxAuditSuccess"
-                    style="color:#2dd4bf">
+                    style="color:#096854">
                 0
             </strong>
 
@@ -7473,7 +7212,7 @@ setInterval(loadCurrentUser, 60000);
             <span>Access denied</span>
 
             <strong id="sxAuditDenied"
-                    style="color:#fbbf24">
+                    style="color:#895900">
                 0
             </strong>
 
@@ -7485,7 +7224,7 @@ setInterval(loadCurrentUser, 60000);
             <span>Failed actions</span>
 
             <strong id="sxAuditFailed"
-                    style="color:#fb7185">
+                    style="color:#b33028">
                 0
             </strong>
 
@@ -7728,7 +7467,7 @@ setInterval(loadCurrentUser, 60000);
 
             cell.style.textAlign = "center"
 
-            cell.style.color = "#94a3b8"
+            cell.style.color = "#526363"
 
             body.appendChild(row)
 
@@ -7745,7 +7484,7 @@ setInterval(loadCurrentUser, 60000);
 
             const actor = addCell(row, record.actor)
 
-            actor.style.color = "#60a5fa"
+            actor.style.color = "#245980"
 
             addCell(row, record.action)
 
@@ -8071,7 +7810,8 @@ setInterval(loadCurrentUser, 60000);
 
             if (logout) {
 
-                logout.before(button)
+                button.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zm4 5h6m-6 4h6m-6 4h4"/></svg>')
+                document.getElementById("adminTools").append(button)
 
             } else {
 
@@ -8104,62 +7844,4 @@ setInterval(loadCurrentUser, 60000);
 
 </script>
 
-<script>
-
-(() => {
-
-    const button = document.createElement("button")
-
-    button.type = "button"
-
-    button.id = "otDashboardButton"
-
-    button.textContent = "Industrial security"
-
-    button.style.background = "#102b31"
-
-    button.style.color = "#2dd4bf"
-
-    button.style.border = "1px solid #28665e"
-
-    button.style.borderRadius = "9px"
-
-    button.style.padding = "12px 17px"
-
-    button.style.cursor = "pointer"
-
-    button.style.fontWeight = "600"
-
-
-    button.onclick = () => {
-
-        window.location.href = "/ot"
-
-    }
-
-
-    const logout =
-        document.getElementById("logoutButton")
-
-
-    if (logout) {
-
-        logout.before(button)
-
-    } else {
-
-        const target =
-            document.querySelector("main")
-            || document.body
-
-        target.prepend(button)
-
-    }
-
-})()
-
-</script>
-
-</body>
-
-</html>
+</body></html>
