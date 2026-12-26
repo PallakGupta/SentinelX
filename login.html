@@ -14,195 +14,91 @@
 <link rel="icon" href="data:,">
 
 <style>
-
-* {
-    box-sizing: border-box;
+:root{--line:#d8e1de;--ink:#172c2d;--dim:#556665;--accent:#096854;--paper:#f5f7f6;--rail:222px;--shadow:none}
+*{box-sizing:border-box}
+body{font:14px/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink);margin:0;background:var(--paper);font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+a{color:var(--accent);text-decoration:none;font-weight:600}
+h1,h2,h3{color:var(--ink);font-weight:600;letter-spacing:-.022em;line-height:1.25}
+h1{font-size:27px;margin:0 0 6px}
+h2{font-size:17px;margin:0 0 16px}
+p,small,footer{color:var(--dim)}
+button,input,select,textarea,.jump{font:inherit;line-height:1.4;border:1px solid #bfcac6;border-radius:6px;background:white;padding:8px 12px;min-height:37px;max-width:100%;color:var(--ink);box-shadow:none}
+button,select,summary,.jump{cursor:pointer}
+button,.jump{font-size:13px;font-weight:600}
+button:hover,select:hover,.jump:hover{background:#edf5f1;border-color:#8daaa0;color:#104d42}
+button:disabled{cursor:default;opacity:.6}
+:focus-visible{outline:3px solid #2f8dbd!important;outline-offset:2px}
+body main{width:auto;max-width:1620px;margin:0 auto 0 var(--rail);padding:32px clamp(25px,3vw,60px) 70px}
+.wordmark,.mast,.line{display:flex;align-items:center}
+.wordmark{gap:10px;font-size:22px;font-weight:650;letter-spacing:-1px}
+.mast,.line{justify-content:space-between}
+.mast{margin:0 10px 10px}
+body .sidebar{position:fixed;inset:0 auto 0 0;background:#10292a;width:var(--rail);height:100dvh;padding:25px 13px 14px;display:flex;flex-direction:column;overflow-y:auto;color:white;z-index:4;border:0}
+#menu{display:none}
+.nav-title{font-size:10px;text-transform:uppercase;font-weight:600;letter-spacing:1.6px;color:#95b4af;margin:23px 12px 7px}
+.sidebar .nav-item,.sidebar #adminTools button{color:#cededa;background:transparent;display:flex;align-items:center;gap:12px;font-size:13.5px;padding:0 12px;border:0;border-radius:5px;margin:1px 0;min-height:40px;width:100%;font-weight:400;transition:none}
+.sidebar svg{flex:none}
+.sidebar .nav-item.active,.sidebar .nav-item:hover,.sidebar #adminTools button:hover{color:white;background:#214545}
+.sidebar .active svg{color:#66deba}
+#adminTools:not(:empty){border-top:1px solid #345050;margin:20px 0 0;padding-top:14px;display:flex;flex-direction:column}
+#sxAdminButton{order:-1}
+.sidebar-footer{margin-top:auto;padding:25px 11px 5px;font-size:12px;color:#a4bfbb}
+body .primary,body .ai-button,body #start,body .jump,body #loginButton,body #refreshButton,body #list button:first-of-type{background:var(--accent);color:white;border:1px solid var(--accent);border-radius:6px;padding:9px 14px}
+body :is(.primary,.ai-button,#start,.jump,#loginButton,#refreshButton,#list button:first-of-type):hover{background:#074c40;color:white}
+body .panel,body .card,body #list article{background:white;border:1px solid var(--line);border-radius:9px;box-shadow:none;padding:20px;min-width:0}
+body table{font-size:13px;color:var(--ink);width:100%}
+body th,body td{font-family:"Segoe UI",Arial,sans-serif;padding:11px 13px;border-color:var(--line);font-size:13px}
+body th{font-weight:600;background:#f4f7f6;color:var(--dim);font-size:12px}
+body .cards,.ot #stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:white;border:1px solid var(--line);border-radius:9px;gap:0;padding:17px 0;margin:22px 0 18px}
+.cards .card,.ot #stats>div{padding:0 20px;border:0;border-right:1px solid var(--line);border-radius:0}
+.cards .card:last-child,.ot #stats>div:last-child{border:0}
+.cards .card-label,.ot #stats span{font-size:13px;color:var(--dim);margin:0}
+.cards .card-value,.ot #stats strong{display:block;font-weight:600;font-size:29px;margin:5px 0 0;line-height:1.2;letter-spacing:-1px;color:var(--ink)}
+#failureCount,.ot #stats .Critical{color:#b33028}
+#successCount{color:var(--accent)}
+@media(max-width:960px){
+ :root{--rail:0px}
+ body .sidebar{position:relative;width:100%;height:auto;padding:12px 16px;max-height:95dvh}
+ .mast{margin:0}
+ #menu{display:flex;align-items:center;gap:8px;background:transparent;border-color:#436363;color:white}
+ #sections,.sidebar-footer{display:none}
+ #sections.expanded{display:block}
+ body main{padding:22px 16px 48px}
+ h1{font-size:24px}
 }
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background:
-        radial-gradient(
-            ellipse at top left,
-            #142945,
-            transparent 55%
-        ),
-        #090f1b;
-    font-family: "Segoe UI", sans-serif;
-    color: #e4eaf3;
-    padding: 20px;
+@media(max-width:700px){
+ body .cards,.ot #stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 0}
+ .cards .card,.ot #stats>div{padding:0 13px}
+ .cards .card:nth-child(even),.ot #stats>div:nth-child(even){border:0}
+ .cards .card:last-child,.ot #stats>div:last-child{grid-column:span 2;border-top:1px solid var(--line);padding-top:12px;display:flex;align-items:center;justify-content:space-between}
+ .cards .card-value,.ot #stats strong{font-size:23px;margin:0}
+ body .panel,body section.card,body #list article{padding:15px}
 }
+@media(pointer:coarse),(max-width:700px){body button,body select,body input,.sidebar .nav-item,.sidebar #adminTools button,.jump{min-height:44px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 
-.login-container {
-    width: 100%;
-    max-width: 430px;
-}
+body{min-height:100dvh;display:grid;place-items:center;padding:24px 16px;background:#eff4f1}
+.login-container{width:min(100%,404px)}
+.wordmark{justify-content:center;margin-bottom:27px;font-size:26px}
+.login .card{padding:32px;border-radius:12px;box-shadow:0 8px 32px #183a2f08}
+h1{font-size:24px}
+p{margin:6px 0 26px}
+label{display:block;font-size:13px;font-weight:600;margin:18px 0 6px}
+input,#loginButton{width:100%;height:45px;font-size:15px}
+#loginButton{margin-top:24px}
+.password-field{position:relative}
+#password{padding-right:70px}
+.password-field button{position:absolute;right:2px;top:1px;height:43px;border:0;background:transparent;color:var(--accent)}
+#error:not(:empty){color:#a72720;margin-top:14px}
+footer{font-size:12px;text-align:center;margin-top:20px}
+</style></head>
 
-.brand {
-    text-align: center;
-    margin-bottom: 32px;
-}
-
-.logo {
-    font-size: 40px;
-    font-weight: 700;
-    letter-spacing: -1.5px;
-}
-
-.logo span {
-    color: #2dd4bf;
-}
-
-.subtitle {
-    font-size: 11px;
-    color: #94a3b8;
-    letter-spacing: 3px;
-    margin-top: 8px;
-}
-
-.card {
-    background: #111c2e;
-    border: 1px solid #293b54;
-    border-radius: 18px;
-    padding: 36px;
-    box-shadow: 0 25px 60px #00000033;
-}
-
-h1 {
-    font-size: 25px;
-    font-weight: 600;
-    margin: 0 0 8px;
-}
-
-.description {
-    color: #94a3b8;
-    font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 28px;
-}
-
-label {
-    display: block;
-    font-size: 14px;
-    margin-bottom: 9px;
-    font-weight: 500;
-}
-
-input {
-    width: 100%;
-    padding: 15px;
-    background: #090f1b;
-    border: 1px solid #30405a;
-    color: #e4eaf3;
-    border-radius: 9px;
-    font-size: 15px;
-    outline: none;
-    margin-bottom: 22px;
-}
-
-input:focus {
-    border-color: #2dd4bf;
-    box-shadow: 0 0 0 3px #2dd4bf15;
-}
-
-input::placeholder {
-    color: #64748b;
-}
-
-button {
-    width: 100%;
-    background: #2dd4bf;
-    color: #062822;
-    border: none;
-    border-radius: 9px;
-    padding: 15px;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-button:hover {
-    background: #5eead4;
-}
-
-button:disabled {
-    opacity: 0.5;
-    cursor: wait;
-}
-
-#error {
-    color: #fb7185;
-    font-size: 13px;
-    margin-top: 15px;
-    line-height: 1.5;
-}
-
-.security {
-    margin-top: 25px;
-    padding-top: 20px;
-    border-top: 1px solid #293b54;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: #94a3b8;
-    font-size: 12px;
-}
-
-.dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #2dd4bf;
-}
-
-footer {
-    text-align: center;
-    margin-top: 22px;
-    color: #64748b;
-    font-size: 12px;
-}
-
-</style>
-
-</head>
-
-<body>
+<body class="login">
 
 <div class="login-container">
 
-    <div class="brand">
-
-        <div class="logo">
-
-            Sentinel<span>X</span>
-
-        </div>
-
-        <div class="subtitle">
-
-            SECURITY OPERATIONS CENTER
-
-        </div>
-
-    </div>
-
-    <div class="card">
-
-        <h1>Welcome back</h1>
-
-        <div class="description">
-
-            Sign in to your analyst workspace
-            to monitor and investigate security events.
-
-        </div>
-
-        <form id="loginForm">
+    <div class="wordmark"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32"><path fill="currentColor" d="M1 3h9l19 26h-9z"/><path fill="#32b596" d="M22 3h9L21 16l-4.5-6zM1 29l10-13 4.5 6L10 29z"/></svg>SentinelX</div><div class="card"><h1>Sign in</h1><p>Access your security operations workspace.</p><form id="loginForm">
 
             <label for="username">
 
@@ -216,7 +112,7 @@ footer {
 
                 id="username"
 
-                placeholder="Enter your username"
+                
 
                 autocomplete="username"
 
@@ -236,7 +132,7 @@ footer {
 
                 id="password"
 
-                placeholder="Enter your password"
+                
 
                 autocomplete="current-password"
 
@@ -254,25 +150,22 @@ footer {
 
         </form>
 
-        <div class="security">
-
-            <span class="dot"></span>
-
-            Authorised personnel only
-
-        </div>
-
-    </div>
-
-    <footer>
-
-        SentinelX · Local security environment
-
-    </footer>
-
-</div>
-
+        </div><footer>Local workspace &nbsp; / &nbsp; Authorised personnel only</footer></div>
 <script>
+const pw=document.getElementById("password");
+const reveal=document.createElement("button");
+reveal.type="button";
+reveal.textContent="Show";
+reveal.setAttribute("aria-controls","password");
+reveal.onclick=()=>{
+    pw.type=pw.type==="password"?"text":"password";
+    reveal.textContent=pw.type==="password"?"Show":"Hide";
+};
+const field=document.createElement("div");
+field.className="password-field";
+pw.before(field);
+field.append(pw,reveal);
+</script><script>
 
 const form = document.getElementById('loginForm');
 

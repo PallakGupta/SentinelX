@@ -18,14 +18,14 @@
 
 body {
     margin: 0;
-    background: #090f1a;
-    color: #e2e8f0;
+    background: #f5f7f6;
+    color: #192e30;
     font-family: "Segoe UI", Arial, sans-serif;
 }
 
 header {
-    background: #0c1524;
-    border-bottom: 1px solid #25344a;
+    background: #f5f7f6;
+    border-bottom: 1px solid #d7dfde;
     padding: 22px 5%;
     display: flex;
     align-items: center;
@@ -40,7 +40,7 @@ header {
 }
 
 .logo span {
-    color: #2dd4bf;
+    color: #096854;
 }
 
 header small {
@@ -48,7 +48,7 @@ header small {
     margin-top: 5px;
     font-size: 11px;
     letter-spacing: 2px;
-    color: #94a3b8;
+    color: #526363;
 }
 
 main {
@@ -68,16 +68,16 @@ h2 {
 }
 
 p {
-    color: #a3b3c8;
+    color: #526363;
     line-height: 1.6;
     overflow-wrap: anywhere;
 }
 
 a, button {
     display: inline-block;
-    background: #101c2d;
-    color: #e2e8f0;
-    border: 1px solid #304158;
+    background: #ffffff;
+    color: #192e30;
+    border: 1px solid #d7dfde;
     border-radius: 9px;
     padding: 12px 17px;
     text-decoration: none;
@@ -90,7 +90,7 @@ a, button {
 }
 
 a:hover, button:hover {
-    border-color: #2dd4bf;
+    border-color: #096854;
 }
 
 .toolbar {
@@ -102,24 +102,24 @@ a:hover, button:hover {
 }
 
 #start {
-    background: #2dd4bf;
-    color: #081d20;
+    background: #096854;
+    color: #f5f7f6;
     font-weight: 700;
 }
 
 #stats {
-    background: #111d2f;
-    border: 1px solid #29394e;
+    background: #ffffff;
+    border: 1px solid #d7dfde;
     padding: 22px;
     border-radius: 13px;
-    color: #60a5fa;
+    color: #245980;
     font-size: 18px;
     font-weight: 600;
     line-height: 1.8;
 }
 
 #msg {
-    color: #94a3b8;
+    color: #526363;
     font-size: 14px;
     margin: 16px 0;
 }
@@ -132,26 +132,26 @@ a:hover, button:hover {
 }
 
 article {
-    background: #111d2f;
-    border: 1px solid #29394e;
+    background: #ffffff;
+    border: 1px solid #d7dfde;
     border-radius: 15px;
     padding: 24px;
     min-width: 0;
 }
 
 article:hover {
-    border-color: #415673;
+    border-color: #d7dfde;
 }
 
 article small {
-    color: #a78bfa;
+    color: #40536c;
     font-size: 14px;
     font-weight: 700;
 }
 
 article > div {
-    background: #0b1524;
-    border: 1px solid #25354a;
+    background: #f5f7f6;
+    border: 1px solid #d7dfde;
     padding: 14px;
     margin: 10px 0;
     border-radius: 9px;
@@ -161,13 +161,13 @@ article > div {
 
 article button {
     margin: 10px 10px 0 0;
-    color: #2dd4bf;
-    border-color: #28665e;
+    color: #096854;
+    border-color: #d7dfde;
     font-weight: 600;
 }
 
 article button:hover {
-    background: #12322f;
+    background: #e1f3ed;
 }
 
 textarea {
@@ -175,9 +175,9 @@ textarea {
     width: 100%;
     min-height: 95px;
     margin-top: 16px;
-    background: #0b1524;
-    color: #e2e8f0;
-    border: 1px solid #34445b;
+    background: #f5f7f6;
+    color: #192e30;
+    border: 1px solid #d7dfde;
     border-radius: 10px;
     padding: 14px;
     font: inherit;
@@ -185,32 +185,32 @@ textarea {
 }
 
 textarea:focus {
-    outline: 1px solid #2dd4bf;
+    outline: 1px solid #096854;
 }
 
 details {
     margin-top: 18px;
-    background: #0b1524;
+    background: #f5f7f6;
     padding: 16px;
     border-radius: 10px;
 }
 
 summary {
     cursor: pointer;
-    color: #60a5fa;
+    color: #245980;
     font-weight: 600;
 }
 
 details p {
     font-size: 14px;
-    border-left: 2px solid #354861;
+    border-left: 2px solid #d7dfde;
     padding-left: 12px;
 }
 
 .notice {
-    color: #fbbf24;
-    background: #322815;
-    border: 1px solid #5c4922;
+    color: #895900;
+    background: #fdf3db;
+    border: 1px solid #d7dfde;
     padding: 14px 18px;
     border-radius: 10px;
     margin-top: 20px;
@@ -218,7 +218,7 @@ details p {
 }
 
 footer {
-    color: #94a3b8;
+    color: #526363;
     font-size: 13px;
     padding: 25px;
     text-align: center;
@@ -242,51 +242,130 @@ footer {
 
 </style>
 
-</head>
+<style>
+:root{--line:#d8e1de;--ink:#172c2d;--dim:#556665;--accent:#096854;--paper:#f5f7f6;--rail:222px;--shadow:none}
+*{box-sizing:border-box}
+body{font:14px/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink);margin:0;background:var(--paper);font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+a{color:var(--accent);text-decoration:none;font-weight:600}
+h1,h2,h3{color:var(--ink);font-weight:600;letter-spacing:-.022em;line-height:1.25}
+h1{font-size:27px;margin:0 0 6px}
+h2{font-size:17px;margin:0 0 16px}
+p,small,footer{color:var(--dim)}
+button,input,select,textarea,.jump{font:inherit;line-height:1.4;border:1px solid #bfcac6;border-radius:6px;background:white;padding:8px 12px;min-height:37px;max-width:100%;color:var(--ink);box-shadow:none}
+button,select,summary,.jump{cursor:pointer}
+button,.jump{font-size:13px;font-weight:600}
+button:hover,select:hover,.jump:hover{background:#edf5f1;border-color:#8daaa0;color:#104d42}
+button:disabled{cursor:default;opacity:.6}
+:focus-visible{outline:3px solid #2f8dbd!important;outline-offset:2px}
+body main{width:auto;max-width:1620px;margin:0 auto 0 var(--rail);padding:32px clamp(25px,3vw,60px) 70px}
+.wordmark,.mast,.line{display:flex;align-items:center}
+.wordmark{gap:10px;font-size:22px;font-weight:650;letter-spacing:-1px}
+.mast,.line{justify-content:space-between}
+.mast{margin:0 10px 10px}
+body .sidebar{position:fixed;inset:0 auto 0 0;background:#10292a;width:var(--rail);height:100dvh;padding:25px 13px 14px;display:flex;flex-direction:column;overflow-y:auto;color:white;z-index:4;border:0}
+#menu{display:none}
+.nav-title{font-size:10px;text-transform:uppercase;font-weight:600;letter-spacing:1.6px;color:#95b4af;margin:23px 12px 7px}
+.sidebar .nav-item,.sidebar #adminTools button{color:#cededa;background:transparent;display:flex;align-items:center;gap:12px;font-size:13.5px;padding:0 12px;border:0;border-radius:5px;margin:1px 0;min-height:40px;width:100%;font-weight:400;transition:none}
+.sidebar svg{flex:none}
+.sidebar .nav-item.active,.sidebar .nav-item:hover,.sidebar #adminTools button:hover{color:white;background:#214545}
+.sidebar .active svg{color:#66deba}
+#adminTools:not(:empty){border-top:1px solid #345050;margin:20px 0 0;padding-top:14px;display:flex;flex-direction:column}
+#sxAdminButton{order:-1}
+.sidebar-footer{margin-top:auto;padding:25px 11px 5px;font-size:12px;color:#a4bfbb}
+body .primary,body .ai-button,body #start,body .jump,body #loginButton,body #refreshButton,body #list button:first-of-type{background:var(--accent);color:white;border:1px solid var(--accent);border-radius:6px;padding:9px 14px}
+body :is(.primary,.ai-button,#start,.jump,#loginButton,#refreshButton,#list button:first-of-type):hover{background:#074c40;color:white}
+body .panel,body .card,body #list article{background:white;border:1px solid var(--line);border-radius:9px;box-shadow:none;padding:20px;min-width:0}
+body table{font-size:13px;color:var(--ink);width:100%}
+body th,body td{font-family:"Segoe UI",Arial,sans-serif;padding:11px 13px;border-color:var(--line);font-size:13px}
+body th{font-weight:600;background:#f4f7f6;color:var(--dim);font-size:12px}
+body .cards,.ot #stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:white;border:1px solid var(--line);border-radius:9px;gap:0;padding:17px 0;margin:22px 0 18px}
+.cards .card,.ot #stats>div{padding:0 20px;border:0;border-right:1px solid var(--line);border-radius:0}
+.cards .card:last-child,.ot #stats>div:last-child{border:0}
+.cards .card-label,.ot #stats span{font-size:13px;color:var(--dim);margin:0}
+.cards .card-value,.ot #stats strong{display:block;font-weight:600;font-size:29px;margin:5px 0 0;line-height:1.2;letter-spacing:-1px;color:var(--ink)}
+#failureCount,.ot #stats .Critical{color:#b33028}
+#successCount{color:var(--accent)}
+@media(max-width:960px){
+ :root{--rail:0px}
+ body .sidebar{position:relative;width:100%;height:auto;padding:12px 16px;max-height:95dvh}
+ .mast{margin:0}
+ #menu{display:flex;align-items:center;gap:8px;background:transparent;border-color:#436363;color:white}
+ #sections,.sidebar-footer{display:none}
+ #sections.expanded{display:block}
+ body main{padding:22px 16px 48px}
+ h1{font-size:24px}
+}
+@media(max-width:700px){
+ body .cards,.ot #stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 0}
+ .cards .card,.ot #stats>div{padding:0 13px}
+ .cards .card:nth-child(even),.ot #stats>div:nth-child(even){border:0}
+ .cards .card:last-child,.ot #stats>div:last-child{grid-column:span 2;border-top:1px solid var(--line);padding-top:12px;display:flex;align-items:center;justify-content:space-between}
+ .cards .card-value,.ot #stats strong{font-size:23px;margin:0}
+ body .panel,body section.card,body #list article{padding:15px}
+}
+@media(pointer:coarse),(max-width:700px){body button,body select,body input,.sidebar .nav-item,.sidebar #adminTools button,.jump{min-height:44px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+.exercise{margin:0 0 16px}
+.toolbar{margin:14px 0}
+#stats{color:var(--ink);background:white;font-size:15px;border-radius:8px;padding:16px 20px}
+#msg{margin:12px 0;color:var(--dim);font-size:12px}
+#list{gap:16px}
+#list article{border-left-width:3px!important}
+#list article>small{color:var(--dim);font-weight:500;font-size:12px;letter-spacing:.03em}
+#list article h2{margin:7px 0;font-size:19px}
+#list article>p{margin:6px 0 16px}
+#list article>div{padding:9px 0;border:none;border-top:1px solid var(--line);background:white;font:13px/1.4 "Segoe UI",Arial,sans-serif;margin:0;border-radius:0}
+details{margin:8px 0 0;border-radius:5px;padding:12px;background:#f3f6f5}
+summary{color:var(--ink);font-size:13px}
+textarea{margin-top:12px;min-height:76px;width:100%;font-size:14px}
+#list button{margin:12px 8px 0 0}
+#list>p{grid-column:1/-1;border-block:1px solid var(--line);padding:32px 0}
+@media(max-width:1050px){#list{grid-template-columns:minmax(0,1fr)}}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);font-size:18px;gap:14px}
+#stats span{font-weight:400;font-size:12px;color:var(--dim);display:block}
+@media(min-width:800px){
+.incidents main{display:grid;grid-template-columns:minmax(0,1fr) auto}
+.toolbar{grid-area:1/2/3/3;margin:0}
+#stats,#msg,#list,footer{grid-column:1/-1}
+#stats{margin-top:12px}
+}
+@media(max-width:700px){#stats{grid-template-columns:repeat(2,1fr)}}
+</style></head>
 
 
-<body>
+<body class="incidents">
 
-<header>
-
-    <div>
-
-        <div class="logo">
-            Sentinel<span>X</span>
-        </div>
-
-        <small>
-            INCIDENT RESPONSE MANAGEMENT
-        </small>
-
-    </div>
-
-    <a href="/ot">
-        ← Industrial security
-    </a>
-
-</header>
-
-
-<main>
+<aside class="sidebar"><div class="mast"><div class="wordmark"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32"><path fill="currentColor" d="M1 3h9l19 26h-9z"/><path fill="#32b596" d="M22 3h9L21 16l-4.5-6zM1 29l10-13 4.5 6L10 29z"/></svg>SentinelX</div><button aria-controls="sections" aria-expanded="false" id="menu"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button></div><nav id="sections" aria-label="Workspace"><div class="nav-title">Monitoring</div><a class="nav-item" href="/#overview"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Overview</a>
+<a class="nav-item" href="/#alerts"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 21h20zM12 10v4m0 3v.4"/></svg>Alert queue</a>
+<a class="nav-item" href="/#logs"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM3 9h18M9 9v11"/></svg>Event explorer</a>
+<div class="nav-title">Analysis</div><a class="nav-item" href="/#analytics"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9m7 11V3m7 17v-7"/></svg>Analytics</a>
+<a class="nav-item" href="/#indicators"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M3 14l6-7 4 5 8-9"/></svg>Activity indicators</a>
+<a class="nav-item" href="/#rules"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6m4 0h8M3 17h10m4 0h4M9 4h4v6H9zm4 10h4v6h-4z"/></svg>Detection rules</a>
+<a class="nav-item" href="/#investigation"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0zm-2 5 6 6"/></svg>Investigations</a>
+<div class="nav-title">Operations</div><a class="nav-item" href="/ot" id="otDashboardButton"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V4h4v9l7-5v5l7-5v13zM7 17h1m4 0h1m4 0h1"/></svg>Industrial security</a>
+<a class="nav-item active" href="/incidents"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v16H4zM9 3h6v4H9zm-1 9h8m-8 4h5"/></svg>Incidents</a>
+<div id="adminTools"></div></nav><div class="sidebar-footer">SentinelX  /  Local workspace</div></aside>
+<script>
+const navMenu = document.getElementById("menu"), sections = document.getElementById("sections");
+function setMenu(open) {
+    navMenu.setAttribute("aria-expanded", String(open));
+    sections.classList.toggle("expanded", open);
+}
+navMenu.onclick = () => setMenu(!sections.classList.contains("expanded"));
+sections.onclick = () => setMenu(false);
+document.addEventListener("keydown", e => {
+    if(e.key === "Escape" && sections.classList.contains("expanded")) {
+        setMenu(false);
+        navMenu.focus();
+    }
+});
+</script><main>
 
     <h1>Incident management</h1>
 
-    <p>
-        Investigate, prioritise and resolve
-        industrial security incidents.
-    </p>
-
-
-    <div class="notice">
-
-        SIMULATED ENVIRONMENT · SLA timers begin
-        when the exercise is started.
-
-    </div>
-
-
-    <div class="toolbar">
+<p class="exercise">Simulation · SLA timers start when the exercise begins.</p>    <div class="toolbar">
 
         <button id="start" hidden>
             Start exercise
@@ -296,9 +375,7 @@ footer {
             Refresh incidents
         </button>
 
-        <a href="/">
-            Main dashboard
-        </a>
+        
 
     </div>
 
@@ -425,9 +502,9 @@ function tick() {
 
                 seconds < 0
 
-                ? "#fb7185"
+                ? "#b33028"
 
-                : "#2dd4bf"
+                : "#096854"
 
 
             node.textContent =
@@ -494,16 +571,18 @@ function draw() {
     ).length
 
 
-    $("stats").textContent =
-
-        data.user +
-
-        " · " + open + " open" +
-
-        " · MTTA " + duration(data.mtta_seconds) +
-
-        " · MTTR " + duration(data.mttr_seconds)
-
+    const stats=$("stats")
+    stats.replaceChildren()
+    for(const [label,value] of [
+        ["Signed in as", data.user],
+        ["Open incidents", open],
+        ["Mean time to acknowledge", duration(data.mtta_seconds)],
+        ["Mean time to resolve", duration(data.mttr_seconds)]
+    ]) {
+        const field=add(stats,"div","")
+        add(field,"span",label)
+        field.append(String(value))
+    }
 
     const list = $("list")
 
@@ -540,11 +619,11 @@ function draw() {
 
         const colours = {
 
-            "P1": "#fb7185",
+            "P1": "#b33028",
 
-            "P2": "#fb923c",
+            "P2": "#ab460d",
 
-            "P3": "#facc15"
+            "P3": "#895900"
 
         }
 
@@ -736,13 +815,13 @@ function draw() {
             exportButton.type = "button"
 
             exportButton.style.background =
-                "#241e40"
+                "#edf2f8"
 
             exportButton.style.color =
-                "#c4b5fd"
+                "#40536c"
 
             exportButton.style.border =
-                "1px solid #65509a"
+                "1px solid #d7dfde"
 
             exportButton.style.display =
                 "block"
